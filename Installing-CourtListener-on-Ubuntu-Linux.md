@@ -1,4 +1,7 @@
 # How To Install and Maintain CourtListener
+## 0. UPDATE STATUS
+This document has not yet been revised to account for the switch from bitbucket and mercurial to github and git. Minor adjustments may be necessary. As you work, if you discover areas in need of adjustment, please feel free to make improvements.
+
 ## 1. Software Installation and Configuration
 ### 1.0. Operating System: Ubuntu GNU/Linux
 This guide is written for people installing CourtListener either for development or production purposes, and is kept up to date as requirements and dependencies change. 
@@ -17,293 +20,255 @@ Once you have a working Ubuntu system, we install a bunch of things we'll be nee
 
 If this is a production machine, you'll also need:
 
-`apache2 apache2-prefork-dev libapache2-mod-wsgi rabbitmq-server `
+    apache2 apache2-prefork-dev libapache2-mod-wsgi rabbitmq-server 
 
 The above will install a lot of dependencies. That's fine. Then do:
 
-`sudo pip install chardet datadiff==1.1.5 defusedxml python-dateutil==1.5 docutils httplib2 ipython lxml==3.0.1 pil pylint pyparsing setuptools psycopg2==2.4.1 requests==2.2.1 django-debug-toolbar django-localflavor==1.0 pytz networkx==1.8.1 django-tastypie==0.10.0 python-mimeparse==0.1.4 --allow-external PIL --allow-unverified PIL`
-
+    sudo pip install chardet datadiff==1.1.5 defusedxml python-dateutil==1.5 docutils httplib2 ipython lxml==3.0.1 pil pylint pyparsing setuptools psycopg2==2.4.1 requests==2.2.1 django-debug-toolbar django-localflavor==1.0 pytz networkx==1.8.1 django-tastypie==0.10.0 python-mimeparse==0.1.4 --allow-external PIL --allow-unverified PIL
 
 And:
 
-`sudo pip install --index-url https://code.stripe.com --upgrade stripe`
+    sudo pip install --index-url https://code.stripe.com --upgrade stripe
 
 
 
 ### Web Framework: Django
 
-`sudo pip install django==1.5.4 django-celery==3.0.11 south==0.8.4`
+    sudo pip install django==1.5.4 django-celery==3.0.11 south==0.8.4
 
 
 
 ### The CourtListener and Juriscraper Code: Setup
 Set up a system-wide variable reflecting the CourtListener install location:
 
-`sudo vi /etc/courtlistener`
-`# Add a line like:`
-`INSTALL_ROOT="/var/www/court-listener"`
-
+    sudo vi /etc/courtlistener
+    # Add a line like:
+    INSTALL_ROOT="/var/www/court-listener"
 
 Load the variable by running:
 
-`source /etc/courtlistener`
-
+    source /etc/courtlistener
 
 You will now have a variable named $INSTALL_ROOT that you can access as needed.
 
 Get the code from our repository:
 
-`sudo mkdir -p $INSTALL_ROOT`
-`cd $INSTALL_ROOT/..`
-`sudo chown -R www-data:www-data court-listener`
-`cd $INSTALL_ROOT`
-`sudo -u www-data hg clone https://bitbucket.org/mlissner/search-and-awareness-platform-courtlistener .`
-
+    sudo mkdir -p $INSTALL_ROOT`
+    cd $INSTALL_ROOT/..`
+    sudo chown -R www-data:www-data court-listener`
+    cd $INSTALL_ROOT`
+    sudo -u www-data git clone https://github.com/freelawproject/courtlistener
 
 Link up the Django installation with our admin pages.
 
-`PYTHON_SITES_PACKAGES_DIR=`python -c "from distutils.sysconfig import get_python_lib; print get_python_lib()"``
-`sudo -u www-data ln -s $PYTHON_SITES_PACKAGES_DIR/django/contrib/admin/media $INSTALL_ROOT/alert/assets/media/adminMedia`
-
+    PYTHON_SITES_PACKAGES_DIR=`python -c "from distutils.sysconfig import get_python_lib; print get_python_lib()"`
+    sudo -u www-data ln -s $PYTHON_SITES_PACKAGES_DIR/django/contrib/admin/media $INSTALL_ROOT/alert/assets/media/adminMedia
 
 Create a directory for CourtListener's logs:
 
-`sudo -u www-data mkdir /var/log/courtlistener`
-
+    sudo -u www-data mkdir /var/log/courtlistener
 
 In a production machine, set up the scraper to run automatically (in a dev machine you can run it on demand):
 
-`sudo ln -s $INSTALL_ROOT/init-scripts/scraper /etc/init.d/scraper`
-`sudo mkdir /var/run/scraper`
-`sudo update-rc.d scraper defaults`
-`sudo ln -s $INSTALL_ROOT/log-scripts/scraper /etc/logrotate.d/scraper`
-
+    sudo ln -s $INSTALL_ROOT/init-scripts/scraper /etc/init.d/scraper
+    sudo mkdir /var/run/scraper
+    sudo update-rc.d scraper defaults
+    sudo ln -s $INSTALL_ROOT/log-scripts/scraper /etc/logrotate.d/scraper
 
 Install Juriscraper, our scraping framework by following the instructions on [it's homepage][1]:
 
 Test it in ipython to make sure everything worked:
 
-`ipython`
-`import juriscraper`
-`exit()`
-
-
+ipython
+import juriscraper
+exit()
 
 CourtListener divides settings into multiple settings files which are read into memory in alphabetical order, with later files overriding earlier ones. By default there are two files, '05-private.py' and '10-public.py'. The private file is special to each installation and contains customizations that make it distinct from the production site. Since 10 comes after 05, any settings in 10-public.py will take precedence over settings in 05-private.py. A sample file, '05-private.example' is provided for new installations, and we'll configure it next.
 
 First, copy the example file to 05-private.py:
 
-`cp $INSTALL_ROOT/alert/settings/05-private.example $INSTALL_ROOT/alert/settings/05-private.py`
-
+    cp $INSTALL_ROOT/alert/settings/05-private.example $INSTALL_ROOT/alert/settings/05-private.py
 
 You'll need three passwords for your settings file '05-private.py' (two on a dev machine). Create them by doing this as many times as necessary:
 
-`python -c 'from random import choice; print "".join([choice("abcdefghijklmnopqrstuvwxyz0123456789") for i in range(50)]);'`
-
+    python -c 'from random import choice; print "".join([choice("abcdefghijklmnopqrstuvwxyz0123456789") for i in range(50)]);'
 
 Copy one of the long random strings in to the settings file '05-private.py' as your database password, one as the Django SECRET_KEY. On a production machine, copy one as the CELERY_PASSWORD for celery.
 
 Fill in other fields such as admin name and email address, if needed.
 
-
 ### Database: PostgreSQL
 
 Set the postgres user's password:
 
-`sudo -u postgres psql postgres`
-`postgres=# alter user postgres with password 'the-super-user-password';`
-`postgres=# \q`
-
+    sudo -u postgres psql postgres
+    postgres=# alter user postgres with password 'the-super-user-password';
+    postgres=# \q
 
 Open the postgres config file:
 
-`sudo vi /etc/postgresql/9.3/main/pg_hba.conf`
-
+    sudo vi /etc/postgresql/9.3/main/pg_hba.conf
 
 Look for the lines below and change 'peer' to 'md5' twice:
 
-`# Database administrative login by Unix domain socket`
-`local   all             postgres                                md5`
+    # Database administrative login by Unix domain socket
+    local   all             postgres                                md5
 
-`# TYPE  DATABASE        USER            ADDRESS                 METHOD`
+    # TYPE  DATABASE        USER            ADDRESS                 METHOD
 
-`# "local" is for Unix domain socket connections only`
-`local   all             all                                     md5`
+    # "local" is for Unix domain socket connections only
+    local   all             all                                     md5
 
+Restart postgres to activate the changes:
 
-Restart postgres to realize the changes:
-
-`sudo service postgresql restart`
-
+    sudo service postgresql restart
 
 Then create the user:
 
-`createuser -U postgres django --pwprompt --createdb`
-`Enter password for new role: [enter the long random password from 20-private.conf]`
-`Enter it again: [enter the long random password from 20-private.conf]`
-`Password: [enter the postgres password you set a moment ago]`
-
+    createuser -U postgres django --pwprompt --createdb
+    Enter password for new role: [enter the long random password from 20-private.conf]
+    Enter it again: [enter the long random password from 20-private.conf]
+    Password: [enter the postgres password you set a moment ago]
 
 Restart postgres again:
 
-`sudo service postgresql restart`
-
+    sudo service postgresql restart
 
 Have the django postgres user create the courtlistener database:
 
-`createdb -U django -E utf8 -O django courtlistener -T template0`
-
+    createdb -U django -E utf8 -O django courtlistener -T template0
 
 If you wish to be able log into the database using manage.py, set up a .pgpass file in your home directory. The file should look like this:
 
-
-`↪ more ~/.pgpass `
-`localhost:5432:*:postgres:your-password`
-`localhost:5432:courtlistener:django:your-password`
-
+    ↪ more ~/.pgpass 
+    localhost:5432:*:postgres:your-password
+    localhost:5432:courtlistener:django:your-password
 
 And it needs special permissions:
 
-`chmod 0600 .pgpass`
-
+    chmod 0600 .pgpass
 
 Test this with:
 
-`python manage.py dbshell`
-`courtlistener=> \q`
-
-
+    python manage.py dbshell
+    courtlistener=> \q`
 
 ### Search: Solr
 Complete the following commands, substituting your install root for /var/www/court-listener, if necessary.
 
-`cd /usr/local/`
-`sudo wget https://archive.apache.org/dist/lucene/solr/4.1.0/solr-4.1.0.tgz`
-`sudo tar -x -f solr-4.1.0.tgz`
-`sudo mv solr-4.1.0 solr`
-`sudo mkdir /var/log/solr`
-`sudo mv /usr/local/solr/example/solr/collection1/conf/solrconfig.xml /usr/local/solr/example/solr/collection1/conf/solrconfig.orig`
-`sudo ln -s -f $INSTALL_ROOT/Solr/conf/solrconfig.xml /usr/local/solr/example/solr/collection1/conf/solrconfig.xml`
-`sudo ln -s -f $INSTALL_ROOT/Solr/conf/schema.xml /usr/local/solr/example/solr/collection1/conf/schema.xml`
-`# Set up logrotation`
-`sudo ln -s -f $INSTALL_ROOT/log-scripts/solr /etc/logrotate.d/solr`
-`# Set up the init scripts`
-`sudo ln -s -f $INSTALL_ROOT/init-scripts/solr /etc/init.d/solr `
-`sudo update-rc.d solr defaults`
-`# Start Solr`
-`sudo service solr start`
-`# Verify the logs in /var/log/solr/solr.log`
+    cd /usr/local/
+    sudo wget https://archive.apache.org/dist/lucene/solr/4.1.0/solr-4.1.0.tgz
+    sudo tar -x -f solr-4.1.0.tgz
+    sudo mv solr-4.1.0 solr
+    sudo mkdir /var/log/solr
+    sudo mv /usr/local/solr/example/solr/collection1/conf/solrconfig.xml /usr/local/solr/example/solr/collection1/conf/solrconfig.orig
+    sudo ln -s -f $INSTALL_ROOT/Solr/conf/solrconfig.xml /usr/local/solr/example/solr/collection1/conf/solrconfig.xml
+    sudo ln -s -f $INSTALL_ROOT/Solr/conf/schema.xml /usr/local/solr/example/solr/collection1/conf/schema.xml
+    # Set up logrotation
+    sudo ln -s -f $INSTALL_ROOT/log-scripts/solr /etc/logrotate.d/solr
+    # Set up the init scripts
+    sudo ln -s -f $INSTALL_ROOT/init-scripts/solr /etc/init.d/solr 
+    sudo update-rc.d solr defaults
+    # Start Solr
+    sudo service solr start
+    # Verify the logs in /var/log/solr/solr.log
 
 
 
 ### Webserver: Apache
 This section is for production machines only (dev machines can use Django's runserver command instead):
 
-`sudo apxs2 -cia $INSTALL_ROOT/apache/mod_xsendfile.c`
-`sudo ln -s $INSTALL_ROOT/apache/courtlistener.com.conf /etc/apache2/sites-available/courtlistener.com.conf`
-
-`# Now edit /etc/apache2/sites-available/courtlistener.com.conf to replace instances of 'courtlistener.com' with whatever domain name you'll be using. Also, if you're not using Piwik you can delete those lines from the config.`
-
-`# If you plan to use the rewrite engine to block bots, run:`
-`sudo a2enmod rewrite`
-
-`# If you plan to use ssl, run:`
-`sudo a2enmod ssl`
-
-`# Add your site to apache`
-`sudo a2ensite courtlistener.com.conf`
-
-`# And start up apache`
-`sudo service apache2 reload`
+    sudo apxs2 -cia $INSTALL_ROOT/apache/mod_xsendfile.c
+    sudo ln -s $INSTALL_ROOT/apache/courtlistener.com.conf /etc/apache2/sites-available/courtlistener.com.conf
+    # Now edit /etc/apache2/sites-available/courtlistener.com.conf to replace instances of 'courtlistener.com' with whatever domain name you'll be using. Also, if you're not using Piwik you can delete those lines from the config.
+    # If you plan to use the rewrite engine to block bots, run:
+    sudo a2enmod rewrite
+    # If you plan to use ssl, run:
+    sudo a2enmod ssl
+    # Add your site to apache
+    sudo a2ensite courtlistener.com.conf
+    # And start up apache
+    sudo service apache2 reload
 
 Apache will be complaining about its fully qualified domain name, if you haven't set it yet. Don't worry.
 
-
 ### Task Management: celery and rabbitmq
 This section is only for production machines (dev machines will use an in-memory broker instead):
-`sudo rabbitmqctl add_vhost "/celery"`
-`sudo rabbitmqctl add_user celery [here you put the third random password from 20-private.conf without brackets]`
-`sudo rabbitmqctl set_permissions -p "/celery" "celery" ".*" ".*" ".*"`
-`sudo useradd celery`
-`sudo mkdir /var/log/celery`
-`sudo mkdir /var/run/celery`
-`sudo chown celery:celery /var/log/celery`
-`sudo chown celery:celery /var/run/celery`
-`sudo ln -s $INSTALL_ROOT/log-scripts/celery /etc/logrotate.d/celery`
-`sudo ln -s $INSTALL_ROOT/init-scripts/celeryd /etc/init.d/celeryd`
-`sudo update-rc.d celeryd defaults`
 
+    sudo rabbitmqctl add_vhost "/celery"
+    sudo rabbitmqctl add_user celery [here you put the third random password from 20-private.conf without brackets]
+    sudo rabbitmqctl set_permissions -p "/celery" "celery" ".*" ".*" ".*"`
+    sudo useradd celery
+    sudo mkdir /var/log/celery
+    sudo mkdir /var/run/celery
+    sudo chown celery:celery /var/log/celery
+    sudo chown celery:celery /var/run/celery
+    sudo ln -s $INSTALL_ROOT/log-scripts/celery /etc/logrotate.d/celery
+    sudo ln -s $INSTALL_ROOT/init-scripts/celeryd /etc/init.d/celeryd
+    sudo update-rc.d celeryd defaults
 
 ===Populate the database ===
 To set up the DB schemas and initial data, run the following:
 
-`cd $INSTALL_ROOT`
-`python manage.py syncdb`
-`You just installed Django's auth system, which means you don't have any superusers defined.`
-`Would you like to create one now? (yes/no): yes`
-`Username (Leave blank to use 'mlissner'):`
-`E-mail address: mlissner@michaeljaylissner.com`
-`Password:`
-`Password (again):`
-`Superuser created successfully.`
+    cd $INSTALL_ROOT
+    python manage.py syncdb
+    You just installed Django's auth system, which means you don't have any superusers defined.
+    Would you like to create one now? (yes/no): yes
+    Username (Leave blank to use 'mlissner'):
+    E-mail address: mlissner@michaeljaylissner.com
+    Password:
+    Password (again):
+    Superuser created successfully.
 
-`# South needs to be initialized, and some models migrated. This can get a bit nasty. In general, when this fails, you fix the minor errors that occur by giving South what it needs, and then you try, try again until it works. Django 1.7 may fix this by eliminating South.`
-`./manage.py migrate`
+    # South needs to be initialized, and some models migrated. This can get a bit nasty. In general, when this fails, you fix the minor errors that occur by giving South what it needs, and then you try, try again until it works. Django 1.7 may fix this by eliminating South.
+    ./manage.py migrate
 
-`# Check that the court data is up to date in your implementation. It should have been loaded into `
-`# your database automatically when you ran syncdb. If this data appears stale from what's live `
-`# on the site, request an update by asking us to run:`
-`# manage.py dumpdata search.court --indent=2 | sudo tee search/fixtures/initial_data.json.`
-`# You can inspect the default data by reviewing the contents of search/fixtures/initial_data.json.`
-
-
+    # Check that the court data is up to date in your implementation. It should have been loaded into 
+    # your database automatically when you ran syncdb. If this data appears stale from what's live 
+    # on the site, request an update by asking us to run:
+    # manage.py dumpdata search.court --indent=2 | sudo tee search/fixtures/initial_data.json.
+    # You can inspect the default data by reviewing the contents of search/fixtures/initial_data.json.
 
 ### OCR: Tesseract
 Somewhat optional in dev machines, but required for tests to pass.
 
 Install the dependencies:
 
-`sudo aptitude install imagemagick libpng12-dev libtiff4-dev zlib1g-dev autoconf automake libtiff-tools`
-`wget https://tesseract-ocr.googlecode.com/files/tesseract-ocr-3.02.02.tar.gz`
-`wget https://tesseract-ocr.googlecode.com/files/tesseract-ocr-3.02.eng.tar.gz`
-`wget https://leptonica.googlecode.com/files/leptonica-1.69.tar.gz`
-`tar -zvxf *.gz`
+    sudo aptitude install imagemagick libpng12-dev libtiff4-dev zlib1g-dev autoconf automake libtiff-tools
+    wget https://tesseract-ocr.googlecode.com/files/tesseract-ocr-3.02.02.tar.gz
+    wget https://tesseract-ocr.googlecode.com/files/tesseract-ocr-3.02.eng.tar.gz
+    wget https://leptonica.googlecode.com/files/leptonica-1.69.tar.gz
+    tar -zvxf *.gz
 
-`# Install leptonica`
-`cd leptonica-1.69`
-`./configure `
-
+    # Install leptonica
+    cd leptonica-1.69
+    ./configure 
 
 You should see a line like:
 
-`checking for TIFFOpen in -ltiff... yes`
+    checking for TIFFOpen in -ltiff... yes
 
 If it says "...no" you have a problem with your tiff libraries that you will need to resolve with us or via Google.
 
-`make`
-`sudo make install`
+    make
+    sudo make install
 
-`# Install tesseract`
-`cd ../tesseract-ocr`
-`./autogen.sh`
-`./configure`
-`make`
-`sudo make install`
-`sudo ldconfig`
+    # Install tesseract
+    cd ../tesseract-ocr
+    ./autogen.sh
+    ./configure
+    make
+    sudo make install
+    sudo ldconfig
 
-`# Move your OCR data over to support good fonts`
-`sudo cp $INSTALL_ROOT/OCR/eng.traineddata /usr/local/share/tessdata/`
-
-
-
+    # Move your OCR data over to support good fonts
+    sudo cp $INSTALL_ROOT/OCR/eng.traineddata /usr/local/share/tessdata/
 
 ### Version Control: Mercurial
 Mercurial requires some default configuration for commits. It's best to configure a proper email address in ~/.hgrc  (or on a Windows system in %USERPROFILE%\Mercurial.ini) by creating it and adding lines like the following:
 
-`[ui]`
-`username = John Doe <john@example.com>`
-
-
+    [ui]
+    username = John Doe <john@example.com>
 
 ## Additional Software Installation and Configuration for Mirror/Site Maintainers
 * Automated Tasks: cron jobs
