@@ -79,9 +79,9 @@ Install Juriscraper, our scraping framework by following the instructions on [it
 
 Test it in ipython to make sure everything worked:
 
-ipython
-import juriscraper
-exit()
+    ipython
+    import juriscraper
+    exit()
 
 CourtListener divides settings into multiple settings files which are read into memory in alphabetical order, with later files overriding earlier ones. By default there are two files, '05-private.py' and '10-public.py'. The private file is special to each installation and contains customizations that make it distinct from the production site. Since 10 comes after 05, any settings in 10-public.py will take precedence over settings in 05-private.py. A sample file, '05-private.example' is provided for new installations, and we'll configure it next.
 
