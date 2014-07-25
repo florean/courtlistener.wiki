@@ -12,7 +12,8 @@ CourtListener was initially run on Ubuntu Server 10.04.3 LTS. It is now run on [
 After using the graphical installer, you can choose simply the OpenSSH server group of packages (and nothing else) and complete the Ubuntu installer.
 
 Once you have a working Ubuntu system, we install a bunch of things we'll be needing.
-`sudo apt-get install autoconf automake antiword checkinstall curl daemon g++ gcc imagemagick libjpeg62-dev libpng12-dev libtool libwpd-tools libxml2-dev libxslt-dev make mercurial openjdk-6-jre poppler-utils postgresql postgresql-server-dev-all python-dev python-pip subversion zlib1g-dev python-simplejson`
+
+    sudo apt-get install autoconf automake antiword checkinstall curl daemon g++ gcc imagemagick libjpeg62-dev libpng12-dev libtool libwpd-tools libxml2-dev libxslt-dev make mercurial openjdk-6-jre poppler-utils postgresql postgresql-server-dev-all python-dev python-pip subversion zlib1g-dev python-simplejson
 
 If this is a production machine, you'll also need:
 
