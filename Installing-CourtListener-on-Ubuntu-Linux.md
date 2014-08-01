@@ -57,7 +57,7 @@ Get the code from our repository:
     cd $INSTALL_ROOT/..`
     sudo chown -R www-data:www-data court-listener`
     cd $INSTALL_ROOT`
-    sudo -u www-data git clone https://github.com/freelawproject/courtlistener
+    sudo -u www-data git clone https://github.com/freelawproject/courtlistener .
 
 Link up the Django installation with our admin pages.
 
