@@ -6,7 +6,7 @@ This document has not yet been revised to account for the switch from bitbucket 
 ### 1.0. Operating System: Ubuntu GNU/Linux
 This guide is written for people installing CourtListener either for development or production purposes, and is kept up to date as requirements and dependencies change. 
 
-We also have a Virtual Machine pre-configured for developers. Please get in touch with us if you would like a copy of the machine, as it will prevent you from having to follow this guide.
+We also have a Virtual Machine pre-configured for developers, using VMWare. Please find it [here](https://www.courtlistener.com/tools/free-law-machine/) if you're interested to run CourtListener directly with it, and you will no longer have to follow this guide.
 
 In many cases we use the default version of software included with an operating system, but we are making an effort to do version locking in as many of our dependencies as possible as we proceed. 
 
