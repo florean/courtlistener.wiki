@@ -170,6 +170,7 @@ The following installs Solr, an extremely powerful search engine that CourtListe
 
 
 ### Webserver: Apache
+
 This section is for production machines only (dev machines can use Django's `manage.py runserver` command instead):
 
     # Install a special extension to Apache that we need.
@@ -177,7 +178,7 @@ This section is for production machines only (dev machines can use Django's `man
     sudo ln -s $INSTALL_ROOT/apache/courtlistener.com.conf /etc/apache2/sites-available/courtlistener.com.conf
     # Now edit /etc/apache2/sites-available/courtlistener.com.conf to replace instances of 'courtlistener.com' with whatever domain name you'll be using. Also, if you're not using Piwik you can delete those lines from the config.
     # If you plan to use the rewrite engine to block bots, run:
-    sudo a2enmod rewrite
+    sudo a2enmod rewrite headers
     # If you plan to use ssl, run:
     sudo a2enmod ssl
     # Add your site to apache
