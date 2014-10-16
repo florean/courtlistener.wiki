@@ -22,7 +22,7 @@ Once you have a working Ubuntu system, we install a bunch of things we'll be nee
 
 If this is a production machine, you'll also need:
 
-    apache2 apache2-prefork-dev libapache2-mod-wsgi rabbitmq-server 
+    apache2 apache2-dev libapache2-mod-wsgi rabbitmq-server 
 
 The above will install a lot of dependencies. That's fine. Then do:
 
