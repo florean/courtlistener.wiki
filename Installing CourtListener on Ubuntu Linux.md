@@ -230,7 +230,7 @@ Somewhat optional in dev machines, but required for tests to pass.
 
 Install the dependencies:
 
-    sudo aptitude install imagemagick libpng12-dev libtiff4-dev zlib1g-dev autoconf automake libtiff-tools
+    sudo aptitude install imagemagick libpng12-dev zlib1g-dev autoconf automake
     wget https://tesseract-ocr.googlecode.com/files/tesseract-ocr-3.02.02.tar.gz
     wget https://tesseract-ocr.googlecode.com/files/tesseract-ocr-3.02.eng.tar.gz
     wget https://leptonica.googlecode.com/files/leptonica-1.69.tar.gz
@@ -239,13 +239,6 @@ Install the dependencies:
     # Install leptonica
     cd leptonica-1.69
     ./configure 
-
-You should see a line like:
-
-    checking for TIFFOpen in -ltiff... yes
-
-If it says "...no" you have a problem with your tiff libraries that you will need to resolve with us or via Google.
-
     make
     sudo make install
 
