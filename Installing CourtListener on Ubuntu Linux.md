@@ -32,7 +32,9 @@ And:
 
     sudo pip install --index-url https://code.stripe.com --upgrade stripe
 
+And:
 
+    sudo pip install --allow-external eyeD3 --allow-unverified eyeD3 eyeD3==0.7.5
 
 ### The CourtListener and Juriscraper Code: Setup
 Set up a system-wide variable reflecting the CourtListener install location:
@@ -167,6 +169,15 @@ The following installs Solr, an extremely powerful search engine that CourtListe
     # Start Solr
     sudo service solr start
     # Verify the logs in /var/log/solr/solr.log
+
+
+### Install the Seal Rookery
+
+The Seal Rookery is a collection of court seals that we use in various places, most prominently on MP3's that we create. It's very easy to install, but somewhat large to download:
+
+    sudo git clone https://github.com/freelawproject/seal-rookery /usr/local/seal_rookery
+    sudo ln -s /usr/local/seal_rookery /usr/lib/python2.7/dist-packages/seal_rookery
+
 
 
 ### Webserver: Apache
