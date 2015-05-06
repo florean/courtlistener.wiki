@@ -26,7 +26,7 @@ If this is a production machine, you'll also need:
 
 The above will install a lot of dependencies. That's fine. Then do:
 
-    sudo pip install chardet datadiff==1.1.5 python-dateutil==1.5 defusedxml  django==1.5.4 django-celery==3.0.11 docutils httplib2 ipython lxml==3.0.1 pil pylint pyparsing setuptools psycopg2==2.4.1 requests==2.2.1 sudo pip install django-cors-headers==0.13 django-debug-toolbar django-localflavor==1.0 pytz networkx==1.8.1 django-tastypie==0.10.0 south==0.8.4 python-mimeparse==0.1.4 --allow-external PIL --allow-unverified PIL
+    sudo pip install chardet datadiff==1.1.5 python-dateutil==1.5 defusedxml  django==1.5.4 django-celery==3.0.11 docutils httplib2 ipython lxml==3.0.1 pil pylint pyparsing setuptools psycopg2==2.4.1 requests==2.2.1 django-cors-headers==0.13 django-debug-toolbar django-localflavor==1.0 pytz networkx==1.8.1 django-tastypie==0.10.0 south==0.8.4 python-mimeparse==0.1.4 --allow-external PIL --allow-unverified PIL
 
 And:
 
