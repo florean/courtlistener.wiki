@@ -64,7 +64,8 @@ Link up the Django installation with our admin pages.
 
 Create a directory for CourtListener's logs:
 
-    sudo -u www-data mkdir /var/log/courtlistener
+    sudo mkdir /var/log/courtlistener
+    sudo chown -R www-data:www-data /var/log/courtlistener
 
 In a production machine install Juriscraper's logrotator and init-script:
 
