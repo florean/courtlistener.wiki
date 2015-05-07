@@ -69,8 +69,8 @@ Create a directory for CourtListener's logs:
 
 In a production machine install Juriscraper's logrotator and init-script:
 
-    sudo ln -s $INSTALL_ROOT/init-scripts/scraper /etc/init.d/scraper
-    sudo ln -s $INSTALL_ROOT/log-scripts/scraper /etc/logrotate.d/scraper
+    sudo ln -s $INSTALL_ROOT/scripts/init/scraper /etc/init.d/scraper
+    sudo ln -s $INSTALL_ROOT/scripts/log/scraper /etc/logrotate.d/scraper
 
 Install Juriscraper, our scraping framework by following the instructions on [it's homepage][1]:
 
@@ -163,9 +163,9 @@ The following installs Solr, an extremely powerful search engine that CourtListe
     sudo ln -s -f $INSTALL_ROOT/Solr/conf/solrconfig.xml /usr/local/solr/example/solr/collection1/conf/solrconfig.xml
     sudo ln -s -f $INSTALL_ROOT/Solr/conf/schema.xml /usr/local/solr/example/solr/collection1/conf/schema.xml
     # Set up logrotation
-    sudo ln -s -f $INSTALL_ROOT/log-scripts/solr /etc/logrotate.d/solr
+    sudo ln -s -f $INSTALL_ROOT/scripts/log/solr /etc/logrotate.d/solr
     # Set up the init scripts
-    sudo ln -s -f $INSTALL_ROOT/init-scripts/solr /etc/init.d/solr 
+    sudo ln -s -f $INSTALL_ROOT/scripts/init/solr /etc/init.d/solr 
     sudo update-rc.d solr defaults
     # Start Solr
     sudo service solr start
@@ -211,8 +211,8 @@ This section is only for production machines (dev machines will use an in-memory
     sudo mkdir /var/run/celery
     sudo chown celery:celery /var/log/celery
     sudo chown celery:celery /var/run/celery
-    sudo ln -s $INSTALL_ROOT/log-scripts/celery /etc/logrotate.d/celery
-    sudo ln -s $INSTALL_ROOT/init-scripts/celeryd /etc/init.d/celeryd
+    sudo ln -s $INSTALL_ROOT/scripts/log/celery /etc/logrotate.d/celery
+    sudo ln -s $INSTALL_ROOT/scripts/init/celeryd /etc/init.d/celeryd
     sudo update-rc.d celeryd defaults
 
 ### Populate the database
