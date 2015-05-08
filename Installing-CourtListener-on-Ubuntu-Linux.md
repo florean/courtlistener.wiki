@@ -67,11 +67,6 @@ Create a directory for CourtListener's logs:
     sudo mkdir /var/log/courtlistener
     sudo chown -R www-data:www-data /var/log/courtlistener
 
-In a production machine install Juriscraper's logrotator and init-script:
-
-    sudo ln -s $INSTALL_ROOT/scripts/init/scraper /etc/init.d/scraper
-    sudo ln -s $INSTALL_ROOT/scripts/log/scraper /etc/logrotate.d/scraper
-
 Install Juriscraper, our scraping framework by following the instructions on [it's homepage][1]:
 
 Test it in ipython to make sure everything worked:
@@ -162,14 +157,6 @@ The following installs Solr, an extremely powerful search engine that CourtListe
     sudo mv /usr/local/solr/example/solr/collection1/conf/solrconfig.xml /usr/local/solr/example/solr/collection1/conf/solrconfig.orig
     sudo ln -s -f $INSTALL_ROOT/Solr/conf/solrconfig.xml /usr/local/solr/example/solr/collection1/conf/solrconfig.xml
     sudo ln -s -f $INSTALL_ROOT/Solr/conf/schema.xml /usr/local/solr/example/solr/collection1/conf/schema.xml
-    # Set up logrotation
-    sudo ln -s -f $INSTALL_ROOT/scripts/log/solr /etc/logrotate.d/solr
-    # Set up the init scripts
-    sudo ln -s -f $INSTALL_ROOT/scripts/init/solr /etc/init.d/solr 
-    sudo update-rc.d solr defaults
-    # Start Solr
-    sudo service solr start
-    # Verify the logs in /var/log/solr/solr.log
 
 
 ### Install the Seal Rookery
@@ -200,6 +187,8 @@ This section is for production machines only (dev machines can use Django's `man
 
 Apache will be complaining about its fully qualified domain name, if you haven't set it yet. Don't worry.
 
+
+
 ### Task Management: celery and rabbitmq
 This section is only for production machines (dev machines will use an in-memory broker instead that simulates sending tasks to a task queue):
 
@@ -211,9 +200,78 @@ This section is only for production machines (dev machines will use an in-memory
     sudo mkdir /var/run/celery
     sudo chown celery:celery /var/log/celery
     sudo chown celery:celery /var/run/celery
+    sudo update-rc.d celeryd defaults
+
+
+
+### Configure daemon and log management
+
+There are two popular ways that things are daemonized in the Linux world. The older way is called `SysV` and it uses init scripts. The new way is called `systemd` and uses unit scripts. In Ubuntu 15.04, the switch was made from SysV to systemd, so depending on the version of your OS you'll need to take a different route here.
+
+#### Using `init` and `logrotate`
+
+If you are using Ubuntu 14.10 or older, you can use our init scripts and logrotate scripts like so:
+
     sudo ln -s $INSTALL_ROOT/scripts/log/celery /etc/logrotate.d/celery
     sudo ln -s $INSTALL_ROOT/scripts/init/celeryd /etc/init.d/celeryd
+    sudo ln -s $INSTALL_ROOT/scripts/log/solr /etc/logrotate.d/solr
+    sudo ln -s $INSTALL_ROOT/scripts/init/solr /etc/init.d/solr
+    sudo ln -s $INSTALL_ROOT/scripts/init/scraper /etc/init.d/scraper
+    sudo ln -s $INSTALL_ROOT/scripts/log/scraper /etc/logrotate.d/scraper
+
+If this is a production machine, you can configure any of these to start up automatically with:
+
+    sudo update-rc.d solr defaults
     sudo update-rc.d celeryd defaults
+    sudo update-rc.d scraper defaults
+
+Starting and stopping daemons is done with:
+
+    sudo service solr start
+    sudo service solr stop
+    
+And the status can be checked with:
+
+    sudo service solr status
+
+Logs will be located at /var/log/{solr|celery|juriscraper}/.
+    
+
+#### Using `systemd`
+
+`systemd` turns a lot of the `SysV` idioms on their head. To install the `systemd` unit scripts, do the following:
+
+    sudo cp $INSTALL_ROOT/scripts/systemd/solr.service /etc/systemd/system/
+    sudo cp $INSTALL_ROOT/scripts/systemd/celery.service /etc/systemd/system/
+    sudo cp $INSTALL_ROOT/scripts/systemd/scraper.service /etc/systemd/system/
+    
+And to install their log configurations run:
+
+    sudo cp scripts/systemd/solr.conf /etc/systemd/journald.conf.d/
+    sudo cp scripts/systemd/celery.conf /etc/systemd/journald.conf.d/
+    sudo cp scripts/systemd/scraper.conf /etc/systemd/journald.conf.d/
+
+If this is a production machine, you can enable these scripts to start automatically with something like:
+
+    sudo systemctl enable {solr|celery|scraper}
+    
+By default, `systemd` doesn't save logs between reboots. To do so, create a folder and then restart the journalling service:
+
+    sudo mkdir /var/log/journal/
+    sudo systemctl restart systemd-journald
+
+Starting and stopping our services is done with:
+
+    sudo systemctl {start|stop} {solr|celery|scraper}
+    
+Status can be obtained with:
+
+    sudo systemctl status {solr|celery|scraper}
+    
+And logs can be followed with:
+
+    journalctl -u {solr|celery|scraper} -f
+    
 
 ### Populate the database
 To set up the DB schemas and initial data, run the following:
