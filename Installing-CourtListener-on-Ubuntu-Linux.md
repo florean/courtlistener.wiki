@@ -176,6 +176,15 @@ The Seal Rookery is a collection of court seals that we use in various places, m
 
 
 
+### Install the Reporters DB
+
+The [Reporters DB](https://github.com/freelawproject/reporters-db) is a database of all the reporters that we know about. It's used for finding citations across opinions. 
+
+Install it with:
+
+    sudo git clone https://github.com/freelawproject/reporters-db /usr/local/reporters_db
+    sudo ln -s /usr/local/reporters_db /usr/lib/python2.7/dist-packages/reporters_db
+
 ### Webserver: Apache
 
 This section is for production machines only (dev machines can use Django's `manage.py runserver` command instead):
