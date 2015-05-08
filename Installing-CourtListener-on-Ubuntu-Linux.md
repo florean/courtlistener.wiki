@@ -243,13 +243,13 @@ Logs will be located at /var/log/{solr|celery|juriscraper}/.
 
     sudo cp $INSTALL_ROOT/scripts/systemd/solr.service /etc/systemd/system/
     sudo cp $INSTALL_ROOT/scripts/systemd/celery.service /etc/systemd/system/
-    sudo cp $INSTALL_ROOT/scripts/systemd/scraper.service /etc/systemd/system/
+    sudo cp $INSTALL_ROOT/scripts/systemd/juriscraper.service /etc/systemd/system/
     
 And to install their log configurations run:
 
     sudo cp scripts/systemd/solr.conf /etc/systemd/journald.conf.d/
     sudo cp scripts/systemd/celery.conf /etc/systemd/journald.conf.d/
-    sudo cp scripts/systemd/scraper.conf /etc/systemd/journald.conf.d/
+    sudo cp scripts/systemd/juriscraper.conf /etc/systemd/journald.conf.d/
 
 If this is a production machine, you can enable these scripts to start automatically with something like:
 
