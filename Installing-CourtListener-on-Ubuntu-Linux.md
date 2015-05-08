@@ -43,7 +43,15 @@ Set up a system-wide variable reflecting the CourtListener install location:
     # Add a line like:
     INSTALL_ROOT="/var/www/court-listener"
 
-Load the variable by running:
+And add another line to define how much memory Solr should receive. In a production machine this will be something like:
+
+    CL_SOLR_XMX=30G
+
+In a dev machine it might be:
+
+    CL_SOLR_XMX=500M
+
+Save the file, then load the variables by running:
 
     source /etc/courtlistener
 
