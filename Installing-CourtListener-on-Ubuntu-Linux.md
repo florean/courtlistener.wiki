@@ -306,11 +306,13 @@ To set up the DB schemas and initial data, run the following:
     # South needs to be initialized, and some models migrated. This can get a bit nasty. In general, when this fails, you fix the minor errors that occur by giving South what it needs, and then you try, try again until it works. Our upgrade to [Django 1.7][17] may fix this by eliminating South.
     ./manage.py migrate
 
-Once that's done, check that the court data is up to date in your implementation. It should have been loaded into your database automatically when you ran syncdb. If this data appears stale from what's live on the site, request an update by asking us to run:
+Once that's done, the final step is to add the courts to the database using the fixture located at alert/search/fixtures/court_data.json. To do this, run:
+
+    manage.py loaddata alert/search/fixtures/court_data.json
+
+If this data appears stale from what's live on the site (this happens frequently when we add new jurisdictions), request an update by asking us to run:
 
     manage.py dumpdata search.court --indent=2 | sudo tee search/fixtures/court_data.json.
-
-You can inspect the default data by reviewing the contents of search/fixtures/court_data.json.
 
 ### OCR: Tesseract
 Somewhat optional in dev machines, but required for tests to pass.
