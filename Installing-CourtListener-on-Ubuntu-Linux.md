@@ -16,25 +16,8 @@ CourtListener was initially run on Ubuntu Server 10.04.3 LTS. It is now run on [
 
 After using the graphical installer for the OS, you can choose simply the OpenSSH server group of packages (and nothing else) and complete the Ubuntu installer.
 
-Once you have a working Ubuntu system, we install a bunch of things we'll be needing.
+Once you have a working Ubuntu system, it's onwards to getting the code.
 
-    sudo apt-get install autoconf automake antiword checkinstall curl daemon g++ gcc git imagemagick libjpeg62-dev libpng12-dev libtool libwpd-tools libxml2-dev libxslt-dev make openjdk-6-jre poppler-utils postgresql postgresql-server-dev-all python-dev python-pip subversion zlib1g-dev python-simplejson
-
-If this is a production machine, you'll also need:
-
-    apache2 apache2-dev libapache2-mod-wsgi rabbitmq-server 
-
-The above will install a lot of dependencies. That's fine. Then do:
-
-    sudo pip install chardet datadiff==1.1.5 python-dateutil==1.5 defusedxml  django==1.5.4 django-celery==3.0.11 docutils httplib2 ipython lxml==3.0.1 pil pylint pyparsing setuptools psycopg2==2.4.1 requests==2.2.1 django-cors-headers==0.13 django-debug-toolbar django-localflavor==1.0 pytz networkx==1.8.1 django-tastypie==0.10.0 south==0.8.4 python-mimeparse==0.1.4 --allow-external PIL --allow-unverified PIL
-
-And:
-
-    sudo pip install --index-url https://code.stripe.com --upgrade stripe
-
-And:
-
-    sudo pip install --allow-external eyeD3 --allow-unverified eyeD3 eyeD3==0.7.5
 
 ### The CourtListener and Juriscraper Code: Setup
 Set up a system-wide variable reflecting the CourtListener install location:
@@ -96,6 +79,23 @@ You'll need three passwords for your settings file '05-private.py' (two on a dev
 In `05-private.py`, copy one of the long random strings in to the settings file '05-private.py' as your database password, one as the Django SECRET_KEY. On a production machine, copy one as the CELERY_PASSWORD for celery.
 
 Fill in other fields such as admin name and email address, if needed.
+
+
+### Dependencies
+
+    sudo apt-get install autoconf automake antiword checkinstall curl daemon g++ gcc git imagemagick libjpeg62-dev libpng12-dev libtool libwpd-tools libxml2-dev libxslt-dev make openjdk-6-jre poppler-utils postgresql postgresql-server-dev-all python-dev python-pip subversion zlib1g-dev python-simplejson
+
+If this is a production machine, you'll also need:
+
+    apache2 apache2-dev libapache2-mod-wsgi rabbitmq-server 
+
+The above will install a lot of dependencies. That's fine. Then do:
+
+    pip install -r requirements.txt 
+    pip install --index-url https://code.stripe.com --upgrade stripe
+    pip install --allow-external PIL --allow-unverified PIL pil
+    pip install --allow-external eyeD3 --allow-unverified eyeD3 eyeD3==0.7.5
+
 
 ### Database: PostgreSQL
 
