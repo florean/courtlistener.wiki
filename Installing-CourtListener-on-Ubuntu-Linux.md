@@ -93,7 +93,7 @@ The above will install a lot of dependencies. That's fine. Then do:
 
     pip install -r requirements.txt 
     pip install --index-url https://code.stripe.com --upgrade stripe
-    pip install --allow-external eyeD3 --allow-unverified eyeD3 eyeD3==0.7.5
+    pip install --allow-external eyeD3 --allow-unverified eyeD3 eyeD3==0.7.8
 
 
 ### Database: PostgreSQL
