@@ -118,9 +118,13 @@ Look for the lines below and change 'peer' to 'md5' twice:
     # "local" is for Unix domain socket connections only
     local   all             all                                     md5
 
-Restart postgres to activate the changes:
+Restart postgres to activate the changes. In `init.d` systems:
 
     sudo service postgresql restart
+
+Or, with `systemd`:
+
+    sudo systemctl restart postgresql
 
 Then create the user:
 
@@ -129,9 +133,13 @@ Then create the user:
     Enter it again: [enter the long random password from 20-private.conf]
     Password: [enter the postgres password you set a moment ago]
 
-Restart postgres again:
+Restart postgres again. Init.d:
 
     sudo service postgresql restart
+
+Systemd:
+
+    sudo systemctl restart postgresql
 
 Have the django postgres user create the courtlistener database:
 
@@ -198,8 +206,10 @@ This section is for production machines only (dev machines can use Django's `man
     sudo a2enmod ssl
     # Add your site to apache
     sudo a2ensite courtlistener.com.conf
-    # And start up apache
+    # And start up apache with init.d
     sudo service apache2 reload
+    # Or with systemd:
+    sudo systemctl reload apache2
 
 Apache will be complaining about its fully qualified domain name, if you haven't set it yet. Don't worry.
 
