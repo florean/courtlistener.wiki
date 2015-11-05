@@ -12,19 +12,32 @@ We also have a Virtual Machine pre-configured for developers, using VMWare. Plea
 
 In many cases we use the default version of software included with an operating system, but we are making an effort to do version locking in as many of our dependencies as possible as we proceed. 
 
-CourtListener was initially run on Ubuntu Server 10.04.3 LTS. It is now run on [Ubuntu Server 12.04 LTS][2] and we [are working][upissue] to upgrade it to [Ubuntu Server 14.04.1 LTS][3].
+CourtListener was initially run on Ubuntu Server 10.04.3 LTS. It is now run on [Ubuntu Server 14.04.* LTS][3].
 
 After using the graphical installer for the OS, you can choose simply the OpenSSH server group of packages (and nothing else) and complete the Ubuntu installer.
 
-Once you have a working Ubuntu system, it's onwards to getting the code.
+Once you have a working Ubuntu system, it's onwards to getting dependencies.
+
+
+### Dependencies
+
+    sudo apt-get install autoconf automake antiword checkinstall curl daemon g++ gcc git imagemagick libjpeg62-dev libpng12-dev libtool libwpd-tools libxml2-dev libxslt-dev make openjdk-6-jre poppler-utils postgresql postgresql-server-dev-all python-dev python-pip subversion zlib1g-dev python-simplejson
+
+If this is a production machine, you'll also need:
+
+    apache2 apache2-dev libapache2-mod-wsgi
+
+The above will install a lot of dependencies. That's great. We'll install the Python dependencies once we have the CourtListener code.
+
 
 
 ### The CourtListener and Juriscraper Code: Setup
+
 Set up a system-wide variable reflecting the CourtListener install location:
 
     sudo vi /etc/courtlistener
     # Add a line like:
-    INSTALL_ROOT="/var/www/court-listener"
+    INSTALL_ROOT="/var/www/courtlistener"
 
 And add another line to define how much memory Solr should receive. In a production machine this will be something like:
 
@@ -43,22 +56,45 @@ You will now have a variable named $INSTALL_ROOT that you can access as needed d
 Get the code from our repository:
 
     sudo mkdir -p $INSTALL_ROOT
-    cd $INSTALL_ROOT/..
-    sudo chown -R www-data:www-data court-listener
+    sudo chown -R www-data:www-data $INSTALL_ROOT
     cd $INSTALL_ROOT
     sudo -u www-data git clone https://github.com/freelawproject/courtlistener .
 
-Link up the Django installation with our admin pages.
+Set up a virtualenv:
+
+    sudo pip install virtualenvwrapper
+
+Then edit `~/.bashrc` to have the following lines:
+
+    export WORKON_HOME=$HOME/.virtualenvs
+    export PROJECT_HOME=$HOME/Devel
+    source /usr/local/bin/virtualenvwrapper.sh
+
+Now set up your virtual environment:
+
+    cd ..
+    sudo mkdir .virtualenvs
+    sudo chown -R www-data:www-data .virtualenvs
+    sudo -u www-data virtualenv courtlistener
+    source courtlistener/bin/activate
+
+You are now inside the virtualenv, and you should see that your prompt changed. Link up the Django installation with our admin pages:
 
     PYTHON_SITES_PACKAGES_DIR=`python -c "from distutils.sysconfig import get_python_lib; print get_python_lib()"`
     sudo -u www-data ln -s $PYTHON_SITES_PACKAGES_DIR/django/contrib/admin/media $INSTALL_ROOT/alert/assets/media/adminMedia
+
+Install the Python dependencies:
+
+    cd $INSTALL_ROOT
+    sudo -H -u www-data ../.virtualenvs/courtlistener/bin/pip install -r requirements.txt 
+    sudo -H -u www-data ../.virtualenvs/courtlistener/bin/pip install --index-url https://code.stripe.com --upgrade stripe
 
 Create a directory for CourtListener's logs:
 
     sudo mkdir /var/log/courtlistener
     sudo chown -R www-data:www-data /var/log/courtlistener
 
-Install Juriscraper, our scraping framework by following the instructions on [it's homepage][1]:
+Install Juriscraper, our scraping framework by following the instructions on [its homepage][1].
 
 Test it in ipython to make sure everything worked:
 
@@ -70,7 +106,7 @@ CourtListener divides settings into multiple settings files which are read into 
 
 First, copy the example file to 05-private.py:
 
-    cp $INSTALL_ROOT/alert/settings/05-private.example $INSTALL_ROOT/alert/settings/05-private.py
+    cp $INSTALL_ROOT/cl/settings/05-private.example $INSTALL_ROOT/cl/settings/05-private.py
 
 You'll need three passwords for your settings file '05-private.py' (two on a dev machine). Create them by doing this as many times as necessary:
 
@@ -78,22 +114,28 @@ You'll need three passwords for your settings file '05-private.py' (two on a dev
 
 In `05-private.py`, copy one of the long random strings in to the settings file '05-private.py' as your database password, one as the Django SECRET_KEY. On a production machine, copy one as the CELERY_PASSWORD for celery.
 
-Fill in other fields such as admin name and email address, if needed.
+Fill in other fields such as admin name and email address, if needed. For the various payment variables, you'll need to gather those by creating accounts at the various websites, or you may be able to get them by emailing install-help@freelawproject.org. 
 
 
-### Dependencies
+### Install the Seal Rookery
 
-    sudo apt-get install autoconf automake antiword checkinstall curl daemon g++ gcc git imagemagick libjpeg62-dev libpng12-dev libtool libwpd-tools libxml2-dev libxslt-dev make openjdk-6-jre poppler-utils postgresql postgresql-server-dev-all python-dev python-pip subversion zlib1g-dev python-simplejson
+The Seal Rookery is a collection of court seals that we use in various places, most prominently on MP3's that we create. It's very easy to install, but quite large to download (502MB as of 2015-11-04):
 
-If this is a production machine, you'll also need:
+    sudo git clone https://github.com/freelawproject/seal-rookery /usr/local/seal_rookery
+    # Link it to your install of Python, 
+    sudo ln -s /usr/local/seal_rookery $INSTALL_ROOT/../.virtualenvs/courtlistener/bin/seal_rookery
+    
+You can also find updated installation instructions for it on its homepage.
 
-    apache2 apache2-dev libapache2-mod-wsgi rabbitmq-server 
 
-The above will install a lot of dependencies. That's fine. Then do:
+### Install the Reporters DB
 
-    pip install -r requirements.txt 
-    pip install --index-url https://code.stripe.com --upgrade stripe
-    pip install --allow-external eyeD3 --allow-unverified eyeD3 eyeD3==0.7.8
+The [Reporters DB](https://github.com/freelawproject/reporters-db) is a database of all the reporters that we know about. It's used for finding citations across opinions. 
+
+Install it with:
+
+    sudo git clone https://github.com/freelawproject/reporters-db /usr/local/reporters_db
+    sudo ln -s /usr/local/reporters_db  `python -c "from distutils.sysconfig import get_python_lib; print get_python_lib()"`/reporters_db
 
 
 ### Database: PostgreSQL
@@ -118,7 +160,7 @@ Look for the lines below and change 'peer' to 'md5' twice:
     # "local" is for Unix domain socket connections only
     local   all             all                                     md5
 
-Restart postgres to activate the changes. In `init.d` systems:
+Restart postgres to activate the changes. In `SysV` systems:
 
     sudo service postgresql restart
 
@@ -129,11 +171,11 @@ Or, with `systemd`:
 Then create the user:
 
     createuser -U postgres django --pwprompt --createdb
-    Enter password for new role: [enter the long random password from 20-private.conf]
-    Enter it again: [enter the long random password from 20-private.conf]
+    Enter password for new role: [enter the long random password from 10-private.conf]
+    Enter it again: [enter the long random password from 10-private.conf]
     Password: [enter the postgres password you set a moment ago]
 
-Restart postgres again. Init.d:
+Restart postgres again. SysV:
 
     sudo service postgresql restart
 
@@ -157,7 +199,8 @@ And it needs special permissions:
 
 Test this with:
 
-    python manage.py dbshell
+    cd $INSTALL_ROOT
+    manage.py dbshell
     courtlistener=> \q
 
 ### Search: Solr
@@ -169,28 +212,26 @@ The following installs Solr, an extremely powerful search engine that CourtListe
     sudo tar -x -f solr-4.1.0.tgz
     sudo mv solr-4.1.0 solr
     sudo mkdir /var/log/solr
+    
+    # Solr is now installed. The following sets the config and schema files from the CourtListener code.
     sudo mv /usr/local/solr/example/solr/collection1/conf/solrconfig.xml /usr/local/solr/example/solr/collection1/conf/solrconfig.orig
     sudo ln -s -f $INSTALL_ROOT/Solr/conf/solrconfig.xml /usr/local/solr/example/solr/collection1/conf/solrconfig.xml
     sudo ln -s -f $INSTALL_ROOT/Solr/conf/schema.xml /usr/local/solr/example/solr/collection1/conf/schema.xml
+    sudo cp -r /usr/local/solr/example/solr/collection1 /usr/local/solr/example/solr/audio
+    sudo ln -s -f /var/www/courtlistener/Solr/conf/audio_schema.xml /usr/local/solr/example/solr/audio/conf/schema.xml
+    
+    # Use Python to create a "core" in Solr for the oral argument search (opinion search comes OOTB):
+    sudo -H -u www-data ../.virtualenvs/courtlistener/bin/python ./manage.py shell
+    >>> from cl.lib.solr_core_admin import create_solr_core
+    >>> from cl import settings
+    >>> import os
+    >>> create_solr_core(
+       core_name='audio',
+       data_dir=os.path.join(settings.INSTALL_ROOT, 'Solr', 'data_audio'),
+       schema=os.path.join(settings.INSTALL_ROOT, 'Solr', 'conf', 'audio_schema.xml'),
+       instance_dir='/usr/local/solr/example/solr/audio',
+    )
 
-
-### Install the Seal Rookery
-
-The Seal Rookery is a collection of court seals that we use in various places, most prominently on MP3's that we create. It's very easy to install, but somewhat large to download:
-
-    sudo git clone https://github.com/freelawproject/seal-rookery /usr/local/seal_rookery
-    sudo ln -s /usr/local/seal_rookery /usr/lib/python2.7/dist-packages/seal_rookery
-
-
-
-### Install the Reporters DB
-
-The [Reporters DB](https://github.com/freelawproject/reporters-db) is a database of all the reporters that we know about. It's used for finding citations across opinions. 
-
-Install it with:
-
-    sudo git clone https://github.com/freelawproject/reporters-db /usr/local/reporters_db
-    sudo ln -s /usr/local/reporters_db /usr/lib/python2.7/dist-packages/reporters_db
 
 ### Webserver: Apache
 
@@ -199,7 +240,9 @@ This section is for production machines only (dev machines can use Django's `man
     # Install a special extension to Apache that we need.
     sudo apxs2 -cia $INSTALL_ROOT/apache/mod_xsendfile.c
     sudo ln -s $INSTALL_ROOT/apache/courtlistener.com.conf /etc/apache2/sites-available/courtlistener.com.conf
-    # Now edit /etc/apache2/sites-available/courtlistener.com.conf to replace instances of 'courtlistener.com' with whatever domain name you'll be using. Also, if you're not using Piwik you can delete those lines from the config.
+    # Now edit /etc/apache2/sites-available/courtlistener.com.conf to replace instances of 'courtlistener.com' with 
+    # whatever domain name you'll be using. Also, if you're not using Piwik you can delete those lines from the config,
+    # and if you've installed in a non-default location, you will want to update some of the paths in this file.
     # If you plan to use the rewrite engine to block bots, run:
     sudo a2enmod rewrite headers
     # If you plan to use ssl, run:
@@ -238,8 +281,6 @@ There are two popular ways that things are daemonized in the Linux world. The ol
 
 If you are using Ubuntu 14.10 or older, you can use our init scripts and logrotate scripts like so:
 
-    sudo ln -s $INSTALL_ROOT/scripts/log/celery /etc/logrotate.d/celery
-    sudo ln -s $INSTALL_ROOT/scripts/init/celeryd /etc/init.d/celeryd
     sudo ln -s $INSTALL_ROOT/scripts/log/solr /etc/logrotate.d/solr
     sudo ln -s $INSTALL_ROOT/scripts/init/solr /etc/init.d/solr
     sudo ln -s $INSTALL_ROOT/scripts/init/scraper /etc/init.d/scraper
@@ -312,12 +353,6 @@ To set up the DB schemas and initial data, run the following:
     Password (again):
     Superuser created successfully.
 
-    # South needs to be initialized, and some models migrated. This can get a bit nasty. In general, when this fails, you fix the minor errors that occur by giving South what it needs, and then you try, try again until it works. Our upgrade to [Django 1.7][17] may fix this by eliminating South.
-    ./manage.py migrate
-
-Once that's done, the final step is to add the courts to the database using the fixture located at alert/search/fixtures/court_data.json. To do this, run:
-
-    manage.py loaddata alert/search/fixtures/court_data.json
 
 If this data appears stale from what's live on the site (this happens frequently when we add new jurisdictions), request an update by asking us to run:
 
@@ -328,7 +363,7 @@ Somewhat optional in dev machines, but required for tests to pass.
 
 Install the dependencies:
 
-    sudo aptitude install imagemagick libpng12-dev zlib1g-dev autoconf automake
+    sudo apt-get install imagemagick libpng12-dev zlib1g-dev autoconf automake
     wget https://tesseract-ocr.googlecode.com/files/tesseract-ocr-3.02.02.tar.gz
     wget https://tesseract-ocr.googlecode.com/files/tesseract-ocr-3.02.eng.tar.gz
     wget https://leptonica.googlecode.com/files/leptonica-1.69.tar.gz
@@ -366,5 +401,4 @@ For assistance with these instructions, please contact install-help@freelawproje
 [2]: http://releases.ubuntu.com/12.04/
 [vm]: https://www.courtlistener.com/tools/free-law-machine/
 [3]: https://wiki.ubuntu.com/TrustyTahr/ReleaseNotes
-[upissue]: https://github.com/freelawproject/courtlistener/issues/288
 [17]: https://github.com/freelawproject/courtlistener/issues/287
