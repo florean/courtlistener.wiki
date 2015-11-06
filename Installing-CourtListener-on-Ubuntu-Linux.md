@@ -21,7 +21,7 @@ Once you have a working Ubuntu system, it's onwards to getting dependencies.
 
 ### Dependencies
 
-    sudo apt-get install autoconf automake antiword checkinstall curl daemon g++ gcc git imagemagick libjpeg62-dev libpng12-dev libtool libwpd-tools libxml2-dev libxslt-dev make openjdk-6-jre poppler-utils postgresql postgresql-server-dev-all python-dev python-pip subversion zlib1g-dev python-simplejson
+    sudo apt-get install autoconf automake antiword checkinstall curl daemon g++ gcc git imagemagick libjpeg62-dev libpng12-dev libtool libwpd-tools libxml2-dev libxslt-dev make openjdk-6-jre poppler-utils postgresql postgresql-server-dev-all python-dev python-pip python-simplejson subversion tcl8.5 zlib1g-dev 
 
 If this is a production machine, you'll also need:
 
@@ -258,19 +258,45 @@ Apache will be complaining about its fully qualified domain name, if you haven't
 
 
 
-### Task Management: celery and rabbitmq
-This section is only for production machines (dev machines will use an in-memory broker instead that simulates sending tasks to a task queue):
+### Task Management: celery and redis
 
-    sudo rabbitmqctl add_vhost "/celery"
-    sudo rabbitmqctl add_user celery [here you put the third random password from 20-private.conf without brackets]
-    sudo rabbitmqctl set_permissions -p "/celery" "celery" ".*" ".*" ".*"`
-    sudo useradd celery
-    sudo mkdir /var/log/celery
-    sudo mkdir /var/run/celery
-    sudo chown celery:celery /var/log/celery
-    sudo chown celery:celery /var/run/celery
-    sudo update-rc.d celeryd defaults
+Skip this section on dev machines, which survive just fine, thank you, without all this infrastructure.
 
+#### Background
+
+CourtListener runs a task server called Celery for two main reasons. First, it gets long-running processes off the main thread. For example, when a new oral argument file is added, it needs to be transcoded into a high-quality MP3. We **could** do that during the scraping process, but it's better to send that task to a task server, which will run it off the main thread, updating the database and returning any necessary files.
+
+The second reason we run a task queue is to get around Python's infamous Global Interpreter Lock (GIL). By using Celery, we can run highly-distributed processes such as indexing millions of database records from Solr, and we can do it across as many processes as we configure. 
+
+The third reason we run a task queue is because it allows you to run tasks on a separate server from the main web server. We don't yet have this set up, but we will need to soon, and we're laying the groundwork now. 
+
+A task server has two main parts. The first is a task broker, which keeps a database of tasks that need to be completed. We use Redis for this purpose, and we previously used RabbitMQ. The second part is receives tasks from Django and puts them in the database, while also getting tasks from the database in order to fulfill them.
+
+#### Installing Redis
+
+Installing Redis takes a moment. The place to begin is by [following the instructions on their site][install-redis].
+
+With those steps complete, Redis is installed but unconfigured and without log rotation. Let's get the configuration in place. Open `/etc/redis/6379.conf` (should have been created by your installation) and add the following line to the bottom:
+
+    include /etc/redis/redis_cl_overrides.conf
+
+That will include the customizations we've set up. Link up that file from the CL source code:
+
+    sudo ln -s $INSTALL_ROOT/scripts/etc/redis_cl_overrides.conf /etc/redis/redis_cl_overrides.conf
+
+We need a directory for logs:
+
+    sudo mkdir /var/log/redis
+
+Test your setup by starting redis:
+
+    sudo service redis_6379 start
+
+And then checking one of the customized settings:
+
+    127.0.0.1:6379> CONFIG GET daemonize
+    1) "daemonize"
+    2) "yes"
 
 
 ### Configure daemon and log management
@@ -281,15 +307,18 @@ There are two popular ways that things are daemonized in the Linux world. The ol
 
 If you are using Ubuntu 14.10 or older, you can use our init scripts and logrotate scripts like so:
 
-    sudo ln -s $INSTALL_ROOT/scripts/log/solr /etc/logrotate.d/solr
     sudo ln -s $INSTALL_ROOT/scripts/init/solr /etc/init.d/solr
+    sudo ln -s $INSTALL_ROOT/scripts/log/solr /etc/logrotate.d/solr
     sudo ln -s $INSTALL_ROOT/scripts/init/scraper /etc/init.d/scraper
     sudo ln -s $INSTALL_ROOT/scripts/log/scraper /etc/logrotate.d/scraper
+    sudo ln -s $INSTALL_ROOT/scripts/log/redis /etc/logrotate.d/redis
+    
 
 If this is a production machine, you can configure any of these to start up automatically with:
 
     sudo update-rc.d solr defaults
     sudo update-rc.d celeryd defaults
+    sudo update-rc.d redis_6379 defaults  # Usually done in Redis installation
     sudo update-rc.d scraper defaults
 
 Starting and stopping daemons is done with:
@@ -402,3 +431,4 @@ For assistance with these instructions, please contact install-help@freelawproje
 [vm]: https://www.courtlistener.com/tools/free-law-machine/
 [3]: https://wiki.ubuntu.com/TrustyTahr/ReleaseNotes
 [17]: https://github.com/freelawproject/courtlistener/issues/287
+[install-redis]: http://redis.io/topics/quickstart
