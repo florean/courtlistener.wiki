@@ -112,7 +112,7 @@ You'll need three passwords for your settings file '05-private.py' (two on a dev
 
     python -c 'from random import choice; print "".join([choice("abcdefghijklmnopqrstuvwxyz0123456789") for i in range(50)]);'
 
-In `05-private.py`, copy one of the long random strings in to the settings file '05-private.py' as your database password, one as the Django SECRET_KEY. On a production machine, copy one as the CELERY_PASSWORD for celery.
+In `05-private.py`, copy one of the long random strings in to the settings file '05-private.py' as your database password, one as the Django SECRET_KEY.
 
 Fill in other fields such as admin name and email address, if needed. For the various payment variables, you'll need to gather those by creating accounts at the various websites, or you may be able to get them by emailing install-help@freelawproject.org. 
 
@@ -270,7 +270,8 @@ The second reason we run a task queue is to get around Python's infamous Global 
 
 The third reason we run a task queue is because it allows you to run tasks on a separate server from the main web server. We don't yet have this set up, but we will need to soon, and we're laying the groundwork now. 
 
-A task server has two main parts. The first is a task broker, which keeps a database of tasks that need to be completed. We use Redis for this purpose, and we previously used RabbitMQ. The second part is receives tasks from Django and puts them in the database, while also getting tasks from the database in order to fulfill them.
+A task server has two main parts. The first is a task broker, which keeps a database of tasks that need to be completed. We use Redis for this purpose, and we previously used RabbitMQ. The second part is the worker daemon, which receives tasks from Django and puts them in the database, while also getting tasks from the database in order to fulfill them.
+
 
 #### Installing Redis
 
@@ -298,10 +299,22 @@ And then checking one of the customized settings:
     1) "daemonize"
     2) "yes"
 
+If `daemonize` returns `no`, something is amiss. Else, we press on!
+
+
+#### Celery
+
+Getting Celery installed and configured is [one of the worst things in the world][so], but you'll be happy to know most of it is now done for you. Again, if you're on a dev machine, you can skip this step. Otherwise, to set up Celery, you need to simply ink up the celery configuration file by running:
+
+    sudo cp $INSTALL_ROOT/scripts/etc/celeryd /etc/default/celeryd
+    
+Normally we'd do a `ln` instead, but it won't allow that. You'll want to look into that file and see the settings it has provided for you. Some interesting assumptions there.
+    
 
 ### Configure daemon and log management
 
 There are two popular ways that things are daemonized in the Linux world. The older way is called `SysV` and it uses init scripts. The new way is called `systemd` and uses unit scripts. In Ubuntu 15.04, the switch was made from SysV to systemd, so depending on the version of your OS you'll need to take a different route here.
+
 
 #### Using `init` and `logrotate`
 
@@ -309,9 +322,15 @@ If you are using Ubuntu 14.10 or older, you can use our init scripts and logrota
 
     sudo ln -s $INSTALL_ROOT/scripts/init/solr /etc/init.d/solr
     sudo ln -s $INSTALL_ROOT/scripts/log/solr /etc/logrotate.d/solr
+    
     sudo ln -s $INSTALL_ROOT/scripts/init/scraper /etc/init.d/scraper
     sudo ln -s $INSTALL_ROOT/scripts/log/scraper /etc/logrotate.d/scraper
+    
+    # You installed the init as part of the install process, so not repeated here.
     sudo ln -s $INSTALL_ROOT/scripts/log/redis /etc/logrotate.d/redis
+    
+    sudo ln -s $INSTALL_ROOT/scripts/log/celery /etc/logrotate.d/celery
+    sudo ln -s $INSTALL_ROOT/scripts/init/celeryd /etc/init.d/celeryd
     
 
 If this is a production machine, you can configure any of these to start up automatically with:
@@ -432,3 +451,4 @@ For assistance with these instructions, please contact install-help@freelawproje
 [3]: https://wiki.ubuntu.com/TrustyTahr/ReleaseNotes
 [17]: https://github.com/freelawproject/courtlistener/issues/287
 [install-redis]: http://redis.io/topics/quickstart
+[so]: http://stackoverflow.com/questions/33560026/how-to-configure-celery-daemon-with-django
