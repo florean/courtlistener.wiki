@@ -436,6 +436,14 @@ Install the dependencies:
     # Move your OCR data over to support good fonts
     sudo cp $INSTALL_ROOT/OCR/eng.traineddata /usr/local/share/tessdata/
 
+### Libav Tools
+
+Also required for tests to pass. [Libav](https://libav.org/) contains the audio conversion tools, specifically the `avconv` audio-video converter.
+
+```bash
+sudo apt-get install libav-tools
+```
+
 ## Additional Software Installation and Configuration for Mirror/Site Maintainers
 * Automated Tasks: cron jobs
 * Sending Emails Securely: sendmail + DKIM + hostname
