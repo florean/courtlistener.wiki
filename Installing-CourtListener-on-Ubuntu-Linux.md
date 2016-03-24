@@ -321,16 +321,11 @@ There are two popular ways that things are daemonized in the Linux world. The ol
 If you are using Ubuntu 14.10 or older, you can use our init scripts and logrotate scripts like so:
 
     sudo ln -s $INSTALL_ROOT/scripts/init/solr /etc/init.d/solr
-    sudo ln -s $INSTALL_ROOT/scripts/log/solr /etc/logrotate.d/solr
-    
     sudo ln -s $INSTALL_ROOT/scripts/init/scraper /etc/init.d/scraper
-    sudo ln -s $INSTALL_ROOT/scripts/log/scraper /etc/logrotate.d/scraper
-    
-    # You installed the init as part of the install process, so not repeated here.
-    sudo ln -s $INSTALL_ROOT/scripts/log/redis /etc/logrotate.d/redis
-    
-    sudo ln -s $INSTALL_ROOT/scripts/log/celery /etc/logrotate.d/celery
     sudo ln -s $INSTALL_ROOT/scripts/init/celeryd /etc/init.d/celeryd
+    
+    # Logrotate requires *copies* of the files, not symlinks. (See https://superuser.com/questions/793013/)
+    sudo cp $INSTALL_ROOT/scripts/log/* /etc/logrotate.d/
     
 
 If this is a production machine, you can configure any of these to start up automatically with:
