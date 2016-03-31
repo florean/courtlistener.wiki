@@ -219,8 +219,10 @@ The following installs Solr, an extremely powerful search engine that CourtListe
     sudo ln -s -f $INSTALL_ROOT/Solr/conf/schema.xml /usr/local/solr/example/solr/collection1/conf/schema.xml
     sudo cp -r /usr/local/solr/example/solr/collection1 /usr/local/solr/example/solr/audio
     sudo ln -s -f /var/www/courtlistener/Solr/conf/audio_schema.xml /usr/local/solr/example/solr/audio/conf/schema.xml
+    sudo cp -r /usr/local/solr/example/solr/collection1 /usr/local/solr/example/solr/person
+    sudo ln -s -f /var/www/courtlistener/Solr/conf/person_schema.xml /usr/local/solr/example/solr/person/conf/schema.xml
     
-    # Use Python to create a "core" in Solr for the oral argument search (opinion search comes OOTB):
+    # Use Python to create a "core" in Solr for the oral argument, and person search (opinion search comes OOTB):
     sudo -H -u www-data ../.virtualenvs/courtlistener/bin/python ./manage.py shell
     >>> from cl.lib.solr_core_admin import create_solr_core
     >>> from cl import settings
@@ -230,6 +232,13 @@ The following installs Solr, an extremely powerful search engine that CourtListe
        data_dir=os.path.join(settings.INSTALL_ROOT, 'Solr', 'data_audio'),
        schema=os.path.join(settings.INSTALL_ROOT, 'Solr', 'conf', 'audio_schema.xml'),
        instance_dir='/usr/local/solr/example/solr/audio',
+    )
+    >>> create_solr_core(
+        core_name='person',
+        data_dir=os.path.join(settings.INSTALL_ROOT, 'Solr', 'data_person'),
+        schema=os.path.join(settings.INSTALL_ROOT, 'Solr', 'conf',
+                            'person_schema.xml'),
+        instance_dir='/usr/local/solr/example/solr/person',
     )
 
 
