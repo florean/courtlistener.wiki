@@ -117,7 +117,7 @@ In `05-private.py`, copy one of the long random strings in to the settings file 
 Fill in other fields such as admin name and email address, if needed. For the various payment variables, you'll need to gather those by creating accounts at the various websites, or you may be able to get them by emailing install-help@freelawproject.org. 
 
 
-### Install the Seal Rookery
+### Install the Seal Rookery and Judge Pics
 
 The Seal Rookery is a collection of court seals that we use in various places, most prominently on MP3's that we create. It's very easy to install, but quite large to download (502MB as of 2015-11-04):
 
@@ -125,8 +125,14 @@ The Seal Rookery is a collection of court seals that we use in various places, m
     # Link it to your install of Python, 
     sudo ln -s /usr/local/seal_rookery $INSTALL_ROOT/../.virtualenvs/courtlistener/bin/seal_rookery
     
-You can also find updated installation instructions for it on its homepage.
+You can also find updated installation instructions for it on its homepage, which are sometimes more up to date.
 
+The Judge Pics repository is a similar collection, but of about 250 judicial portraits. It's installed in essentially the same way:
+
+    sudo git clone https://github.com/freelawproject/judge-pics /usr/local/judge_pics
+    sudo ln -s /usr/local/judge_pics `python -c "from distutils.sysconfig import get_python_lib; print get_python_lib()"`/judge_pics
+
+Again, you might find more up to date instructions [in the repository itself][judge-pics].
 
 ### Install the Reporters DB
 
@@ -464,3 +470,4 @@ For assistance with these instructions, please contact install-help@freelawproje
 [17]: https://github.com/freelawproject/courtlistener/issues/287
 [install-redis]: http://redis.io/topics/quickstart
 [so]: http://stackoverflow.com/questions/33560026/how-to-configure-celery-daemon-with-django
+[judge-pics]: https://github.com/freelawproject/judge-pics/#installation
