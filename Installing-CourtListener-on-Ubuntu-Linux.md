@@ -134,6 +134,8 @@ The Judge Pics repository is a similar collection, but of about 250 judicial por
 
 Again, you might find more up to date instructions [in the repository itself][judge-pics].
 
+
+
 ### Install the Reporters DB
 
 The [Reporters DB](https://github.com/freelawproject/reporters-db) is a database of all the reporters that we know about. It's used for finding citations across opinions. 
@@ -142,6 +144,21 @@ Install it with:
 
     sudo git clone https://github.com/freelawproject/reporters-db /usr/local/reporters_db
     sudo ln -s /usr/local/reporters_db  `python -c "from distutils.sysconfig import get_python_lib; print get_python_lib()"`/reporters_db
+
+
+### PhandomJS
+
+If this is a development machine, you'll need to install phantomjs on it to run tests. To install phantomjs, simply: 
+
+    # download the correct version of the binary
+    cd /tmp
+    wget https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-2.1.1-linux-x86_64.tar.bz2
+
+    # Unpack it
+    tar -x -f phantomjs-2.1.1-linux-x86_64.tar.bz2 
+ 
+    # And copy it to the correct location
+    sudo cp phantomjs-2.1.1-linux-x86_64/bin/phantomjs /usr/local/phantomjs/phantomjs
 
 
 ### Database: PostgreSQL
@@ -208,6 +225,9 @@ Test this with:
     cd $INSTALL_ROOT
     manage.py dbshell
     courtlistener=> \q
+
+
+
 
 ### Search: Solr
 
@@ -401,6 +421,8 @@ If this data appears stale from what's live on the site (this happens frequently
 
     manage.py dumpdata search.court --indent=2 | sudo tee search/fixtures/court_data.json.
 
+
+
 ### OCR: Tesseract
 Somewhat optional in dev machines, but required for tests to pass.
 
@@ -430,6 +452,8 @@ Install the dependencies:
 
     # Move your OCR data over to support good fonts
     sudo cp $INSTALL_ROOT/OCR/eng.traineddata /usr/local/share/tessdata/
+
+
 
 ### Libav Tools
 
