@@ -89,6 +89,10 @@ Install the Python dependencies:
     sudo -H -u www-data ../.virtualenvs/courtlistener/bin/pip install -r requirements.txt 
     sudo -H -u www-data ../.virtualenvs/courtlistener/bin/pip install --index-url https://code.stripe.com --upgrade stripe
 
+Update the court seals by running:
+
+    sudo -H -u www-data ../.virtualenvs/courtlistener/bin/update-seals
+
 Create a directory for CourtListener's logs:
 
     sudo mkdir /var/log/courtlistener
@@ -119,15 +123,7 @@ Fill in other fields such as admin name and email address, if needed. For the va
 
 ### Install the Seal Rookery and Judge Pics
 
-The Seal Rookery is a collection of court seals that we use in various places, most prominently on MP3's that we create. It's very easy to install, but quite large to download (502MB as of 2015-11-04):
-
-    sudo git clone https://github.com/freelawproject/seal-rookery /usr/local/seal_rookery
-    # Link it to your install of Python, 
-    sudo ln -s /usr/local/seal_rookery $INSTALL_ROOT/../.virtualenvs/courtlistener/bin/seal_rookery
-    
-You can also find updated installation instructions for it on its homepage, which are sometimes more up to date.
-
-The Judge Pics repository is a similar collection, but of about 250 judicial portraits. It's installed in essentially the same way:
+The Judge Pics repository is a collection of judicial portraits that we use in various places. Install it with:
 
     sudo git clone https://github.com/freelawproject/judge-pics /usr/local/judge_pics
     sudo ln -s /usr/local/judge_pics `python -c "from distutils.sysconfig import get_python_lib; print get_python_lib()"`/judge_pics
