@@ -425,28 +425,29 @@ Somewhat optional in dev machines, but required for tests to pass.
 Install the dependencies:
 
     sudo apt-get install imagemagick libpng12-dev zlib1g-dev autoconf automake
-    wget https://tesseract-ocr.googlecode.com/files/tesseract-ocr-3.02.02.tar.gz
+    wget https://github.com/tesseract-ocr/tesseract/archive/3.04.01.zip
     wget https://tesseract-ocr.googlecode.com/files/tesseract-ocr-3.02.eng.tar.gz
-    wget https://leptonica.googlecode.com/files/leptonica-1.69.tar.gz
-    tar -zvxf tesseract-ocr-3.02.02.tar.gz
-    tar -zvxf tesseract-ocr-3.02.eng.tar.gz
-    tar -zvxf leptonica-1.69.tar.gz
+    wget https://github.com/DanBloomberg/leptonica/archive/v1.73.zip
+    unzip 3.04.01.zip
+    unzip v1.73.zip     
+    unzip     
 
     # Install leptonica
-    cd leptonica-1.69
+    cd leptonica-1.73
+    chmod +x configure
     ./configure 
     make
     sudo make install
 
     # Install tesseract
-    cd ../tesseract-ocr
+    cd ../tesseract-3.04.01
     ./autogen.sh
     ./configure
     make
     sudo make install
     sudo ldconfig
 
-    # Move your OCR data over to support good fonts
+    # Move your OCR data over to support wacky legal fonts
     sudo cp $INSTALL_ROOT/OCR/eng.traineddata /usr/local/share/tessdata/
 
 
