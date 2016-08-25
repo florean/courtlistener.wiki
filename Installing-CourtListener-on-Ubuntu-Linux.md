@@ -430,7 +430,7 @@ Install the dependencies:
     wget https://github.com/DanBloomberg/leptonica/archive/v1.73.zip
     unzip 3.04.01.zip
     unzip v1.73.zip     
-    unzip     
+    tar -x -f tesseract-ocr-3.02.eng.tar.gz
 
     # Install leptonica
     cd leptonica-1.73
