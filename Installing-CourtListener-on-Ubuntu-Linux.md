@@ -8,7 +8,7 @@ Please change this document if you discover errors or even just email us fixes f
 ### 1.0. Operating System: Ubuntu GNU/Linux
 This guide is written for people installing CourtListener either for development or production purposes, and is kept up to date as requirements and dependencies change. 
 
-We also have a Virtual Machine pre-configured for developers, using VMWare. Please find it [here][vm]. If you're able to run CourtListener directly with it, you will no longer have to follow this guide. If it is out of date, we will be happy to update it for you and release an updated image. Just ask.
+We also have a Vagrant Machine pre-configured for developers. Please find information [here][vm]. If you're able to run CourtListener directly with it, you will no longer have to follow this guide. If it is out of date, we will be happy to update it for you and release an updated image. Just ask.
 
 In many cases we use the default version of software included with an operating system, but we are making an effort to do version locking in as many of our dependencies as possible as we proceed. 
 
@@ -75,13 +75,13 @@ Now set up your virtual environment:
     cd ..
     sudo mkdir .virtualenvs
     sudo chown -R www-data:www-data .virtualenvs
-    sudo -u www-data virtualenv courtlistener
-    source courtlistener/bin/activate
+    sudo -u www-data virtualenv .virtualenvs/courtlistener
+    source .virtualenvs/courtlistener/bin/activate
 
 You are now inside the virtualenv, and you should see that your prompt changed. Link up the Django installation with our admin pages:
 
     PYTHON_SITES_PACKAGES_DIR=`python -c "from distutils.sysconfig import get_python_lib; print get_python_lib()"`
-    sudo -u www-data ln -s $PYTHON_SITES_PACKAGES_DIR/django/contrib/admin/media $INSTALL_ROOT/alert/assets/media/adminMedia
+    sudo -u www-data ln -s $PYTHON_SITES_PACKAGES_DIR/django/contrib/admin/media $INSTALL_ROOT/cl/assets/media/adminMedia
 
 Install the Python dependencies:
 
@@ -110,7 +110,7 @@ CourtListener divides settings into multiple settings files which are read into 
 
 First, copy the example file to 05-private.py:
 
-    cp $INSTALL_ROOT/cl/settings/05-private.example $INSTALL_ROOT/cl/settings/05-private.py
+    sudo cp $INSTALL_ROOT/cl/settings/05-private.example $INSTALL_ROOT/cl/settings/05-private.py
 
 You'll need three passwords for your settings file '05-private.py' (two on a dev machine). Create them by doing this as many times as necessary:
 
@@ -121,7 +121,7 @@ In `05-private.py`, copy one of the long random strings in to the settings file 
 Fill in other fields such as admin name and email address, if needed. For the various payment variables, you'll need to gather those by creating accounts at the various websites, or you may be able to get them by emailing install-help@freelawproject.org. 
 
 
-### Install the Seal Rookery and Judge Pics
+### Install Judge Pics
 
 The Judge Pics repository is a collection of judicial portraits that we use in various places. Install it with:
 
@@ -276,7 +276,7 @@ Apache will be complaining about its fully qualified domain name, if you haven't
 
 ### Task Management: celery and redis
 
-Skip this section on dev machines, which survive just fine, thank you, without all this infrastructure.
+Skip this section on dev machines, which do just fine, thank you, without all this infrastructure.
 
 #### Background
 
@@ -286,7 +286,7 @@ The second reason we run a task queue is to get around Python's infamous Global 
 
 The third reason we run a task queue is because it allows you to run tasks on a separate server from the main web server. We don't yet have this set up, but we will need to soon, and we're laying the groundwork now. 
 
-A task server has two main parts. The first is a task broker, which keeps a database of tasks that need to be completed. We use Redis for this purpose, and we previously used RabbitMQ. The second part is the worker daemon, which receives tasks from Django and puts them in the database, while also getting tasks from the database in order to fulfill them.
+A task server has two main parts. The first is a task broker, which keeps a database of tasks that need to be completed. We use Redis for this purpose, and we previously used RabbitMQ. The second part is the worker daemon, which receives tasks from Django and puts them in the Broker, while also getting tasks from the Broker in order to fulfill them.
 
 
 #### Installing Redis
@@ -311,6 +311,7 @@ Test your setup by starting redis:
 
 And then checking one of the customized settings:
 
+    redis-cli
     127.0.0.1:6379> CONFIG GET daemonize
     1) "daemonize"
     2) "yes"
@@ -320,7 +321,7 @@ If `daemonize` returns `no`, something is amiss. Else, we press on!
 
 #### Celery
 
-Getting Celery installed and configured is [one of the worst things in the world][so], but you'll be happy to know most of it is now done for you. Again, if you're on a dev machine, you can skip this step. Otherwise, to set up Celery, you need to simply ink up the celery configuration file by running:
+Getting Celery installed and configured is [very difficult][so], but you'll be happy to know most of it is now done for you. Again, if you're on a dev machine, you can skip this step. Otherwise, to set up Celery, you need to simply link up the celery configuration file by running:
 
     sudo cp $INSTALL_ROOT/scripts/etc/celeryd /etc/default/celeryd
     
@@ -471,7 +472,7 @@ For assistance with these instructions, please contact install-help@freelawproje
 
 [1]: https://github.com/freelawproject/juriscraper/
 [2]: http://releases.ubuntu.com/12.04/
-[vm]: https://www.courtlistener.com/tools/free-law-machine/
+[vm]: https://free.law/2016/03/01/its-easier-than-ever-to-contribute-to-courtlistener-and-free-law-project/
 [3]: https://wiki.ubuntu.com/TrustyTahr/ReleaseNotes
 [17]: https://github.com/freelawproject/courtlistener/issues/287
 [install-redis]: http://redis.io/topics/quickstart
