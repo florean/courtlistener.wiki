@@ -21,7 +21,7 @@ Once you have a working Ubuntu system, it's onwards to getting dependencies.
 
 ### Dependencies
 
-    sudo apt-get install autoconf automake antiword checkinstall curl daemon html2ps g++ gcc git imagemagick libmagickwand-dev libjpeg62 libjpeg62-dev libpng12-dev libtool libwpd-tools libxml2-dev libxslt-dev make openjdk-6-jre poppler-utils postgresql postgresql-server-dev-all python-dev python-pip python-simplejson subversion tcl8.5 zlib1g-dev 
+    sudo apt-get install autoconf automake antiword checkinstall curl daemon html2ps g++ gcc git imagemagick libmagickwand-dev libjpeg62 libjpeg62-dev libpng12-dev libtool libwpd-tools libxml2-dev libxslt-dev make ntp openjdk-6-jre poppler-utils postgresql postgresql-server-dev-all python-dev python-pip python-simplejson subversion tcl8.5 zlib1g-dev 
 
 If this is a production machine, you'll also need:
 
