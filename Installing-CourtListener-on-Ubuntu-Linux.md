@@ -241,7 +241,7 @@ The following installs Solr, an extremely powerful search engine that CourtListe
 
     sudo cp -r /usr/local/solr/example/solr/collection1 /usr/local/solr/example/solr/audio
     sudo cp -r /usr/local/solr/example/solr/collection1 /usr/local/solr/example/solr/person
-    sudo cp -r /usr/local/solr/example/solr/collection1 /usr/local/solr/example/solr/dockets
+    sudo cp -r /usr/local/solr/example/solr/collection1 /usr/local/solr/example/solr/recap
     
     # Use Python to create a "core" in Solr for the oral argument, person, docket and opinion search:
     sudo -H -u www-data ../.virtualenvs/courtlistener/bin/python ./manage.py shell
