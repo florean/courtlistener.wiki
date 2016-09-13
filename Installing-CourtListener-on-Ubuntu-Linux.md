@@ -21,7 +21,7 @@ Once you have a working Ubuntu system, it's onwards to getting dependencies.
 
 ### Dependencies
 
-    sudo apt-get install autoconf automake antiword checkinstall curl daemon html2ps g++ gcc git imagemagick libmagickwand-dev libjpeg62 libjpeg62-dev libpng12-dev libtool libwpd-tools libxml2-dev libxslt-dev make ntp openjdk-6-jre poppler-utils postgresql postgresql-server-dev-all python-dev python-pip python-simplejson subversion tcl8.5 zlib1g-dev 
+    sudo apt-get install autoconf automake antiword checkinstall curl daemon html2ps g++ gcc git imagemagick libmagickwand-dev libjpeg62 libjpeg62-dev libpng12-dev libtool libwpd-tools libxml2-dev libxslt-dev make ntp openjdk-7-jre poppler-utils postgresql postgresql-server-dev-all python-dev python-pip python-simplejson subversion tcl8.5 zlib1g-dev 
 
 If this is a production machine, you'll also need:
 
@@ -230,9 +230,9 @@ Test this with:
 The following installs Solr, an extremely powerful search engine that CourtListener uses. Complete the following commands:
 
     cd /usr/local/
-    sudo wget https://archive.apache.org/dist/lucene/solr/4.1.0/solr-4.1.0.tgz
-    sudo tar -x -f solr-4.1.0.tgz
-    sudo mv solr-4.1.0 solr
+    sudo wget https://archive.apache.org/dist/lucene/solr/4.10.4/solr-4.10.4.tgz
+    sudo tar -x -f solr-4.10.4.tgz
+    sudo mv solr-4.10.4 solr
     sudo mkdir /var/log/solr
     
     # Solr is now installed. The following sets the config and schema files from the CourtListener code.
