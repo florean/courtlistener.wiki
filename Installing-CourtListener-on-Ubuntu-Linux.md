@@ -1,6 +1,12 @@
-# NEWS! NEWS! NEWS! 
+# NEWS! NEWS! NEWS!
 
-For years, this was the official guidance for installing CourtListener and all the related dependencies. But no more! In issue #569 we automated the bulk of this so that it is automated. See the readme for details.
+**2016-09-20 &mdash; For Immediate Release**
+
+For years, this was the official guidance for installing CourtListener and all the related dependencies. But no more! In [issue #569][569] we automated this process so it's much easier. See the readme for details. 
+
+These notes are still pretty good for the time being, but they'll slowly fall into obsolescence. 
+
+For more information, contact Free Law Project.
 
 
 # How To Install and Maintain CourtListener
@@ -480,7 +486,7 @@ sudo apt-get install libav-tools
 
 
 ## Contact
-For assistance with these instructions, please contact install-help@freelawproject.org
+For assistance with these instructions, please contact install-help@free.law
 
 [1]: https://github.com/freelawproject/juriscraper/
 [2]: http://releases.ubuntu.com/12.04/
@@ -490,3 +496,4 @@ For assistance with these instructions, please contact install-help@freelawproje
 [install-redis]: http://redis.io/topics/quickstart
 [so]: http://stackoverflow.com/questions/33560026/how-to-configure-celery-daemon-with-django
 [judge-pics]: https://github.com/freelawproject/judge-pics/#installation
+[569]: https://github.com/freelawproject/courtlistener/issues/569
