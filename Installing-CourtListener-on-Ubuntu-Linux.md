@@ -1,5 +1,17 @@
+# NEWS! NEWS! NEWS! 
+
+For years, this was the official guidance for installing CourtListener and all the related dependencies. But no more! In issue #569 we automated the bulk of this so that it is automated. See the readme for details.
+
+
 # How To Install and Maintain CourtListener
+
 ## 0. UPDATE STATUS
+
+
+
+
+
+
 This document should always be considered in flux. It works well about 95% of the time, if you are careful and everything properly falls into place. On the other hand, there are a *lot* of dependencies for CourtListener, so things do change underneath us from time to time, especially where dependencies are not version-locked. 
 
 Please change this document if you discover errors or even just email us fixes for us to make.
