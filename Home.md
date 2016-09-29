@@ -1,7 +1,9 @@
-Welcome to the courtlistener wiki!
+## Welcome
 
 We only have a few pages, but you can set up more if you think they'd be useful:
 
- - [How to install and configure CourtListener on your dev machine or server][1].
+ - [Configuration on CourtListener][2]
+ - [How to install and configure CourtListener (obsolete but useful)][1].
 
 [1]: https://github.com/freelawproject/courtlistener/wiki/Installing-CourtListener-on-Ubuntu-Linux
+[2]: https://github.com/freelawproject/courtlistener/wiki/Configuration-on-CourtListener
