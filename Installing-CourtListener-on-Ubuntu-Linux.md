@@ -309,7 +309,7 @@ A task server has two main parts. The first is a task broker, which keeps a data
 
 #### Installing Redis
 
-Installing Redis takes a moment. The place to begin is by [following the instructions on their site][install-redis].
+Installing Redis takes a moment. The place to begin is by [following the instructions on their site][install-redis]. Do not bother with the configuration steps, however. We'll do those next.
 
 With those steps complete, Redis is installed but unconfigured and without log rotation. Let's get the configuration in place. Open `/etc/redis/6379.conf` (should have been created by your installation) and add the following line to the bottom:
 
