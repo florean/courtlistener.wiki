@@ -384,7 +384,7 @@ Logs will be located at /var/log/{solr|celery|juriscraper}/.
 
 #### Using `systemd`
 
-`systemd` turns a lot of the `SysV` idioms on their head. To install the `systemd` unit scripts, do the following:
+`systemd` turns a lot of the `SysV` idioms on their head. To install the `systemd` unit scripts, do the following (note that Celery is broken! The script provided by Celery is no good, and you'll need to tweak it. There's no working script in the codebase, so you're headed into uncharted territory, and we'd appreciate a fix.):
 
     sudo cp $INSTALL_ROOT/scripts/systemd/solr.service /etc/systemd/system/
     sudo cp $INSTALL_ROOT/scripts/systemd/celery.service /etc/systemd/system/
