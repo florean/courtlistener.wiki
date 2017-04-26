@@ -396,6 +396,8 @@ And to install their log configurations run:
     sudo cp scripts/systemd/celery.conf /etc/systemd/journald.conf.d/
     sudo cp scripts/systemd/juriscraper.conf /etc/systemd/journald.conf.d/
 
+If `journald.conf.d` doesn't exist, feel free to create it.
+
 If this is a production machine, you can enable these scripts to start automatically with something like:
 
     sudo systemctl enable {solr|celery|scraper}
