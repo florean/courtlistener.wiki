@@ -160,7 +160,7 @@ Install it with:
     sudo ln -s /usr/local/reporters_db  `python -c "from distutils.sysconfig import get_python_lib; print get_python_lib()"`/reporters_db
 
 
-### PhandomJS
+### PhantomJS
 
 If this is a development machine, you'll need to install phantomjs on it to run tests. To install phantomjs, simply: 
 
