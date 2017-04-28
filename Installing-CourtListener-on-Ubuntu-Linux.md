@@ -174,6 +174,10 @@ If this is a development machine, you'll need to install phantomjs on it to run 
     # And copy it to the correct location
     sudo cp phantomjs-2.1.1-linux-x86_64/bin/phantomjs /usr/local/phantomjs/phantomjs
 
+    # Install chrome and selenium, linking chromedriver to your path
+    sudo apt-get install selenium chromium-chromedriver
+    sudo ln -s "/usr/lib/chromium-browser/chromedriver" /usr/bin/chromedriver
+
 
 ### Database: PostgreSQL
 
