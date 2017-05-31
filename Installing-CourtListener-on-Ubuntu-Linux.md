@@ -467,7 +467,7 @@ Install the dependencies:
     # Install tesseract
     cd ../tesseract-3.04.01
     ./autogen.sh
-    ./configure
+    ./configure (use configure --disable-openmp to disable parallelization and get better batch performance in 4.x)
     make
     sudo make install
     sudo ldconfig
