@@ -20,4 +20,3 @@ Currently, some of this can be obtained with:
 4. Once the data is in hand, make it into JSON files, or just paste it into the email itself. 
 
 5. Send the email.
- - 
