@@ -1,45 +1,24 @@
-# NEWS! NEWS! NEWS!
+# Latest Status
 
-**2016-09-20 &mdash; For Immediate Release**
+**2019-08-12** - We're finally using a docker compose file for this, though this page still has historical value. See DEVELOPING.md for details.
 
-For years, this was the official guidance for installing CourtListener and all the related dependencies. But no more! In [issue #569][569] we automated this process so it's much easier. See the readme for details. 
+For more information, contact Free Law Project. Please remember to update this document if you discover errors or omissions.
 
-These notes are still pretty good for the time being, but they'll slowly fall into obsolescence. 
-
-For more information, contact Free Law Project.
+Thank you! 
 
 
 # How To Install and Maintain CourtListener
 
-## 0. UPDATE STATUS
-
-
-
-
-
-
-This document should always be considered in flux. It works well about 95% of the time, if you are careful and everything properly falls into place. On the other hand, there are a *lot* of dependencies for CourtListener, so things do change underneath us from time to time, especially where dependencies are not version-locked. 
-
-Please change this document if you discover errors or even just email us fixes for us to make.
-
 ## 1. Software Installation and Configuration
+
 ### 1.0. Operating System: Ubuntu GNU/Linux
-This guide is written for people installing CourtListener either for development or production purposes, and is kept up to date as requirements and dependencies change. 
 
-We also have a Vagrant Machine pre-configured for developers. Please find information [here][vm]. If you're able to run CourtListener directly with it, you will no longer have to follow this guide. If it is out of date, we will be happy to update it for you and release an updated image. Just ask.
-
-In many cases we use the default version of software included with an operating system, but we are making an effort to do version locking in as many of our dependencies as possible as we proceed. 
-
-CourtListener was initially run on Ubuntu Server 10.04.3 LTS. It is now run on [Ubuntu Server 14.04.* LTS][3].
-
-After using the graphical installer for the OS, you can choose simply the OpenSSH server group of packages (and nothing else) and complete the Ubuntu installer.
-
-Once you have a working Ubuntu system, it's onwards to getting dependencies.
+CourtListener was initially run on Ubuntu Server 10.04.3 LTS. It is now run on Ubuntu Server 14.04.* LTS and Debian 10. As things move towards docker, this seems to matter less and less.
 
 
 ### Dependencies
 
-    sudo apt-get install autoconf automake antiword checkinstall curl daemon html2ps g++ gcc git imagemagick libmagickwand-dev libjpeg62 libjpeg62-dev libpng12-dev libtool libwpd-tools libxml2-dev libxslt-dev make ntp openjdk-7-jre poppler-utils postgresql postgresql-server-dev-all python-dev python-pip python-simplejson subversion tcl8.5 zlib1g-dev 
+    sudo apt-get install autoconf automake antiword checkinstall curl daemon html2ps g++ gcc git imagemagick libjpeg62 libjpeg62-dev libpng12-dev libtool libwpd-tools libxml2-dev libxslt-dev make ntp openjdk-7-jre poppler-utils postgresql postgresql-server-dev-all python-dev python-pip python-simplejson zlib1g-dev 
 
 If this is a production machine, you'll also need:
 
