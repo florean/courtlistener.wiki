@@ -1,9 +1,34 @@
 ## Welcome
 
-We only have a few pages, but you can set up more if you think they'd be useful:
+This Wiki serves a source of documentation of common administrative and maintenance tasks on CourtListener. It also contains a variety of development related resources.
 
- - [Configuration on CourtListener][2]
- - [How to install and configure CourtListener (obsolete but useful)][1].
+This is a wiki! That means that it is a LIVE document. This will only work if we all contribute. Be bold! Fix things, add new pages, re-organize things, make this useful! 
 
-[1]: https://github.com/freelawproject/courtlistener/wiki/Installing-CourtListener-on-Ubuntu-Linux
-[2]: https://github.com/freelawproject/courtlistener/wiki/Configuration-on-CourtListener
+## Maintenance tasks
+
+ - [Removing a redacted document][redact]
+ - [Fixing an outage][outage]
+
+[redact]: https://github.com/freelawproject/courtlistener/wiki/Sealing-or-redacting-a-document-on-CourtListener
+[outage]: https://github.com/freelawproject/courtlistener/wiki/Handling-an-Outage
+
+
+## Developer documentation
+
+ - [Developer documentation][docs]
+    - [Adding a new dependency][dep]
+    - [Testing CourtListener][tests]
+    - [Working with Celery][celery]
+ - [Database migrations][dbm]
+
+[docs]: https://github.com/freelawproject/courtlistener/wiki/Getting-Started-Developing-CourtListener
+[dbm]: https://github.com/freelawproject/courtlistener/wiki/Database-migrations
+[dep]: https://github.com/freelawproject/courtlistener/wiki/Adding-a-new-dependency-to-CourtListener
+[tests]: https://github.com/freelawproject/courtlistener/wiki/Automated-tests-on-CourtListener
+[celery]: https://github.com/freelawproject/courtlistener/wiki/Working-with-Celery-on-CourtListener
+
+## Architecture
+
+ - [The Architecture][arch]
+
+[arch]: https://github.com/freelawproject/courtlistener/wiki/_new
