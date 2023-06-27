@@ -1,0 +1,11 @@
+We use Poetry as our Python package manager instead of pip. It's pretty good, but nobody is used to it yet. It has very good docs you should use for everyday stuff, but the one thing to know about it is that to use it you need to shell into the docker image.
+
+So, once the docker image is running, do something like this:
+
+    docker exec -it cl-django bash
+
+Once you're inside the image, you'll then be able to do:
+
+    poetry add some-new-package
+
+That will do two things. First, it will add the dependency while you're using the container. That's cool, but will go away if you restart docker or the container. The second thing it does is update pyproject.toml and poetry.lock. With that done, you can make new docker images as described by the README's in the docker folders.
