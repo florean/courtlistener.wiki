@@ -1,0 +1,114 @@
+We try to keep CourtListener up, but it's not always easy due to the huge spikes in traffic we can sometimes get. Follows is the general process for fixing the site when it's down.
+
+The general idea is to (1), figure out which component of the site is broken and then to (2), fix it.
+
+# Figuring out what's broken
+
+This part is pretty hard at the moment. The first thing to do is look at Sentry and see what kinds of errors it's reporting. It'll often give you a good lead about where to begin. 
+
+Usually, the problem is of:
+
+1. **Solr**
+
+    Solr is run from a large EC2 instance that's outside of k8s. You can check its status by SSH'ing into it and then doing the standard checks listed below. To SSH into the server, you'll need it's SSH key and need to allow access to your IP address via the AWS firewall.
+
+1. **Postgresql**
+
+    Postgresql is run in AWS RDS. If it's failing, it's almost always because somebody is doing a nasty API query of some kind (see section below on sorting that out). You can check its health via its logs (see below) and the RDS monitoring dashboard in the AWS console.
+
+1. **Django**
+
+    Django is run as a horizontally scaled k8s deployment. Usually if it fails it's because:
+
+      - It needs more memory or servers (check this in k9s)
+      - A new pod deployment is broken (this will turn up in Sentry or via the deployment logs in k8s)
+
+1. **Redis**
+
+    Redis is run via AWS Elasticache. Like RDS, it has a monitoring dashboard and logs in the AWS console. 
+
+1. **AWS SES**
+
+    This is what sends our emails. It has a quota. If the quota runs out, we will get lots of errors from Sentry. To check the status of SES, pull it up in the console, where it will tell you everything you need to know.
+
+
+# Checking logs
+
+## Solr 
+
+Solr logs are shipped to AWS Cloudwatch. You can find and filter them there. Note that the `caller` GET parameter in the logs can be a useful clue to figure out what part of CourtListener made a specific call to Solr.
+
+## Django
+
+These logs don't tend to say much, but you can get them in k9s by selecting the `deployment` object type (<kbd>: deployment</kbd>), pressing <kbd>l</kbd> for logs, and then <kbd>0</kbd> to see the latest logs. 
+
+## Redis
+
+Redis logs are available in the Elasticache console.
+
+## Postgresql
+
+Postgresql logs are available in the RDS console.
+
+## AWS SES
+
+This doesn't seem to have logs.
+
+
+# Fixing it
+
+## Solr
+
+Possible solutions include:
+
+1. Scale up the Solr instance via EC2.
+
+1. Add more swap space to handle memory exhaustion.
+
+1. Figure out what queries are running it down and block offending IPs or users (see below).
+
+
+## Django
+
+1. Scale the k8s cluster by adding more nodes to the group. This should fix memory or CPU exhaustion.
+
+1. Revert to a known-good deployment by re-running the last good Github deployment.
+
+## Redis
+
+1. Redis hasn't yet failed, but probably the solution will be to pay AWS more money, erhm, I mean, scaling it up.
+
+
+## Postgresql
+
+1. Figure out the cause of the problem.
+
+1. Scale the disk so it's faster.
+
+1. Scale the instance so it's more powerful.
+
+
+# Special tricks
+
+## Checking API usage
+
+Coming soon...
+
+## Blocking API access for a user
+
+Two approaches:
+
+1. If they're abusing the RECAP APIs, simply yank their permission for those APIs.
+
+2. If they're abusing a different API, add their name to the throttle override section of the settings, push that to `main`, and deploy it via CI.
+
+
+# Standard Checks
+
+1. Check general health of the server with `htop`. Are the CPUs pegged? Is there a lot of IO wait?
+
+2. Check memory with `free -h`. 
+
+3. Check IO usage with `sudo iotop`
+
+4. Check logs.
