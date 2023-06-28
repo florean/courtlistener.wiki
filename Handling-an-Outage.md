@@ -29,8 +29,8 @@ Usually, the problem is of:
 
     Django is run as a horizontally scaled k8s deployment. Usually if it fails it's because:
 
-      - It needs more memory or servers (check this in k9s)
-      - A new pod deployment is broken (this will turn up in Sentry or via the deployment logs in k8s)
+      - It needs more memory or servers (check this in k9s).
+      - A new pod deployment is broken. This will turn up in Sentry or if you look at the cl-python k8s `deployment` in k8s, it'll show lots of crashing pods.
 
 1. **Redis**
 
