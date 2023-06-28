@@ -4,6 +4,10 @@ This Wiki serves a source of documentation of common administrative and maintena
 
 This is a wiki! That means that it is a LIVE document. This will only work if we all contribute. Be bold! Fix things, add new pages, re-organize things, make this useful! 
 
+## Suggest a page
+
+Think there's something missing below? Wish you understood something? Tell somebody that you wish a page existed, or simply edit a page to make a link to [the new page template][new]. You may be told to write it yourself, or maybe somebody else will do it for you. Either way, we know it's needed, and even that is progress.
+
 ## Maintenance tasks
 
  - [Removing a sealed document or handling a redacted one][redact]
@@ -29,6 +33,6 @@ This is a wiki! That means that it is a LIVE document. This will only work if we
 
 ## Architecture
 
- - [The Architecture][arch]
+ - [The Architecture][new]
 
-[arch]: https://github.com/freelawproject/courtlistener/wiki/_new
+[new]: https://github.com/freelawproject/courtlistener/wiki/_new
