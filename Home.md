@@ -6,7 +6,7 @@ This is a wiki! That means that it is a LIVE document. This will only work if we
 
 ## Maintenance tasks
 
- - [Removing a redacted document][redact]
+ - [Removing a sealed document or handling a redacted one][redact]
  - [Fixing an outage][outage]
 
 [redact]: https://github.com/freelawproject/courtlistener/wiki/Sealing-or-redacting-a-document-on-CourtListener
