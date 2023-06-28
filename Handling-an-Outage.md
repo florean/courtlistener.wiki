@@ -4,7 +4,12 @@ The general idea is to (1), figure out which component of the site is broken and
 
 # Figuring out what's broken
 
-This part is pretty hard at the moment. The first thing to do is look at Sentry and see what kinds of errors it's reporting. It'll often give you a good lead about where to begin. 
+This part is pretty hard at the moment. First steps:
+
+1. Try the [health check endpoint]. It's easy and fast and often revealing.
+
+1. Look at Sentry and see what kinds of errors it's reporting. It'll often give you a good lead about where to begin. 
+
 
 Usually, the problem is of:
 
@@ -15,9 +20,6 @@ Usually, the problem is of:
         ssh -i .ssh/solr.pem ubuntu@ec2-52-42-121-121.us-west-2.compute.amazonaws.com
 
     …and then doing the standard checks listed below. To SSH into the server, you'll need it's SSH key.
-
-    [ec2]: https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#InstanceDetails:instanceId=i-00eaa3ca603ad83cb
-    [sg]: https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#SecurityGroup:securityGroupId=sg-078e861c1ad4908ae
 
 1. **Postgresql**
 
@@ -38,6 +40,9 @@ Usually, the problem is of:
 
     This is what sends our emails. It has a quota. If the quota runs out, we will get lots of errors from Sentry. To check the status of SES, pull it up in the console, where it will tell you everything you need to know.
 
+[ec2]: https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#InstanceDetails:instanceId=i-00eaa3ca603ad83cb
+[sg]: https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#SecurityGroup:securityGroupId=sg-078e861c1ad4908ae
+[health]: https://www.courtlistener.com/monitoring/health-check/
 
 # Checking logs
 
