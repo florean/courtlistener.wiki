@@ -10,7 +10,14 @@ Usually, the problem is of:
 
 1. **Solr**
 
-    Solr is run from a large EC2 instance that's outside of k8s. You can check its status by SSH'ing into it and then doing the standard checks listed below. To SSH into the server, you'll need it's SSH key and need to allow access to your IP address via the AWS firewall.
+    Solr is run from a [large EC2 instance][ec2] that's outside of k8s. You can check its status by adding your IP to [the Security Group][sg], SSH'ing into it…
+
+        ssh -i .ssh/solr.pem ubuntu@ec2-52-42-121-121.us-west-2.compute.amazonaws.com
+
+    …and then doing the standard checks listed below. To SSH into the server, you'll need it's SSH key.
+
+    [ec2]: https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#InstanceDetails:instanceId=i-00eaa3ca603ad83cb
+    [sg]: https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#SecurityGroup:securityGroupId=sg-078e861c1ad4908ae
 
 1. **Postgresql**
 
