@@ -23,7 +23,7 @@ When responding to requests:
 
 1. Never get personal. Some people will insult, threaten, or attack you. You can tell them it's not helpful, if you like, but do not respond in kind. The goal is to de-escalate. If they say something rude to you, just respond with something like, "We wish Google were faster too, sorry we can't do more."
 
-1. Keep is impersonal. Try to write using "We" statements, since this is a matter of policy. Don't use "I" statements when referring to policy, since "I" statements personalize things in a way that makes *you* their focus, not the policy or the organization.
+1. Keep it impersonal. Try to write using "We" statements, since this is a matter of policy. Don't use "I" statements when referring to policy, since "I" statements personalize things in a way that makes *you* their focus, not the policy or the organization.
 
 1. We do occasionally get sued for putting content online. Assume that your communications about this could end up in court (though so far, none have and we always win these cases).
 
@@ -39,6 +39,8 @@ This is usually quite easy:
 
  - For oral arguments, you'll need to do it by hand. Using the Django admin, edit the Audio object and the Docket object to set their `blocked` and `date_blocked` fields.
 
+ - We do not remove judge pages from search engines (we've only ever gotten one such request).
+
 Once it's blocked, respond to the user with the email template below.
 
 ## How it works technically
@@ -49,7 +51,9 @@ Once an item is set as blocked, we:
  - Set the noindex HTTP headers on the item.
  - Add an entry to a special sitemap XML file that temporarily lists blocked items.
 
-This is the best we can do for now. The problem with this approach is that it requires that search engines *re-crawl* the blocked pages to learn that they're blocked, and this can take a while.
+This is the best we can do for now. The problem with this approach is that it requires that search engines *re-crawl* the blocked pages to learn that they're blocked, and this can take a while. It's possible to also put links into [Google's Search Console][gsc], but we rarely do that since it is overly time-consuming.
+
+[gsc]: https://search.google.com/search-console/removals?resource_id=https://www.courtlistener.com/
 
 ## The email template
 
