@@ -6,7 +6,7 @@ The general idea is to (1), figure out which component of the site is broken and
 
 This part is pretty hard at the moment. First steps:
 
-1. Try the [health check endpoint]. It's easy and fast and often revealing.
+1. Try the [health check endpoint][health]. It's easy and fast and often revealing.
 
 1. Look at Sentry and see what kinds of errors it's reporting. It'll often give you a good lead about where to begin. 
 
