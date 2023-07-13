@@ -50,6 +50,11 @@ Usually, the problem is of:
 
 Solr logs are shipped to AWS Cloudwatch. You can find and filter them there. Note that the `caller` GET parameter in the logs can be a useful clue to figure out what part of CourtListener made a specific call to Solr.
 
+If you're in the server, you can also view the logs with:
+
+    sudo docker logs solr -f --since 1m
+
+
 ## Django
 
 These logs don't tend to say much, but you can get them in k9s by selecting the `deployment` object type (<kbd>: deployment</kbd>), pressing <kbd>l</kbd> for logs, and then <kbd>0</kbd> to see the latest logs. 
@@ -72,6 +77,11 @@ This doesn't seem to have logs.
 ## Solr
 
 Possible solutions include:
+
+1. Restart solr:
+
+        sudo docker container l
+        sudo docker restart 11c681511841
 
 1. Scale up the Solr instance via EC2.
 
