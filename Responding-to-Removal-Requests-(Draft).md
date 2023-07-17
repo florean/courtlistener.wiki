@@ -1,21 +1,21 @@
 Each week we get a handful of folks that are upset their case is publicly on our website. Some are kind, some are unwell, some are angry. 
 
-The purpose of this document is to write down how we respond to these requests, given that our mission is to make legal data available.
+The purpose of this document is to provide FLP staff with details on how we respond to these requests, given that our mission is to make legal data available.
 
-**Note:** Nothing in this policy refers to actually removing, sealing, or redacting content. This is *only* about removing content from search engine result pages (SERPs). The [sealing/redacting policy][sealing] has details on our approach to redacting or removing sealed content.
+**Note:** Nothing in this policy refers to actually removing, sealing, or redacting content. This is *only* about having content delisted from search engine result pages (SERPs). The [sealing/redacting policy][sealing] has details on our approach to redacting or removing sealed content from CourtListener itself.
 
 
 [sealing]: https://github.com/freelawproject/courtlistener/wiki/Sealing-or-redacting-a-document-on-CourtListener
 
 ## In general
 
-1. We do not modify or remove court documents without a valid order telling us to do so.
+1. We do not modify or remove court documents within our databases without a valid order telling us to do so.
 
-1. If somebody asks, we will usually mark an item in a way that Google and other search engines will remove it from their Search Engine Results Pages (SERP).
+1. If somebody asks, we will usually mark an item in a way that Google and other search engines will delist it from their Search Engine Results Pages (SERP).
 
-1. We usually stay content neutral. If somebody asks for a SERP removal, we don't try to figure out their interest in the case, or what the case is about, we just do it.
+1. We stay content neutral. If somebody asks for a SERP removal, we don't try to figure out their interest in the case, or what the case is about, we just do it.
 
-1. On rare occasions somebody files a SERP removal request for a noteworthy case that's receiving lots of traffic. If this happens, we generally decline to do it. (This doesn't usually happen though, because their case is already on a million other websites.)
+1. On rare occasions somebody files a SERP removal request for a noteworthy case that's receiving lots of traffic. If this happens, we may decline to do it if we believe the public interest in easy access to the information outweighs the personal interest asserted by the requestor. (This doesn't usually happen though, because the case is already on a million other websites.)
 
 ## The theory
 
