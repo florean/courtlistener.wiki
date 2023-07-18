@@ -1,8 +1,12 @@
-Migrations on CourtListener are hard because of three things. First, our database is huge. Databases of our size are just more complicated than those Django is designed to work with. Django does an admirable job, but when you're migrating hundreds of gigs of data, well, that's difficult, and it requires special approaches.
+Migrations on CourtListener are hard because of four things:
 
-Second, our [replicated database offering][rdb] means that Django's built-in migration system falls a bit short. It's not designed to work in an world with multiple databases that are streaming data to each other—few if any automated systems are.
+1. Our database is huge. Databases of our size are just more complicated than those Django is designed to work with. Django does an admirable job, but it's not optimized for big data, and when you're migrating hundreds of gigs of data it requires special approaches.
 
-Third, we use [Django Simple History][sh], which uses [database triggers][t] to keep history tables of our database. 
+1. Our [replicated database offering][rdb] means that Django's built-in migration system falls a bit short. It's not designed to work in an world with multiple databases that are streaming data to each other—few if any automated systems are.
+
+1. Our [bulk data scripts][bulk] use PostgreSQL `COPY TO` commands to export the database and need the entire list of columns for many tables.
+
+1. We use [Django Simple History][sh], which uses [database triggers][t] to keep history tables of our database. 
 
 Naturally, these three things interact with each other:
  - Big tables make migrations slower.
@@ -13,15 +17,25 @@ And so forth. The main way we deal with these issues is by making SQL files for 
 
 The tips and notes below keep us more or less in a happy place. 
 
+[rdb]: https://www.courtlistener.com/help/api/replication/
+[bulk]: https://www.courtlistener.com/help/api/bulk-data/
+[sh]: https://django-simple-history.readthedocs.io/en/latest/
+[t]: https://en.wikipedia.org/wiki/Database_trigger
+
 
 # Steps to Making New Migrations
 
-1. Create a Django migration file without running it using `docker exec -it cl-django python manage.py makemigrations <app_name>`
-    - Give the migration file a name of what it does.
-    - If the migration doesn't do anything (like, it just tweaks the `choices` parameter), give it a `_noop.py` suffix.
-2. Generate raw SQL for the migration you just made on the command line using `docker exec -it cl-django python sqlmigrate search <id_of_migration>`.
-3. Copy and paste that into a `.sql` file right next to to the migration file that was generated (give the SQL file the same name as the migration file).
-4. Tweak the raw SQL as needed to avoid the issues outlined below, if any.
+1. Create the migration files
+    1. Create a Django migration file without running it using `docker exec -it cl-django python manage.py makemigrations <app_name>`
+        - Give the migration file a name of what it does.
+        - If the migration doesn't do anything (like, it just tweaks the `choices` parameter), give it a `_noop.py` suffix.
+    2. Generate raw SQL for the migration you just made on the command line using `docker exec -it cl-django python sqlmigrate search <id_of_migration>`.
+    3. Copy and paste that into a `.sql` file right next to to the migration file that was generated (give the SQL file the same name as the migration file).
+    4. Tweak the raw SQL as needed to avoid the issues outlined below, if any.
+
+2. Update the bulk data script. 
+    - Look for the script in `scripts/make_bulk_data.sh`, and update it to add/remove whatever columns you need to.
+    - Add a line to the bulk data documentation noting the change.
 
 
 # Migrating Event Tables and Triggers
@@ -140,7 +154,3 @@ https://www.braintreepayments.com/blog/safe-operations-for-high-volume-postgresq
 https://github.com/ankane/strong_migrations
 
 https://leopard.in.ua/2016/09/20/safe-and-unsafe-operations-postgresql
-
-[rdb]: https://www.courtlistener.com/help/api/replication/
-[sh]: https://django-simple-history.readthedocs.io/en/latest/
-[t]: https://en.wikipedia.org/wiki/Database_trigger
