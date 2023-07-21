@@ -4,7 +4,7 @@ People have a lot of problems with emails. Here are a few that we can help with.
 
 ## Background
 
-We monitor which of our emails are delivered to inboxes. If an email address starts failing, we stop sending new emails, and retry the last one that didn't go through for up to five days. If/when it goes through, we send the emails that we had saved since the outage began. If nothing goes through for five days, we give up, block the address, and stop saving emails for it. 
+We monitor which of our emails are delivered to inboxes. If an email address starts failing, we stop sending new emails and save them instead, and retry the last one that didn’t go through for up to five days. If/when it goes through, we send the emails that we had saved since the outage began. If nothing goes through for five days, we give up, block the address, and stop saving emails for it.
 
 We show a big banner to users so they can fix things. It links to this page: 
 
