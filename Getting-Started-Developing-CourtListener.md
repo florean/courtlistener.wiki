@@ -107,11 +107,11 @@ To set up a development machine, do the following:
 
 1. Finally, create a new superuser login by running this command, and entering the required information:
 
-    `docker exec -it cl-django python /opt/courtlistener/manage.py createsuperuser`
+    docker exec -it cl-django python /opt/courtlistener/manage.py createsuperuser
 
 *Speed Tip:* If you want your tests and docker images to go faster, you might be able to run:
 
-    `docker-compose -f docker-compose.yml -f docker-compose.tmpfs.yml up
+    docker-compose -f docker-compose.yml -f docker-compose.tmpfs.yml up
 
 *M1 Mac/ARM Tip:* If you are running tests on Apple silicon you may need to change the selenium image to `image: seleniarm/standalone-chromium:latest` to properly run the tests.
 
