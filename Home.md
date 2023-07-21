@@ -11,11 +11,12 @@ Think there's something missing below? Wish you understood something? Tell someb
 ## Maintenance tasks
 
  - [Removing a sealed document or handling a redacted one][redact]
+ - [Helping with blocked emails][emails]
  - [Fixing an outage][outage]
 
 [redact]: https://github.com/freelawproject/courtlistener/wiki/Sealing-or-redacting-a-document-on-CourtListener
 [outage]: https://github.com/freelawproject/courtlistener/wiki/Handling-an-Outage
-
+[emails]: https://github.com/freelawproject/courtlistener/wiki/Helping-people-with-email-problems
 
 ## Developer documentation
 
