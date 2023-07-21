@@ -134,7 +134,7 @@ A good next step is to [run the test suite](#testing) to verify that your develo
 
 Sometimes the code is ahead of the images that you pulled from docker hub because we haven't deployed the code in `main` yet. If so, build a fresh docker image for yourself with:
 
-    make development --file docker/django/Makefile
+    make development --file docker/django/Makefile VERSION=$RANDOM
 
 Then run something like `docker restart cl-django` and you should be good, or if that fails, just restart the whole compose file.
 
@@ -288,7 +288,7 @@ Use CI/CD to do this automatically (see below), or if you're impatient:
 
 1) Push to `main`
 
-2) Build and push new images with `make push --file docker/django/Makefile`
+2) Build and push new images with `make push --file docker/django/Makefile VERSION=$(git rev-parse --short HEAD)`
 
 
 ### CI/CD
