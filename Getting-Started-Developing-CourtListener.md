@@ -124,7 +124,7 @@ So that should be it! You should now be able to access the following URLs:
  - <http://127.0.0.1:8983/solr> - Solr admin page
  - 127.0.0.1:5900 - A VNC server to the selenium machine (it doesn't serve http though)
 
-A good next step is to [run the test suite](#testing) to verify that your development server is configured correctly.
+A good next step is to [run the test suite](https://github.com/freelawproject/courtlistener/wiki/Automated-tests-on-CourtListener) to verify that your development server is configured correctly.
 
 [cl-solr]: https://github.com/freelawproject/courtlistener-solr-server
 
