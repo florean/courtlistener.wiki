@@ -19,3 +19,30 @@ To fix it, look up the user's email address here, and then delete the blockage:
 > https://www.courtlistener.com/admin/users/emailflag/
 
 That's usually all it takes. From there, emails will flush out to the user.
+
+
+# Email Changed Incorrectly
+
+This is a tricky one. what happens is a user attempts to change their email address, but when they do, they put in a new value that has a typo. Their old email is thus wiped out, and their new email is no good either. They have no obvious way of confirming their account, so they send us a message via the contact form. 
+
+Here's what to do:
+
+1. We cannot trust anything they say via the contact form. Assume it's all lies, but pull up "their" account via in the Django admin anyway. You'll need their username for this, since any email address they give you should not work. 
+
+    What you should see in their profile is an email address that's different from what they want it to be (according to their lie-ridden message), and it should not be confirmed — How could they if it has a typo?
+
+2. The only way to see if the email was actually changed is to go to the history record for their account, via Python. So, from the shell:
+
+    ```
+    from django.contrib.auth.models import User
+    u = User.objects.get(pk=9443)
+    # Look at the email in their previous revision of their account.
+    # This should be a different value than what it is now.
+    u.event.all().order_by('pgh_created_at')[0].__dict__['email']
+    # Make sure it was confirmed:
+    u.profile.event.all().order_by('pgh_created_at')[0].__dict__['email_confirmed']
+    ```
+
+3. If the old value was confirmed, reset it to that value via the admin panel and set it to confirmed. 
+
+4. Tell the user to try again.
