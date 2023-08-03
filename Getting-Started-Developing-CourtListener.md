@@ -120,8 +120,8 @@ If you do that, you'll run postgresql in memory. That means it'll get wiped out 
 So that should be it! You should now be able to access the following URLs:
 
  - <http://127.0.0.1:8000> - Your dev homepage
- - <http://127.0.0.1:8000/admin> - The Django admin page (try the super user)
- - <http://127.0.0.1:8983/solr> - Solr admin page
+ - <http://127.0.0.1:8000/admin/> - The Django admin page (try the super user)
+ - <http://127.0.0.1:8983/solr/#/> - Solr admin page
  - 127.0.0.1:5900 - A VNC server to the selenium machine (it doesn't serve http though)
 
 A good next step is to [run the test suite](https://github.com/freelawproject/courtlistener/wiki/Automated-tests-on-CourtListener) to verify that your development server is configured correctly.
