@@ -63,7 +63,9 @@ Web traffic *could* be logged at three levels:
 
 What we do is [have CloudFront ship logs to S3](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AccessLogs.html). You can go [into S3](https://s3.console.aws.amazon.com/s3/buckets/logs.courtlistener.com?prefix=cloudfront/&region=us-west-2) and look at the logs directly, but it's horrible: They're split up, zipped, and it's a mega pain. 
 
-The better way to look at our web logs is to use AWS Athena, which has some queries saved in it for looking at the logs. Go here:
+The better way to look at our web logs is to use AWS Athena, which has some queries saved in it for looking at the logs. Athena is sort of magic. It gives you a SQL API for files stored in S3, so you can literally query S3.
+
+Go here:
 
 https://us-west-2.console.aws.amazon.com/athena/home?region=us-west-2#/query-editor/history/9734dbf0-4ca5-44da-a944-d60f7d740dd0
 
