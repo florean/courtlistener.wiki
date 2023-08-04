@@ -63,7 +63,7 @@ Web traffic *could* be logged at three levels:
 
 What we do is [have CloudFront ship logs to S3](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AccessLogs.html). You can go [into S3](https://s3.console.aws.amazon.com/s3/buckets/logs.courtlistener.com?prefix=cloudfront/&region=us-west-2) and look at the logs directly, but it's horrible: They're split up, zipped, and it's a mega pain. 
 
-The better way to look at our web logs is to use AWS Athena, which has some queries saved in it for looking at the logs. Athena is sort of magic. It gives you a SQL API for files stored in S3, so you can literally query S3.
+The better way to look at our web logs is to [use AWS Athena](https://docs.aws.amazon.com/athena/latest/ug/cloudfront-logs.html, which has some queries saved in it for looking at the logs. Athena is sort of magic. It gives you a SQL API for files stored in S3, so you can literally query S3.
 
 Go here:
 
@@ -148,10 +148,6 @@ Finally, this is a handy way to delete a lot of keys:
 
 
 # Special tricks
-
-## Checking API usage
-
-Coming soon...
 
 ## Blocking API access for a user
 
