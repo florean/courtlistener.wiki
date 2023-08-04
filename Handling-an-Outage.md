@@ -54,6 +54,21 @@ If you're in the server, you can also view the logs with:
 
     sudo docker logs solr -f --since 1m
 
+## Web logs
+
+Web traffic *could* be logged at three levels:
+ - At the CDN, CloudFront
+ - At the Application Load Balancer (ALB)
+ - At the docker pods or deployment, in k8s.
+
+What we do is [have CloudFront ship logs to S3](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AccessLogs.html). You can go [into S3](https://s3.console.aws.amazon.com/s3/buckets/logs.courtlistener.com?prefix=cloudfront/&region=us-west-2) and look at the logs directly, but it's horrible: They're split up, zipped, and it's a mega pain. 
+
+The better way to look at our web logs is to use AWS Athena, which has some queries saved in it for looking at the logs. Go here:
+
+https://us-west-2.console.aws.amazon.com/athena/home?region=us-west-2#/query-editor/history/9734dbf0-4ca5-44da-a944-d60f7d740dd0
+
+That will get you a feel for the traffic. If you want to map IP addresses to users, [use the recipe here](https://github.com/freelawproject/courtlistener/issues/2597#issuecomment-1574107807).
+
 
 ## Django
 
@@ -96,9 +111,29 @@ Possible solutions include:
 
 1. Revert to a known-good deployment by re-running the last good Github deployment.
 
+
 ## Redis
 
-1. Redis hasn't yet failed, but probably the solution will be to pay AWS more money, erhm, I mean, scaling it up.
+Usually, Redis's problem is that it runs out of memory. You can see this by loading its memory chart in AWS, and you can analyze it with a few commands:
+
+`redis-cli -h $REDIS_HOST --bigkeys`
+
+This will show you some meaningless progress info followed by a summary. Things to look for:
+
+ - Are there any particularly huge keys in the summary? Once, we accidentally cached the sitemaps to Redis instead of the DB, and it was bad.
+ - How big is the `celery` list? It should only have a few items, but sometimes it has a LOT. If it has a lot, Celery has fallen behind and needs more resources either directly (scale it up) or indirectly (the DB can't keep up with it, say).
+
+Sometimes, like in an emergency, you can just delete the large keys with: `DEL iauploads`. That worked in [#1460](https://github.com/freelawproject/courtlistener/issues/1460).
+
+Another useful command is:
+
+`redis-cli -h $REDIS_HOST INFO`
+
+That'll give you an overview of which Redis DB's are using the memory — A clue!
+
+Finally, this is a handy way to delete a lot of keys:
+
+`redis-cli -h $REDIS_HOST -n 1 --scan --pattern ':1:mlt-cluster*' | xargs redis-cli -n 1 del`
 
 
 ## Postgresql
