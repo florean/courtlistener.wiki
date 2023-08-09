@@ -11,8 +11,10 @@ Think there's something missing below? Wish you understood something? Tell someb
 ## Maintenance tasks
 
 ### For Users
- - [Helping with blocked email addresses][blocked-emails]
- - [Helping with email changed incorrectly][changed-email]
+ - [I can't log in, but I changed my password][username-vs-email]
+ - [My email address is blocked][blocked-emails]
+ - [I can't log in after changing my email address][changed-email]
+ 
 
 ### For Servers
  - [Fixing an outage][outage]
@@ -23,8 +25,9 @@ Think there's something missing below? Wish you understood something? Tell someb
 
 [redact]: https://github.com/freelawproject/courtlistener/wiki/Sealing-or-redacting-a-document-on-CourtListener
 [outage]: https://github.com/freelawproject/courtlistener/wiki/Handling-an-Outage
-[blocked-emails]: https://github.com/freelawproject/courtlistener/wiki/Helping-people-with-email-problems#blocked-email-addresses
-[changed-email]: https://github.com/freelawproject/courtlistener/wiki/Helping-people-with-email-problems#email-changed-incorrectly
+[blocked-emails]: https://github.com/freelawproject/courtlistener/wiki/Helping-people-with-sign%E2%80%90in-and-email-problems#blocked-email-addresses
+[changed-email]: https://github.com/freelawproject/courtlistener/wiki/Helping-people-with-sign%E2%80%90in-and-email-problems#email-changed-incorrectly
+[username-vs-email]: https://github.com/freelawproject/courtlistener/wiki/Helping-people-with-sign%E2%80%90in-and-email-problems#cant-sign-in-despite-resetting-password
 
 ## Developer documentation
 
