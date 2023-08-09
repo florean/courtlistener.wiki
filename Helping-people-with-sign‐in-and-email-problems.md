@@ -1,4 +1,11 @@
-People have a lot of problems with emails. Here are a few that we can help with.
+People have a lot of problems with emails and signing in. Here are a few that we can help with.
+
+# Can't sign in despite resetting password
+
+This is almost always because they are trying to sign in with their email address instead of their username. Tell them to use their username, but do not give it to them until they have confirmed their email address. They can get their username themselves via this page:
+
+https://www.courtlistener.com/reset-password/
+
 
 # Blocked email addresses
 
