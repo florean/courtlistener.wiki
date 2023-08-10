@@ -76,6 +76,16 @@ That will get you a feel for the traffic. If you want to map IP addresses to use
 
 These logs don't tend to say much, but you can get them in k9s by selecting the `deployment` object type (<kbd>: deployment</kbd>), pressing <kbd>l</kbd> for logs, and then <kbd>0</kbd> to see the latest logs. 
 
+
+## Celery
+
+Celery logs can be viewed from k9s by selecting the logs for the `celery-prefork` deployment. To do that:
+ - Open k9s
+ - Go to deployments (`:deployment <enter>`)
+ - Use arrows to select "celery"
+ - Press <kbd>l</kbd> for the logs.
+ 
+
 ## Redis
 
 Redis logs are available in the Elasticache console.
