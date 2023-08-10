@@ -8,7 +8,7 @@ This part is pretty hard at the moment. First steps:
 
 1. Try the [health check endpoint][health]. It's easy and fast and often revealing.
 
-1. Look at Sentry and see what kinds of errors it's reporting. It'll often give you a good lead about where to begin. 
+1. Look [at Sentry][s] and see what kinds of errors it's reporting. It'll often give you a good lead about where to begin. 
 
 
 Usually, the problem is of:
@@ -43,6 +43,7 @@ Usually, the problem is of:
 [ec2]: https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#InstanceDetails:instanceId=i-00eaa3ca603ad83cb
 [sg]: https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#SecurityGroup:securityGroupId=sg-078e861c1ad4908ae
 [health]: https://www.courtlistener.com/monitoring/health-check/
+[s]: https://freelawproject.sentry.io/issues/?project=5257254
 
 # Checking logs
 
