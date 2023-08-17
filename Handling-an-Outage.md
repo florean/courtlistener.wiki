@@ -17,7 +17,7 @@ Usually, the problem is of:
 
     Solr is run from a [large EC2 instance][ec2] that's outside of k8s. You can check its status by adding your IP to [the Security Group][sg], SSH'ing into it…
 
-        ssh -i .ssh/solr.pem ubuntu@ec2-52-42-121-121.us-west-2.compute.amazonaws.com
+        ssh -i .ssh/solr.pem ubuntu@ec2-35-91-65-155.us-west-2.compute.amazonaws.com
 
     …and then doing the standard checks listed below. To SSH into the server, you'll need it's SSH key.
 
