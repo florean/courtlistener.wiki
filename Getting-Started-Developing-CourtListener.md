@@ -107,7 +107,7 @@ To set up a development machine, do the following:
 
 1. Finally, create a new superuser login by running this command, and entering the required information:
 
-    docker exec -it cl-django python /opt/courtlistener/manage.py createsuperuser
+        docker exec -it cl-django python /opt/courtlistener/manage.py createsuperuser
 
 *Speed Tip:* If you want your tests and docker images to go faster, you might be able to run:
 
