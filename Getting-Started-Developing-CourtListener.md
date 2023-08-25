@@ -52,13 +52,6 @@ To set up a development machine, do the following:
 
 1. Clone the [courtlistener](https://github.com/freelawproject/courtlistener) and [courtlistener-solr-server](https://github.com/freelawproject/courtlistener-solr-server) repositories so that they are side-by-side in the same folder.
 
-1. Install the React dependencies and get hot-reloading going. Install node, and then `cd` into courtlistener/cl and run:
-
-    ```bash
-    npm install
-    npm run dev
-    ```
-
 1. Next, you'll need to update the group permissions for the Solr server. `cd` into the courtlistener-solr-server directory, and run the following commands:
 
     ```bash
@@ -265,9 +258,6 @@ work done. That's the goal here.
 
 1. If your PR includes a migration of the DB, we need SQL files for those migrations. See the [migrations page][dbm] for details.
 
-2. If you alter any react code, include minified builds and map files of the new JS in your PR so that they can be deployed. While developing, you will have non-minified versions of these files. To build the minified versions, do:
-
-        npm run build
 
 [me]: https://github.com/mlissner
 [flow]: https://guides.github.com/introduction/flow/
