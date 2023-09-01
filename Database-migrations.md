@@ -41,7 +41,7 @@ The tips and notes below keep us more or less in a happy place.
 # Migrating Event Tables and Triggers
 
 1. Clients don't have event tables or triggers.
-2. `cl-eplica` doesn't have triggers.
+2. `cl-replica` doesn't have triggers.
 3. `prod` has event tables and triggers.
 
 
