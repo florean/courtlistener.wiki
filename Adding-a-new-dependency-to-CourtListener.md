@@ -8,4 +8,4 @@ Once you're inside the image, you'll then be able to do:
 
     $POETRY_HOME/bin/poetry add some-new-package
 
-That will do two things. First, it will add the dependency while you're using the container. That's cool, but will go away if you restart docker or the container. The second thing it does is update pyproject.toml and poetry.lock. With that done, you can make new docker images as described by the README's in the docker folders.
+That will do two things. First, it will add the dependency while you're using the container. That's cool, but will go away if you restart docker or the container. The second thing it does is update `pyproject.toml` and `poetry.lock`. With that done, you can make new docker images as described by the README's in the docker folders.
