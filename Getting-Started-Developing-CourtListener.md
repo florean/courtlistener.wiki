@@ -125,11 +125,13 @@ A good next step is to [run the test suite](https://github.com/freelawproject/co
 
 1. **It seems like dependencies are missing when I start docker.**
 
-Sometimes the code is ahead of the images that you pulled from docker hub because we haven't deployed the code in `main` yet. If so, build a fresh docker image for yourself with:
+Sometimes the code is ahead of the images that the docker containers (e.g. `cl-django`) were created with. If so, you’ll want rebuild the image and recreate the container. The sure fire way is:
 
-    make development --file docker/django/Makefile VERSION=$RANDOM
+    docker compose up -d --build
 
-Then run something like `docker restart cl-django` and you should be good, or if that fails, just restart the whole compose file.
+But if you know exactly what image that you want to address:
+
+    docker compose up -d --build cl-django
 
 2. Add your problem here...
 
