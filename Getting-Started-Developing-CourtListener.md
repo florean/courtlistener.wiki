@@ -16,7 +16,7 @@ On with the show.
 
 # Discussing things
 
-You can use [Github Discussions][ghd] to ask questions and search past ones. We should use this more, but mostly people seem to get into our Slack and ask things there. When they do that, the answers to their questions go into a black hole and only ever help the person that asked them. 
+You can use [Github Discussions][ghd] to ask questions and search past ones. We should use this more, but mostly people seem to find their way into our Slack and ask things there. When they do that, the answers to their questions go into a black hole and only ever help the person that asked them. 
 
 If you can, please try to ask questions in the discussions board and if answers are useful, they should go into a wiki page.
 
@@ -35,7 +35,7 @@ The major components of CourtListener are:
 
  - [Doctor][dr] - This is our microservice for document and audio file conversions. Inside the service we do text extraction, OCR (using tesseract), mp3 enhancements, etc.
 
- - Solr - For making things searchable. It's *decent*. Our version is currently very old, but it hangs in there. We've also tried Sphinx. Lately, we've been moving towards Elastic.
+ - Solr - For making things searchable. It's *decent*. Our version is currently very old, but it hangs in there. We've also tried Sphinx. Lately, we've been moving towards Elastic. It's being deployed one object at a time right now.
 
  - React - For dynamic front-end features. We're slowly moving the trickiest parts of the front end over to React.
 
@@ -125,13 +125,13 @@ A good next step is to [run the test suite](https://github.com/freelawproject/co
 
 1. **It seems like dependencies are missing when I start docker.**
 
-Sometimes the code is ahead of the images that the docker containers (e.g. `cl-django`) were created with. If so, you’ll want rebuild the image and recreate the container. The sure fire way is:
+    Sometimes the code is ahead of the images that the docker containers (e.g. `cl-django`) were created with. If so, you’ll want rebuild the image and recreate the container. The sure fire way is:
 
-    docker compose up -d --build
+        docker compose up -d --build
 
-But if you know exactly what image that you want to address:
+    But if you know exactly what image that you want to address:
 
-    docker compose up -d --build cl-django
+        docker compose up -d --build cl-django
 
 2. Add your problem here...
 
@@ -224,7 +224,7 @@ monolithic one that is fully functional.
 
     However you run it, when you do it'll run a bunch of linters including `black`, `isort`, and `flynt`. Unfortunately, `pre-commit` doesn't work well with `mypy`, but that'll need to pass too. More on that below.
 
-[pc]: https://pre-commit.com/
+    [pc]: https://pre-commit.com/
 
 1. We use the [black][black] code formatter to make sure all our Python code
 has the same formatting. This is an automated tool that you *must* run on any
