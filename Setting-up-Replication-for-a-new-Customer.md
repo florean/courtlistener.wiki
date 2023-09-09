@@ -1,10 +1,13 @@
-One of our services is a replicated database of all our public data. This page described how to set this up.
+One of our major and unique services is [a replicated database][rdb] of all our public data. This page described how to set this up.
 
-There are three major steps:
+[rdb]: https://www.courtlistener.com/help/api/replication/
+
+There are four major steps:
 
 1. Creating the database.
 2. Setting up the networking for the database.
 3. Setting up replication.
+4. Monitoring the replication.
 
 
 # Create a new AWS server & database
@@ -25,7 +28,8 @@ There are three major steps:
          -  VPC of `vpc-0d1020b9cea79a3e3`
          - Subnet group of `default-vpc-0d102...`
          - publicly accessible
-         - Security group of `rds-launch-wizard` (yeah, yeah), availability zone of `us-west-2b`
+         - Security group of `rds-launch-wizard`, and `replication-sg-2`
+         - Availability zone of `us-west-2b`
          - No RDS proxy
          - Certificate authority: default
          - port: 5432
@@ -74,7 +78,7 @@ This is running on an EC2 micro instance that's built from a saved AMI. Just lau
  - Set the VPC (free-law-vpc)
  - Subnet: public-2d
  - Assign public IP
- - Set the security group to `rds-launch-wizard` and `replication-proxy`
+ - Set the security group to `rds-launch-wizard`, `replication-sg-2` `replication-proxy`
  - Storage is all good go into the proxy settings
 
 Launch! 
@@ -244,3 +248,53 @@ The above is done in the [Security Group settings](https://us-west-2.console.aws
     Subscriptions can be viewed with:
 
         select * from pg_subscription;
+
+# Monitoring
+
+There are a few tools:
+
+ - You should look at the logs for the publisher and subscriber. These are good-looking logs on a subscriber:
+
+    ```
+    2023-09-09 19:15:22 UTC::@:[24225]:LOG: logical replication apply worker for subscription "basil_subscription" has started
+    2023-09-09 19:15:22 UTC::@:[24226]:LOG: logical replication table synchronization worker for subscription "basil_subscription", table "search_opinioncluster_non_participating_judges" has started
+    2023-09-09 19:15:22 UTC::@:[24227]:LOG: logical replication table synchronization worker for subscription "basil_subscription", table "people_db_school" has started
+    2023-09-09 19:15:22 UTC::@:[24226]:LOG: logical replication table synchronization worker for subscription "basil_subscription", table "search_opinioncluster_non_participating_judges" has finished
+    2023-09-09 19:15:22 UTC::@:[24228]:LOG: logical replication table synchronization worker for subscription "basil_subscription", table "search_opinioncluster_panel" has started
+    2023-09-09 19:15:22 UTC::@:[24227]:LOG: logical replication table synchronization worker for subscription "basil_subscription", table "people_db_school" has finished
+    2023-09-09 19:15:22 UTC::@:[24229]:LOG: logical replication table synchronization worker for subscription "basil_subscription", table "search_opinion_joined_by" has started
+    2023-09-09 19:15:22 UTC::@:[24229]:LOG: logical replication table synchronization worker for subscription "basil_subscription", table "search_opinion_joined_by" has finished
+    2023-09-09 19:15:22 UTC::@:[24230]:LOG: logical replication table synchronization worker for subscription "basil_subscription", table "search_docketentry_tags" has started
+    2023-09-09 19:15:31 UTC::@:[24228]:LOG: logical replication table synchronization worker for subscription "basil_subscription", table "search_opinioncluster_panel" has finished
+    2023-09-09 19:15:31 UTC::@:[24542]:LOG: logical replication table synchronization worker for subscription "basil_subscription", table "search_opinionscited" has started
+    2023-09-09 19:15:55 UTC::@:[391]:LOG: checkpoint starting: time
+    2023-09-09 19:16:34 UTC::@:[391]:LOG: checkpoint complete: wrote 78074 buffers (15.6%); 0 WAL file(s) added, 29 removed, 33 recycled; write=37.844 s, sync=0.074 s, total=38.743 s; sync files=58, longest=0.030 s, average=0.002 s; distance=2111986 kB, estimate=2111986 kB
+    2023-09-09 19:16:37 UTC::@:[391]:LOG: checkpoint starting: wal
+    2023-09-09 19:17:30 UTC::@:[391]:LOG: checkpoint complete: wrote 92775 buffers (18.5%); 0 WAL file(s) added, 0 removed, 32 recycled; write=52.285 s, sync=0.097 s, total=52.539 s; sync files=14, longest=0.045 s, average=0.007 s; distance=2152682 kB, estimate=2152682 kB
+    2023-09-09 19:17:34 UTC::@:[391]:LOG: checkpoint starting: wal
+    2023-09-09 19:18:18 UTC::@:[391]:LOG: checkpoint complete: wrote 108679 buffers (21.7%); 0 WAL file(s) added, 0 removed, 33 recycled; write=43.611 s, sync=0.148 s, total=44.028 s; sync files=14, longest=0.069 s, average=0.011 s; distance=2161386 kB, estimate=2161386 kB
+    2023-09-09 19:18:23 UTC::@:[391]:LOG: checkpoint starting: wal
+    2023-09-09 19:19:06 UTC::@:[391]:LOG: checkpoint complete: wrote 112159 buffers (22.4%); 0 WAL file(s) added, 0 removed, 33 recycled; write=42.995 s, sync=0.058 s, total=43.228 s; sync files=13, longest=0.032 s, average=0.005 s; distance=2170398 kB, estimate=2170398 kB
+    2023-09-09 19:19:10 UTC::@:[391]:LOG: checkpoint starting: wal
+    2023-09-09 19:19:52 UTC::@:[391]:LOG: checkpoint complete: wrote 117611 buffers (23.5%); 0 WAL file(s) added, 1 removed, 33 recycled; write=41.823 s, sync=0.099 s, total=42.290 s; sync files=15, longest=0.042 s, average=0.007 s; distance=2160626 kB, estimate=2169420 kB
+    2023-09-09 19:19:56 UTC::@:[391]:LOG: checkpoint starting: wal
+    2023-09-09 19:20:45 UTC::@:[391]:LOG: checkpoint complete: wrote 114389 buffers (22.9%); 0 WAL file(s) added, 0 removed, 32 recycled; write=49.108 s, sync=0.023 s, total=49.286 s; sync files=15, longest=0.012 s, average=0.002 s; distance=2160740 kB, estimate=2168552 kB
+    2023-09-09 19:20:51 UTC::@:[391]:LOG: checkpoint starting: wal
+    2023-09-09 19:21:43 UTC::@:[391]:LOG: checkpoint complete: wrote 216523 buffers (43.3%); 0 WAL file(s) added, 0 removed, 33 recycled; write=51.979 s, sync=0.072 s, total=52.248 s; sync files=14, longest=0.032 s, average=0.006 s; distance=2163518 kB, estimate=2168049 kB
+    2023-09-09 19:21:48 UTC::@:[391]:LOG: checkpoint starting: wal
+    2023-09-09 19:22:37 UTC::@:[391]:LOG: checkpoint complete: wrote 152179 buffers (30.4%); 0 WAL file(s) added, 0 removed, 33 recycled; write=49.360 s, sync=0.072 s, total=49.635 s; sync files=17, longest=0.038 s, average=0.005 s; distance=2160177 kB, estimate=2167262 kB
+    ```
+
+    The publisher is harder to analyze, because it has lots of places it is publishing, but this is a good-looking publisher log:
+
+    ```
+    2023-09-09 19:23:48 UTC:54.191.250.243(53690):basil@courtlistener:[28109]:STATEMENT: START_REPLICATION SLOT "pg_19905_sync_17216_7264776336224564190" LOGICAL EC21/3F0BB3F0 (proto_version '2', publication_names '"basil_publication"')
+    2023-09-09 19:23:48 UTC:54.191.250.243(53698):basil@courtlistener:[28111]:LOG: logical decoding found consistent point at EC21/3F0BBB40
+    2023-09-09 19:23:48 UTC:54.191.250.243(53698):basil@courtlistener:[28111]:DETAIL: There are no running transactions.
+    ```
+
+ - We have a webpage that can be helpful: https://www.courtlistener.com/monitoring/replication-lag/
+
+    Generally, the lag shown on that page should be pretty small, or even zero. When you set up a new replica though, you should see a few new slots show up and they're going to get backed up pretty quickly. I believe newer versions will use a bunch of slots to sync multiple tables simultaneously, so it's OK to see lots of new slots show up.
+
+ - You can check the disk IO, CPU, and `NetworkReceiveThroughput` of the publisher and subscriber. All should go up when the replication starts.
