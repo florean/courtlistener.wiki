@@ -132,7 +132,7 @@ Once it's done, you should be able to `psql` directly to something like spicey.c
 
 ## Replication Ingress and Egress
 
-There are two steps. First, you have to allow the client server's IP address for inbound and outbound traffic. Get their IP and allow it.
+There are two steps. First, you have to allow the customer server's IP address for inbound and outbound traffic. Get their IP and allow it.
 
 Second, you have to allow _inbound_ traffic from the external IP address of the new client RDS server. You can get that IP address by pinging it from your laptop. Something like:
 
@@ -151,6 +151,14 @@ The above is done in the [Security Group settings](https://us-west-2.console.aws
     ```
 
 1. Create the latest version of the database schema. Run the following on the maintenance server:
+    
+        TABLES=$(
+          psql --host $DB_HOST -p 5432 -d courtlistener -U django  --tuples-only -c \
+            "SELECT CONCAT(table_schema, '.', table_name) \
+             FROM information_schema.tables \
+             WHERE table_type='BASE TABLE' AND table_schema IN         ('public','auth');" | \
+          xargs -I{} echo -n " -t {}"
+        )
 
         pg_dump --host $DB_HOST \
           --username django \
@@ -159,9 +167,10 @@ The above is done in the [Security Group settings](https://us-west-2.console.aws
           --no-privileges \
           --no-publications \
           --no-subscriptions courtlistener \
-          --password  > | grep -v -i 'trigger' > cl_schema.`date -I`.sql
+          $TABLES \
+          --password | grep -v -i 'trigger' > cl_schema.`date -I`.sql
 
-    Then edit the file. Audit references to`TRIGGER`, `GRANT`, `PUBLICATION`, `SUBSCRIPTION`, `EXTENSION`, or `REPLICA` (you might not see all of these, indeed, the last time I did this, the only one I saw was `EXTENSION`).
+    Then edit the file. Audit references to`TRIGGER`, `plpgsql`, `GRANT`, `PUBLICATION`, `SUBSCRIPTION`, `EXTENSION`, or `REPLICA` (you should not see any of these).
 
 1. Import the schema into the new server:
 
@@ -172,7 +181,10 @@ The above is done in the [Security Group settings](https://us-west-2.console.aws
 
 1. Create a publication on `cl-replica` for the user to subscribe to:
 
-    - Log into the publisher with django user.
+    - Log into the publisher with django user:
+
+        ./manage.py dbshell --database replica
+
     - List existing publications:
 
           select * from pg_publication;
@@ -181,7 +193,7 @@ The above is done in the [Security Group settings](https://us-west-2.console.aws
 
     For search, people DB, and disclosures (2023-08-11):
 
-        CREATE PUBLICATION nutmeg_publication FOR TABLE ONLY
+        CREATE PUBLICATION $SPICE_publication FOR TABLE ONLY
             -- Audio
             audio_audio, audio_audio_panel, 
             -- Disclosures 
@@ -204,8 +216,8 @@ The above is done in the [Security Group settings](https://us-west-2.console.aws
 
     On `cl-replica` do:
 
-        CREATE ROLE some-client-name WITH LOGIN;
-        GRANT rds_replication to some-user;
+        CREATE ROLE $SPICEY WITH LOGIN;
+        GRANT rds_replication to $SPICEY;
 
     Set the password (note that *really* long passwords will fail when you try to create the subscription, so be careful about that):
 
@@ -216,7 +228,8 @@ The above is done in the [Security Group settings](https://us-west-2.console.aws
     For PACER, disclosures, and people_db:
 
         GRANT SELECT on table
-            -- ALL OF THE TABLES ABOVE...
+            -- ALL OF THE TABLES ABOVE, USE PSQL 
+            -- HISTORY BY PRESSING UP
         TO XXXXX;
     
 1. Set up the subscription on the new server:
