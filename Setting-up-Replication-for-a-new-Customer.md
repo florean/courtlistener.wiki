@@ -4,10 +4,10 @@ One of our major and unique services is [a replicated database][rdb] of all our 
 
 There are four major steps:
 
-1. Creating the database.
-2. Setting up the networking for the database.
-3. Setting up replication.
-4. Monitoring the replication.
+1. [Creating the database](#create-a-new-aws-server--database).
+2. [Setting up the networking for the database](#networking).
+3. [Setting up replication](#set-up-replication).
+4. [Monitoring the replication](#monitoring).
 
 
 # Create a new AWS server & database
