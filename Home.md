@@ -21,8 +21,15 @@ Think there's something missing below? Wish you understood something? Tell someb
 ### For Servers
  - [Fixing an outage][outage]
 
+### For Replication
+ - [Setting up a new replica for a customer][new-db]
+
+[new-db]: https://github.com/freelawproject/courtlistener/wiki/Setting-up-Replication-for-a-new-Customer
+
+
 ### For Data
  - [Removing a sealed document or handling a redacted one][redact]
+
 
 
 [redact]: https://github.com/freelawproject/courtlistener/wiki/Sealing-or-redacting-a-document-on-CourtListener
