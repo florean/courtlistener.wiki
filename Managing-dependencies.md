@@ -22,3 +22,17 @@ If you want to update a dependency, you might try using `poetry update some-pack
     poetry add some-package@latest
 
 That'll just update the one you want.
+
+## Updating all transitive dependencies
+
+These are the dependencies of our dependencies. To update these, there are two tricks. This one will give you a list of our transitive dependencies:
+
+```
+join -o 1.1 -v 1 <(/opt/poetry/bin/poetry show -o) <(/opt/poetry/bin/poetry show --top-level)
+```
+
+And this will install them:
+
+```
+join -o 1.1 -v 1 <(/opt/poetry/bin/poetry show -o) <(/opt/poetry/bin/poetry show --top-level) | xargs /opt/poetry/bin/poetry update --
+```
