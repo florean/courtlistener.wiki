@@ -42,14 +42,14 @@ Think there's something missing below? Wish you understood something? Tell someb
 ## Developer documentation
 
  - [Developer documentation][docs]
-    - [Adding a new dependency][dep]
+    - [Managing dependencies][dep]
     - [Testing CourtListener][tests]
     - [Working with Celery][celery]
  - [Database migrations][dbm]
 
 [docs]: https://github.com/freelawproject/courtlistener/wiki/Getting-Started-Developing-CourtListener
 [dbm]: https://github.com/freelawproject/courtlistener/wiki/Database-migrations
-[dep]: https://github.com/freelawproject/courtlistener/wiki/Adding-a-new-dependency-to-CourtListener
+[dep]: https://github.com/freelawproject/courtlistener/wiki/Managing-dependencies
 [tests]: https://github.com/freelawproject/courtlistener/wiki/Automated-tests-on-CourtListener
 [celery]: https://github.com/freelawproject/courtlistener/wiki/Working-with-Celery-on-CourtListener
 
