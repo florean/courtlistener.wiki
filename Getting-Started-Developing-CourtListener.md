@@ -280,16 +280,17 @@ Use CI/CD to do this automatically (see below), or if you're impatient you can b
 
 1) Using your working copy (warning: if your working copy is not clean these uncommitted changes will be in the image):
 
-    make push --file docker/django/Makefile VERSION=$(git rev-parse --short HEAD)
+        make push --file docker/django/Makefile VERSION=$(git rev-parse --short HEAD)
 
 2) Using an archive from GitHub:
-    cd /tmp
-    curl -Lo courtlistener.tar.gz https://github.com/freelawproject/courtlistener/archive/${GIT_SHA}.tar.gz
-    tar xvfz courtlistener.tar.gz && \
-    mv courtlistener-${GIT_SHA} courtlistener && \
-    rm -r courtlistener.tar.gz
-    cd courtlistener
-    make push --file docker/django/Makefile VERSION=${GIT_SHA}
+
+        cd /tmp
+        curl -Lo courtlistener.tar.gz https://github.com/freelawproject/courtlistener/archive/${GIT_SHA}.tar.gz
+        tar xvfz courtlistener.tar.gz && \
+        mv courtlistener-${GIT_SHA} courtlistener && \
+        rm -r courtlistener.tar.gz
+        cd courtlistener
+        make push --file docker/django/Makefile VERSION=${GIT_SHA}
 
 ### CI/CD
 
