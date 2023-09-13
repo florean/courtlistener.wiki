@@ -53,3 +53,8 @@ Here's what to do:
 3. If the old value was confirmed, reset it to that value via the admin panel and set it to confirmed. 
 
 4. Tell the user to try again.
+
+
+# User wants to change their email, after losing control of previous one
+
+If a user cannot prove that they own an email address, we can't help them, but the good news is, they can log in and change their email address themselves. If, however, they've forgotten their log in information, there's nothing we can do.
