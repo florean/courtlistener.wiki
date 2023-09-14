@@ -34,5 +34,5 @@ join -o 1.1 -v 1 <(/opt/poetry/bin/poetry show -o) <(/opt/poetry/bin/poetry show
 And this will install them:
 
 ```
-join -o 1.1 -v 1 <(/opt/poetry/bin/poetry show -o) <(/opt/poetry/bin/poetry show --top-level) | xargs /opt/poetry/bin/poetry update --
+join -o 1.1 -v 1 <(/opt/poetry/bin/poetry show -o) <(/opt/poetry/bin/poetry show --top-level) | xargs -r /opt/poetry/bin/poetry update --
 ```
