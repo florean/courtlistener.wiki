@@ -9,6 +9,16 @@ There are four major steps:
 3. [Setting up replication](#set-up-replication).
 4. [Monitoring the replication](#monitoring).
 
+# Prelude
+
+Back when PACER Santa was sending us tons of content, I went a little crazy trying to make our replicas keep up. They couldn't because subscribers only use a single CPU. In Postgres 16, this is fixed. The [release notes](https://www.postgresql.org/docs/16/release-16.html) state:
+
+> Allow parallel application of logical replication
+> 
+> The [CREATE SUBSCRIPTION](https://www.postgresql.org/docs/16/sql-createsubscription.html) STREAMING option now supports parallel to enable application of large transactions by parallel workers. The number of parallel workers is controlled by the new server variable [max_parallel_apply_workers_per_subscription](https://www.postgresql.org/docs/16/runtime-config-replication.html#GUC-MAX-PARALLEL-APPLY-WORKERS-PER-SUBSCRIPTION). Wait events [LogicalParallelApplyMain](https://www.postgresql.org/docs/16/monitoring-stats.html#WAIT-EVENT-ACTIVITY-TABLE), LogicalParallelApplyStateChange, and LogicalApplySendData were also added. Column leader_pid was added to system view [pg_stat_subscription](https://www.postgresql.org/docs/16/monitoring-stats.html#MONITORING-PG-STAT-SUBSCRIPTION) to track parallel activity.
+
+We should start using Postgres 16 as a matter of standard practice, and if we have another PACER Santa, now we know the solution. I think.
+
 
 # Create a new AWS server & database
 
