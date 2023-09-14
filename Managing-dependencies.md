@@ -28,11 +28,11 @@ That'll just update the one you want.
 These are the dependencies of our dependencies. To update these, there are two tricks. This one will give you a list of our transitive dependencies:
 
 ```
-join -o 1.1 -v 1 <(/opt/poetry/bin/poetry show -o) <(/opt/poetry/bin/poetry show --top-level)
+join -o 1.1 -v 1 <(poetry show -o) <(poetry show --top-level)
 ```
 
 And this will install them:
 
 ```
-join -o 1.1 -v 1 <(/opt/poetry/bin/poetry show -o) <(/opt/poetry/bin/poetry show --top-level) | xargs -r /opt/poetry/bin/poetry update --
+join -o 1.1 -v 1 <(poetry show -o) <(poetry show --top-level) | xargs -r poetry update --
 ```
