@@ -160,6 +160,10 @@ Finally, this is a handy way to delete a lot of keys:
 
 # Special tricks
 
+## Blocking an IP address
+
+Add it to the `blocklist` [IP Set](https://us-east-1.console.aws.amazon.com/wafv2/homev2/ip-set/blocklist/aa6a8b70-441f-4f71-a23d-86f5f8b65d31?region=global) in the Web Application Firewall.
+
 ## Blocking API access for a user
 
 Two approaches:
