@@ -1,4 +1,4 @@
-One of our major and unique services is [a replicated database][rdb] of all our public data. This page described how to set this up.
+One of our major and unique services is [a replicated database][rdb] of all our public data. This page describes how to set this up.
 
 [rdb]: https://www.courtlistener.com/help/api/replication/
 
