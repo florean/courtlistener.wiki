@@ -63,8 +63,7 @@ We should start using Postgres 16 as a matter of standard practice, and if we ha
 
 4. Test the connection:
 
-        psql --host replica-for-documentation2.xxx.rds.amazonaws.com \
-             --username=postgres --dbname postgres
+        psql --host replica-for-documentation2.xxx.rds.amazonaws.com
 
 # Networking
 
@@ -83,7 +82,9 @@ Generally this went well. The general architecture is:
 
 This is running on an EC2 micro instance that's built from a saved AMI. Just launch that AMI:
  
-- Instance type: t3.micro
+ - https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#ImageDetails:imageId=ami-0f72407a8dc66cc9e
+ - Name: "$spice replication proxy"
+ - Instance type: t3.micro
  - Do not create new keys or use existing ones; the aws-replica-keys.pem key is built into the AMI.
  - Set the VPC (free-law-vpc)
  - Subnet: public-2d
@@ -101,17 +102,17 @@ Once launched, ssh into the instance...
 
 Restart HAProxy for good measure and check its logs. They should say almost nothing.
 
-Check that you can use `psql` to get into RDS from the CL server through the proxy:
+Check that you can use `psql` to get into RDS from the CL server through the webhook proxy:
 
 ```
-apk add postgres-client
-psql --host ec2-xxx.compute.amazonaws.com --username postgres --dbname postgres
+apk add postgresql-client
+psql --host ec2-xxx.compute.amazonaws.com
 ```
 
 
 ## ELB Target Groups
 
-Create a target group on port 5432 and register the EC2 instance as a target:
+Create a target groups (plural) and register the EC2 instance as a target:
 
  - Target type: Instance
  - Name `$spice-{5432,5433}-tcp`
@@ -137,7 +138,7 @@ It may take a moment to provision (note the "Status" field). Even once it's live
 
 ## Route 53
 
-This part is easy. Just set up an A record as an alias to the ELB. Remember that subdomains aren't private, so use codenames here if needed.
+This part is easy. Just set up an `A record` as an alias to the ELB. Remember that subdomains aren't private, so use codenames here if needed.
 
 Once it's done, you should be able to `psql` directly to something like spicey.courtlistener.com!
 
@@ -148,7 +149,7 @@ Once it's done, you should be able to `psql` directly to something like spicey.c
 
 There are two steps. First, you have to allow the customer server's IP address for inbound and outbound traffic. Get their IP and allow it.
 
-Second, you have to allow _inbound_ traffic from the external IP address of the new client RDS server. You can get that IP address by pinging it from your laptop. Something like:
+Second, you have to allow _inbound_ traffic from the external IP address of the new client RDS server. This should already be done if you did the process above. You can get that IP address by pinging it from your laptop. Something like:
 
     ping some-rds-server-us-west-2.rds.amazonaws.com
 
@@ -157,7 +158,7 @@ The above is done in the [Security Group settings](https://us-west-2.console.aws
 
 ## Set up replication
 
-1. On the subscriber server, create the django user:
+1. On the subscriber server, log in as the postgres user and create the django user:
 
     ```
     CREATE USER django CREATEDB NOSUPERUSER;
@@ -174,6 +175,8 @@ The above is done in the [Security Group settings](https://us-west-2.console.aws
           xargs -I{} echo -n " -t {}"
         )
 
+    That makes a nice `$TABLES` variable. Do `echo $TABLES` to check it, then:
+
         pg_dump --host $DB_HOST \
           --username django \
           --create \
@@ -182,16 +185,16 @@ The above is done in the [Security Group settings](https://us-west-2.console.aws
           --no-publications \
           --no-subscriptions courtlistener \
           $TABLES \
-          --password | grep -v -i 'trigger' > cl_schema.`date -I`.sql
+          --password | grep -v -i 'trigger'
 
-    Then edit the file. Audit references to`TRIGGER`, `plpgsql`, `GRANT`, `PUBLICATION`, `SUBSCRIPTION`, `EXTENSION`, or `REPLICA` (you should not see any of these).
+    Copy the file to your laptop in a file named `cl_schema.some-date.sql`, then open it in an editor. Audit references to`TRIGGER`, `plpgsql`, `GRANT`, `PUBLICATION`, `SUBSCRIPTION`, `EXTENSION`, or `REPLICA` (you should not see any of these). Delete the `locale_provider` parameter until all DBs are on version 15.
 
 1. Import the schema into the new server:
 
-         psql --host=replica-for-documentation2.xxx.us-west-2.rds.amazonaws.com \
-              --port=5432 --username=django --dbname postgres < cl_schema.2019-02-27.sql
+         psql --host spicy.courtlistener.com \
+              --port=5432 --user django --dbname postgres < cl_schema.2019-02-27.sql
 
-    Note that the above uses the new django user, not the postgresql admin user to connect. I had an issue here last time with `LOCALE_PROVIDER`. It is an option for `CREATEDB` in postgresql 15, but not 14, but 14 seems to output it in the schema.
+    Note that the above uses the new django user, not the postgresql admin user to connect.
 
 1. Create a publication on `cl-replica` for the user to subscribe to:
 
@@ -205,22 +208,22 @@ The above is done in the [Security Group settings](https://us-west-2.console.aws
 
     - Make a new publication:
 
-    For search, people DB, and disclosures (2023-08-11):
+    For search, people DB, and disclosures (2023-10-20):
 
         CREATE PUBLICATION $SPICE_publication FOR TABLE ONLY
-            -- Audio
+            --Audio
             audio_audio, audio_audio_panel, 
-            -- Disclosures 
-            disclosures_agreement, disclosures_debt, disclosures_financialdisclosure, disclosures_gift, disclosures_investment, disclosures_noninvestmentincome, disclosures_position, disclosures_reimbursement, disclosures_spouseincome, 
-            -- People
-            people_db_abarating, people_db_attorney, people_db_attorneyorganization, people_db_attorneyorganizationassociation, people_db_criminalcomplaint, people_db_criminalcount, people_db_education, people_db_party, people_db_partytype, people_db_person, people_db_person_race, people_db_politicalaffiliation, people_db_position, people_db_race, people_db_role, people_db_school, people_db_source, 
-            -- FJC
+            --Disclosures
+            disclosures_agreement, disclosures_debt, disclosures_financialdisclosure, disclosures_gift, disclosures_investment, disclosures_noninvestmentincome, disclosures_position, disclosures_reimbursement, disclosures_spouseincome,
+            --People
+            people_db_abarating, people_db_attorney, people_db_attorneyorganization, people_db_attorneyorganizationassociation, people_db_criminalcomplaint, people_db_criminalcount, people_db_education, people_db_party, people_db_partytype, people_db_person, people_db_person_race, people_db_politicalaffiliation, people_db_position, people_db_race, people_db_role, people_db_school, people_db_source,
+            --FJC
             recap_fjcintegrateddatabase,
-            -- Search
-            search_bankruptcyinformation, search_citation, search_claim, search_claim_tags, search_claimhistory, search_court, search_docket, search_docket_panel, search_docket_tags, search_docketentry, search_docketentry_tags, search_opinion, search_opinion_joined_by, search_opinioncluster, search_opinioncluster_non_participating_judges, search_opinioncluster_panel, search_opinionscited, search_opinionscitedbyrecapdocument, search_originatingcourtinformation, search_parenthetical, search_parentheticalgroup, search_recapdocument, search_recapdocument_tags, search_tag
+            --Search
+            search_bankruptcyinformation, search_citation, search_claim, search_claim_tags, search_claimhistory, search_court, search_court_appeals_to, search_courthouse, search_docket, search_docket_panel, search_docket_tags, search_docketentry, search_docketentry_tags, search_opinion, search_opinion_joined_by, search_opinioncluster, search_opinioncluster_non_participating_judges, search_opinioncluster_panel, search_opinionscited, search_opinionscitedbyrecapdocument, search_originatingcourtinformation, search_parenthetical, search_parentheticalgroup, search_recapdocument, search_recapdocument_tags,  search_tag
             ;
 
-    To create a new list of tables, use `\pset pager off` then `\dt` then copy/paste into a spreadsheet. Probably better ways to do this.
+    To create a new list of tables, use `\pset pager off` then `\dt` then copy/paste into a spreadsheet. Certainly better ways to do this.
 
 1. Create a new user for the subscriber to subscribe with on `cl-replica`. 
 
@@ -239,8 +242,6 @@ The above is done in the [Security Group settings](https://us-west-2.console.aws
 
     And grant them select on the needed tables:
 
-    For PACER, disclosures, and people_db:
-
         GRANT SELECT on table
             -- ALL OF THE TABLES ABOVE, USE PSQL 
             -- HISTORY BY PRESSING UP
@@ -251,9 +252,7 @@ The above is done in the [Security Group settings](https://us-west-2.console.aws
      - On subscriber, connect to `courtlistener` DB as postgres user.
      - Run:
 
-           CREATE SUBSCRIPTION spice_subscription 
-             CONNECTION 'host=cl-replica (not subscriber host!) port=5432 password=XXX user=xxx dbname=courtlistener' 
-             PUBLICATION opendata_custname;
+           CREATE SUBSCRIPTION spice_subscription CONNECTION 'host=cl-replica (not subscriber host!) port=5432 password=XXX user=xxx dbname=courtlistener' PUBLICATION opendata_custname;
 
     Subscriptions can be viewed with:
 
