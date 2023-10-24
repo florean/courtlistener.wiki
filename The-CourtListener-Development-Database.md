@@ -6,6 +6,8 @@ For FLP staff and the occasional volunteer, we now host a full-ish copy of the F
 
 The way this works is that we use replication to copy the majority of the CL dataset to a special DB in AWS, then we sever the connection, making it a snapshot of the database.
 
+**The database was last synced on 2023-10-24T21:40:00Z**
+
 
 ## Granting Access
 
