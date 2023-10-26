@@ -92,9 +92,9 @@ Yes, a few:
  - You can create users and user-stuff, like alerts and favorites. All the regular tables are in place, they're just empty.
 
 
-### Why do you sever the connection? 
+### Why do you sever the replication connection? 
 
-Severing the connection allows the data in the dev DB to be different than the data in the prod DB. If we didn't do this, and somebody created an item in the dev DB (because they're testing something, say), that would create a conflict when the same item tried to sync from prod. 
+Severing the connection to the upstream database allows the data in the dev DB to be different than the data in the prod DB. If we didn't do this and somebody created an item in the dev DB (because they're testing something, say), that could create a conflict when the same item tried to sync from upstream. 
 
 Making things more annoying, it's not like this would break immediately. It'd only break hours, days, or weeks later when the data in prod changed for some reason. Somehow that always seems to happen on the weekend, so we do a one-time sync, and we cut the connection, making it a snapshot, not a replica.
 
@@ -104,4 +104,4 @@ Making things more annoying, it's not like this would break immediately. It'd on
 Two things aren't in here:
 
 1. As stated above, we stop syncing as of whenever it is launched. So stuff that's newer than that or changes after that point are missing.
-2. No user tables.
+2. No user data (though the tables are in place).
