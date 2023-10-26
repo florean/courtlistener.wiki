@@ -11,8 +11,9 @@ The way this works is that we use replication to copy the majority of the CL dat
 
 ## Granting Access
 
-Access to the database requires two things:
+Access to the database requires three things:
 
+1. You must be FLP staff or be approved by an FLP director.
 1. Your IP address has to be placed on the allowlist.
 2. You need the host, username, and password.
 
