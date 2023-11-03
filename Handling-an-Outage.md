@@ -125,6 +125,49 @@ Possible solutions include:
 1. Revert to a known-good deployment by re-running the last good Github deployment.
 
 
+## Celery
+
+Often, the problem is that Celery has a really long queue that's blowing up Redis. This is a bummer, and you can fix it by deleting the queue (`del celery` or `del etl_tasks`, say), but that indiscriminately blows up everything. A better way is to delete the bad tasks. 
+
+You can do that with the script below, which lets you fiddle with the task name and parameters:
+
+```
+import json
+from django.conf import settings
+from cl.lib.redis_utils import make_redis_interface
+
+r = make_redis_interface("CELERY")
+queue_name = "etl_tasks"
+tasks_to_remove = ["cl.search.tasks.update_children_docs_by_query", "cl.search.tasks.es_save_document"]
+related_instance = "ESRECAPDocument"
+# Count all tasks in the queue
+total_tasks = r.llen(queue_name)
+chunk_size = 500
+removed_tasks = 0
+checked_tasks = 0
+
+# Calculate number of chunks based in total_tasks and chunk_size
+# Add an extra chunk to process remaining tasks.
+chunks = (total_tasks // chunk_size) + 1
+# Remove tasks from the queue in chunks.
+for chunk in range(chunks):
+    # Adjust the start index based on removed tasks.
+    start_index = (chunk * chunk_size) - removed_tasks  
+    end_index = start_index + chunk_size - 1
+    
+    tasks = r.lrange(queue_name, start_index, end_index)
+    for task_data in tasks:
+        task_json = json.loads(task_data)
+        if task_json['headers']['task'] in tasks_to_remove and related_instance in task_json['headers']['argsrepr']:
+            # Remove the task from the queue.
+            r.lrem(queue_name, 1, task_data)
+            removed_tasks+=1
+        checked_tasks += 1
+    print(f"Checked {checked_tasks} and removed {removed_tasks} tasks so far.")
+
+print(f"Successfully removed {removed_tasks} tasks.")
+```
+
 ## Redis
 
 Usually, Redis's problem is that it runs out of memory. You can see this by loading its memory chart in AWS, and you can analyze it with a few commands:
