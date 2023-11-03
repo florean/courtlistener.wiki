@@ -131,7 +131,7 @@ Often, the problem is that Celery has a really long queue that's blowing up Redi
 
 You can do that with the script below, which lets you fiddle with the task name and parameters:
 
-```
+```python
 import json
 from django.conf import settings
 from cl.lib.redis_utils import make_redis_interface
