@@ -207,6 +207,26 @@ Finally, this is a handy way to delete a lot of keys:
 
 Add it to the `blocklist` [IP Set](https://us-east-1.console.aws.amazon.com/wafv2/homev2/ip-set/blocklist/aa6a8b70-441f-4f71-a23d-86f5f8b65d31?region=global) in the Web Application Firewall.
 
+## Getting the username of an API request by IP
+
+You can get the username associated with an IP address that's making API requests: 
+
+```
+from cl.lib.redis_utils import make_redis_interface
+def get_user_by_ip(r, date_str, ip_address):
+    # Get the key for the specific day
+    key = f"api:v3.d:{date_str}.ip_map"
+
+    # Get the user_id associated with the IP address
+    user_id = r.hget(key, ip_address)
+    return user_id
+
+r = make_redis_interface("STATS")
+get_user_by_ip(r, '2023-06-01', 'x.x.x.x')
+```
+
+I think this has a bug that it only returns one username even if there are more than one on an IP.
+
 ## Blocking API access for a user
 
 Two approaches:
