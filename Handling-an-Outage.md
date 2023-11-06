@@ -168,6 +168,42 @@ for chunk in range(chunks):
 print(f"Successfully removed {removed_tasks} tasks.")
 ```
 
+Celery also keeps a couple other keys in redis for tasks that are scheduled, notably, the `unacked` queue. You can read a lot more about this here: 
+
+ - https://engineering.instawork.com/celery-eta-tasks-demystified-424b836e4e94
+
+This script can be used to remove things from the `unacked` queue. We've used it once before, but by the time we did, the queue was clear, so count this script as untested:
+
+```python
+import json
+from django.conf import settings
+from cl.lib.redis_utils import make_redis_interface
+
+r = make_redis_interface("CELERY")
+tasks_to_remove = ["cl.search.tasks.es_save_document"]
+removed_tasks = 0
+checked_tasks = 0
+cursor = 0
+
+while True:
+    # Iterate over unacked_index
+    cursor, items = r.zscan("unacked_index", cursor=cursor)
+    for unack_key, score in items:
+        task_value = r.hget("unacked", unack_key)
+        task_json = json.loads(task_value)
+        if task_json[0]['headers']['task'] in tasks_to_remove:
+            # Remove the task from "unacked_index" and the "unacked" queue.
+            r.hdel("unacked", unack_key)
+            r.zrem("unacked_index", unack_key)
+            removed_tasks += 1
+        checked_tasks += 1
+        print(f"Checked {checked_tasks} and removed {removed_tasks} unacked tasks so far.")
+
+    if cursor == 0:
+        break
+print(f"Successfully removed {removed_tasks} unacked tasks.")
+```
+
 ## Redis
 
 Usually, Redis's problem is that it runs out of memory. You can see this by loading its memory chart in AWS, and you can analyze it with a few commands:
