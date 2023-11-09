@@ -21,15 +21,6 @@ Usually, the problem is of:
 
     …and then doing the standard checks listed below. To SSH into the server, you'll need it's SSH key.
 
-1. **Elastic**
-
-    Elastic is run as a k8s cluster. It uses the fluent-bit to send its logs to AWS CloudWatch. To search the logs there, use Log Insights, with a query like:
-
-    ```
-    filter log_processed.log.level != "WARN"
-     | fields @timestamp, @message
-    ```
-
 1. **Postgresql**
 
     Postgresql is run in AWS RDS. If it's failing, it's almost always because somebody is doing a nasty API query of some kind (see section below on sorting that out). You can check its health via its logs (see below) and the RDS monitoring dashboard in the AWS console.
@@ -63,6 +54,17 @@ Solr logs are shipped to AWS Cloudwatch. You can find and filter them there. Not
 If you're in the server, you can also view the logs with:
 
     sudo docker logs solr -f --since 1m
+
+## Elastic
+
+    Elastic is run as a k8s cluster. It uses the fluent-bit to send its logs to AWS CloudWatch. To search the logs there, use Log Insights, with a query like:
+
+    ```
+    filter log_processed.log.level != "WARN" 
+      and log not like /some-regex/
+      | fields @timestamp, @message
+    ```
+
 
 ## Web logs
 
