@@ -130,7 +130,7 @@ Create a target groups (plural) and register the EC2 instance as a target:
  - Scheme: Internet-facing
  - free-law-vpc
  - us-west-2d
- - No security groups 
+ - No security groups (it'll give a warning, that's OK)
  - Add listeners from above
 
 It may take a moment to provision (note the "Status" field). Even once it's live, it can take a minute, but eventually you'll be able to use psql to connect directly to the DNS name.
@@ -141,6 +141,15 @@ It may take a moment to provision (note the "Status" field). Even once it's live
 This part is easy. Just set up an `A record` as an alias to the ELB. Remember that subdomains aren't private, so use codenames here if needed.
 
 Once it's done, you should be able to `psql` directly to something like spicey.courtlistener.com!
+
+If you get an error like:
+
+```
+↪ psql -h spice.courtlistener.com
+psql: error: could not translate host name "lavendar.courtlistener.com" to address: No address associated with hostname
+```
+
+That's OK. Just wait a few minutes for DNS to propagate.
 
 
 # Set up Replication
@@ -208,8 +217,9 @@ The above is done in the [Security Group settings](https://us-west-2.console.aws
 
     - Make a new publication:
 
-    For search, people DB, and disclosures (2023-10-20):
+        For search, people DB, and disclosures (2023-10-20):
 
+        ```
         CREATE PUBLICATION $SPICE_publication FOR TABLE ONLY
             --Audio
             audio_audio, audio_audio_panel, 
@@ -222,8 +232,9 @@ The above is done in the [Security Group settings](https://us-west-2.console.aws
             --Search
             search_bankruptcyinformation, search_citation, search_claim, search_claim_tags, search_claimhistory, search_court, search_court_appeals_to, search_courthouse, search_docket, search_docket_panel, search_docket_tags, search_docketentry, search_docketentry_tags, search_opinion, search_opinion_joined_by, search_opinioncluster, search_opinioncluster_non_participating_judges, search_opinioncluster_panel, search_opinionscited, search_opinionscitedbyrecapdocument, search_originatingcourtinformation, search_parenthetical, search_parentheticalgroup, search_recapdocument, search_recapdocument_tags,  search_tag
             ;
+        ```
 
-    To create a new list of tables, use `\pset pager off` then `\dt` then copy/paste into a spreadsheet. Certainly better ways to do this.
+        To create a new list of tables, use `\pset pager off` then `\dt` then copy/paste into a spreadsheet. Certainly better ways to do this.
 
 1. Create a new user for the subscriber to subscribe with on `cl-replica`. 
 
@@ -252,7 +263,7 @@ The above is done in the [Security Group settings](https://us-west-2.console.aws
      - On subscriber, connect to `courtlistener` DB as postgres user.
      - Run:
 
-           CREATE SUBSCRIPTION spice_subscription CONNECTION 'host=cl-replica (not subscriber host!) port=5432 password=XXX user=xxx dbname=courtlistener' PUBLICATION opendata_custname;
+           CREATE SUBSCRIPTION $SPICE_subscription CONNECTION 'host=cl-replica.xxx.amazonaws.com port=5432 user=$spice password=xxx dbname=courtlistener' PUBLICATION $SPICE_publication;
 
     Subscriptions can be viewed with:
 
