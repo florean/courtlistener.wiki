@@ -57,13 +57,13 @@ If you're in the server, you can also view the logs with:
 
 ## Elastic
 
-    Elastic is run as a k8s cluster. It uses the fluent-bit to send its logs to AWS CloudWatch. To search the logs there, use Log Insights, with a query like:
+Elastic is run as a k8s cluster. It uses the fluent-bit to send its logs to AWS CloudWatch. To search the logs there, use Log Insights, with a query like:
 
-    ```
-    filter log_processed.log.level != "WARN" 
-      and log not like /some-regex/
-      | fields @timestamp, @message
-    ```
+```
+filter log_processed.log.level != "WARN" 
+  and log not like /some-regex/
+  | fields @timestamp, @message
+```
 
 
 ## Web logs
