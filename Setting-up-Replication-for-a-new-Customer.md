@@ -4,10 +4,11 @@ One of our major and unique services is [a replicated database][rdb] of all our 
 
 There are four major steps:
 
-1. [Creating the database](#create-a-new-aws-server--database).
-2. [Setting up the networking for the database](#networking).
-3. [Setting up replication](#set-up-replication).
-4. [Monitoring the replication](#monitoring).
+1. [Creating the database](#create-a-new-aws-server--database)
+2. [Setting up the networking for the database](#networking)
+3. [Setting up replication](#set-up-replication)
+4. [Setting up alarms for the replication](#alarms)
+4. [Monitoring the replication](#monitoring)
 
 # Prelude
 
@@ -268,6 +269,18 @@ The above is done in the [Security Group settings](https://us-west-2.console.aws
     Subscriptions can be viewed with:
 
         select * from pg_subscription;
+
+# Alarms
+
+We need to monitor replication storage, because if it runs out databases get very sad. To do this you have to create a new alarm for the new database, and then you need to add that alarm to the composite alarm. 
+
+1. To create the new alarm, [use this link][l] and just put the new instance's name into the instance ID field:
+
+2. To update the composite alarm, [go here][comp] and add the alarm you created in step one.
+
+[l]: https://us-west-2.console.aws.amazon.com/cloudwatch/home?region=us-west-2#alarmsV2:copy/rds-low-storage-coupa?~(Page~'MetricSelection~AlarmType~'MetricAlarm~AlarmData~(Namespace~'AWS*2fRDS~MetricName~'FreeStorageSpace~Dimensions~(~(Name~'DBInstanceIdentifier~Value~'coupa))~Period~300~Statistic~'Average~AlarmName~'rds-low-storage-coupa~AlarmDescription~'~ActionsEnabled~true~ComparisonOperator~'LessThanOrEqualToThreshold~Threshold~50000000000~DatapointsToAlarm~1~EvaluationPeriods~1~TreatMissingData~'missing~AlarmActions~(~)~InsufficientDataActions~(~)~OKActions~(~))~AlarmRecommendation~false~MultiTimeSeries~false)
+[comp]: https://us-west-2.console.aws.amazon.com/cloudwatch/home?region=us-west-2#alarmsV2:alarm/rds-low-storage-composite-alarm
+
 
 # Monitoring
 
