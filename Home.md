@@ -23,8 +23,10 @@ Think there's something missing below? Wish you understood something? Tell someb
 
 ### For Replication
  - [Setting up a new replica for a customer][new-db]
+ - [Adding a new table to a replica][new-table]
 
 [new-db]: https://github.com/freelawproject/courtlistener/wiki/Setting-up-Replication-for-a-new-Customer
+[new-table]: https://github.com/freelawproject/courtlistener/wiki/Adding-a-new-table-to-the-replication-server
 
 
 ### For Data
