@@ -35,7 +35,7 @@ Think there's something missing below? Wish you understood something? Tell someb
 
 
 [redact]: https://github.com/freelawproject/courtlistener/wiki/Sealing-or-redacting-a-document-on-CourtListener
-[outage]: https://github.com/freelawproject/courtlistener/wiki/Handling-an-Outage
+[outage]: https://github.com/freelawproject/courtlistener/wiki/Handling-an-Outage-if-Things-Are-Down
 [blocked-emails]: https://github.com/freelawproject/courtlistener/wiki/Helping-people-with-sign%E2%80%90in-and-email-problems#blocked-email-addresses
 [changed-email]: https://github.com/freelawproject/courtlistener/wiki/Helping-people-with-sign%E2%80%90in-and-email-problems#email-changed-incorrectly
 [username-vs-email]: https://github.com/freelawproject/courtlistener/wiki/Helping-people-with-sign%E2%80%90in-and-email-problems#cant-sign-in-despite-resetting-password
