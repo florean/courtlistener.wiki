@@ -283,6 +283,11 @@ Two approaches:
 2. If they're abusing a different API, add their name to the throttle override section of the settings, push that to `main`, and deploy it via CI.
 
 
+## Dealing with a viral webpage
+
+We use a CDN but without caching. Put the viral page behind the CDN with a custom behavior just to match it, which has caching. If the viral load is very high, you may also have a halo effect of people loading the homepage. If so, but it behind the CDN in the same way. Use the short cache policy that factors in the `sessionid` cookie value.
+
+
 # Standard Checks
 
 1. Check general health of the server with `htop`. Are the CPUs pegged? Is there a lot of IO wait?
