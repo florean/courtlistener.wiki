@@ -119,7 +119,7 @@ Possible solutions include:
 
 1. Restart solr:
 
-        sudo docker container l
+        sudo docker container ls
         sudo docker restart 11c681511841
 
 1. Scale up the Solr instance via EC2.
