@@ -1,4 +1,4 @@
-CourtListener is built upon a few key pieces of technology that need to come together. Whether you're contributing platform code, web design, etc. it helps to know the easiest ways to run and test the project.
+CourtListener is built upon a few key pieces of technology that come together to make everything work. Whether you're contributing platform code, web design, etc. it helps to know the easiest ways to run and test the project.
 
 But before we can get into that, we must address...
 
@@ -25,7 +25,7 @@ If you can, please try to ask questions in the discussions board and if answers 
 
 The major components of CourtListener are:
 
- - Postgresql - For database storage. We used to use MySQL long ago, but it caused endless weird and surprising problems. Postgresql is great.
+ - Postgresql - For database storage. We love Postgresql.
 
  - Redis - For in-memory fast storage, caching, task queueing, some stats logging, etc. Everybody loves Redis for a reason. It's great. If you have something small you want to store quickly and kind of durably, it's fantastic.
 
@@ -37,16 +37,14 @@ The major components of CourtListener are:
 
  - Solr - For making things searchable. It's *decent*. Our version is currently very old, but it hangs in there. We've also tried Sphinx. Lately, we've been moving towards Elastic. It's being deployed one object at a time right now.
 
- - React - For dynamic front-end features. We're slowly moving the trickiest parts of the front end over to React.
+ - React and HTMX - We're experimenting with react for dynamic front-end features, but increasingly it feels overly complex. Instead, the tool we generally reach for is HTMX.
 
  - Python/Django/et al - And their associated bits and pieces.
 
 
 ### Developer Installation
 
-We use a Docker Compose file to make development easier. Don't use it for production! It's not secure enough, and it uses bad practices for data storage. But if you're a dev, it should work nicely.
-
-Below is the process for getting everything working. If you get stuck, note that we run all tests in GitHub Actions and that there is a complete, automated setup script in `tests.yml` that you can consult.
+We use a Docker Compose file to make development easier. Below is the process for getting everything working. If you get stuck, note that we run all tests in GitHub Actions and that there is a complete, automated setup script in `tests.yml` that you can consult.
 
 To set up a development machine, do the following:
 
