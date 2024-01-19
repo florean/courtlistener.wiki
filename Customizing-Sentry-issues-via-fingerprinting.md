@@ -26,6 +26,8 @@ logger.error("No citations found", extra={"fingerprint":[f"{court_id}-no-citatio
 
 This fingerprint will be attached to the Sentry `event` before it is sent to the Sentry server
 
+In general, the more custom data that the `logger.error` message contains, the better Sentry will group the events. In the example above, without the explicit fingerprint, all "No citations found" were being grouped in the same Sentry Issue. A better error message would add the opinion and court id: `logger.error("No citations found for {opinion.id} and {court_id}", extra=...)` 
+
 #### Uncontrolled exceptions
 Exceptions that were not inside a try/except block.
 
@@ -70,13 +72,14 @@ Some code that tests this can be seen [here](https://github.com/freelawproject/c
 
 ### Fingerprinting in Sentry's web client
 At the bottom of a Sentry issue, there is an "Event Grouping Information" section.
-If the fingerprinting worked, it should say `Grouped by: custom fingerprint`
+If the fingerprinting worked, it should say `Grouped by: custom fingerprint`.
 
-Usually, it has one of these values:
+Sentry may also take into account the custom fingerprint without giving it a 100% weight. This can be checked by expanding the "Event Grouping Information", which may also have some of these values:
+
 - `Grouped by: exception stack-trace, in-app exception stack-trace` 
 
 this message appears for issues that group uncontrolled exceptions
 
 - `Grouped by: message`
 
-this appears on logged errors
+this appears on logged errors.
