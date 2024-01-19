@@ -157,6 +157,7 @@ But usually you won't need to look at these logs.
 
 Logs in production are currently only available to a few people, but once we move to Kubernetes, they'll be available to all.
 
+Uncaught exceptions and `logger.error` calls are monitored using Sentry. Some advice on how to improve Sentry's grouping of events can be found [here](https://github.com/freelawproject/courtlistener/wiki/Customizing-Sentry-issues-via-fingerprinting).
 
 ## How Settings Work in CourtListener
 
