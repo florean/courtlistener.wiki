@@ -63,7 +63,7 @@ To set up a development machine, do the following:
     sudo find solr -type f -exec chmod 664 {} \;
     ```
 
-1. Create a personal settings file. To do that, copy-paste the `.env.example` file to `.env.dev`, and then minimally uncomment these settings:
+1. Create a personal settings file in the `courtlistener` directory. To do that, copy-paste the `.env.example` file to `.env.dev`, and then minimally uncomment these settings:
 
     - `ALLOWED_HOSTS`: This is needed so tests can pass. You can set it to `localhost` for more security, or set it to `*` if you're on a safe LAN.
     - `SECRET_KEY`: This is a django setting that salts encryption algorithms, among other things. Just set it to something random, if you like.
@@ -72,7 +72,7 @@ To set up a development machine, do the following:
 
     See [below](#how-settings-work-in-courtlistener) for more information about settings files.
 
-1. Next, create the bridge network that docker relies on:
+1. Next, create the bridge network that docker relies on _(from what directory? @rkiddy)_:
 
     `docker network create -d bridge --attachable cl_net_overlay`
 
@@ -80,7 +80,7 @@ To set up a development machine, do the following:
 
 1. `cd` into courtlistener/docker/courtlistener, then launch the server by running:
 
-    `docker compose up`
+    `docker compose up` or `docker-compose up` (Might this cover up docker version problems? @rkiddy)
 
     *Docker Desktop for Mac users:* By default, Docker runs with very little memory (2GB), so to run everything properly you will need to change the default values:
 
@@ -89,6 +89,7 @@ To set up a development machine, do the following:
       - Apply changes and Restart.
 
 1. Generate some dummy data for your database:
+_(how did /opt/courtlistener/manage.py appear? What installed it? I have /home/ray/Projects/courtlistener/courtlistener/manage.py. How did something get into /opt? @rkiddy)_
 
         docker exec -it cl-django python /opt/courtlistener/manage.py make_dev_data
 
