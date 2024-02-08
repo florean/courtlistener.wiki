@@ -160,6 +160,8 @@ Logs in production are currently only available to a few people, but once we mov
 
 Uncaught exceptions and `logger.error` calls are monitored using Sentry. Some advice on how to improve Sentry's grouping of events can be found [here](https://github.com/freelawproject/courtlistener/wiki/Customizing-Sentry-issues-via-fingerprinting).
 
+If you want to collect the Sentry event data for debugging purposes, you can access it using the API as explained [here](https://github.com/freelawproject/courtlistener/wiki/Collecting-Sentry-event-data-using-the-API).
+
 ## How Settings Work in CourtListener
 
 CourtListener has two kinds of settings: Those that can and should be adjusted by end users and those that are the same for everybody. Ones that can be adjusted have sane, safe defaults that can be overridden by environment variables. Ones that should not be overridden are simply hardcoded until somebody makes the case that they should be adjustable.
