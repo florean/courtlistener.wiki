@@ -6,7 +6,7 @@ After that, we can download all event data changing the `issue_id` numeric value
 
 Depending on the `logging.info` and the exception traceback, the event data fields will be different. You will need to write access scripts in an issue-to-issue basis.
 
-```{python}
+```python
 import requests
 
 SENTRY_BEARER_TOKEN = "..."
