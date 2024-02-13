@@ -24,9 +24,11 @@ Think there's something missing below? Wish you understood something? Tell someb
 ### For Replication
  - [Setting up a new replica for a customer][new-db]
  - [Adding a new table to a replica][new-table]
+ - [Terminating replication for a customer][stop-r]
 
 [new-db]: https://github.com/freelawproject/courtlistener/wiki/Setting-up-Replication-for-a-new-Customer
 [new-table]: https://github.com/freelawproject/courtlistener/wiki/Adding-a-new-table-to-the-replication-server
+[stop-r]: https://github.com/freelawproject/courtlistener/wiki/Stopping-client-replication-services-upon-contract-termination
 
 
 ### For Data
