@@ -64,6 +64,12 @@ That's it for the databases.
 
 1. Remove any holes from the VPC firewall security groups.
 
+1. Delete any alarms that are tracking the instance:
+    - Delete the instance from the [composite alarm][comp].
+    - Delete the [alarm it may have][a].
+
+[a]: https://us-west-2.console.aws.amazon.com/cloudwatch/home?region=us-west-2#alarmsV2:
+[comp]: https://us-west-2.console.aws.amazon.com/cloudwatch/home?region=us-west-2#alarmsV2:alarm/rds-low-storage-composite-alarm
 
 
 ## Sources
