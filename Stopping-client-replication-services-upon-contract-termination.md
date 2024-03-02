@@ -36,7 +36,7 @@ That said, the things to consider doing are…
 
 1. Check that the replication slot has been dropped (sometimes this can happen if you don't have the ability to drop the slot yourself (say the server disappeared)): 
 
-        select * from pg_replication_slots ;
+        select * from pg_replication_slots order by slotname;
 
     This shouldn't show the slot anymore, but if it does, you can drop it manually with:
 
