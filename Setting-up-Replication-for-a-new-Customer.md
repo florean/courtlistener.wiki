@@ -23,7 +23,7 @@ We should start using Postgres 16 as a matter of standard practice, and if we ha
 
 # Create a new AWS server & database
 
-1. Create an AWS server with 1.2TB of general purpose gp2 storage space, as much RAM and CPU as needed. Recommended instance running Postgresql 14 in the Oregon availability zone.
+1. Create an AWS server with 1.2TB of general purpose gp3 storage space, as much RAM and CPU as needed. Recommended instance running Postgresql 16 in the Oregon availability zone.
 
 2. The server needs a database configured as follows:
 
@@ -51,7 +51,7 @@ We should start using Postgres 16 as a matter of standard practice, and if we ha
          - Enhanced monitoring 60s.
      - Additional config:
          - dbname: postgres (we'll create the courtlistener DB ourselves)
-         - `replica-14` parameter group
+         - `replica-16` parameter group
          - Automated backups of three days (see #1530)
          - Enable encryption
 
