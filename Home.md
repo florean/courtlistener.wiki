@@ -14,6 +14,7 @@ Think there's something missing below? Wish you understood something? Tell someb
  - [I can't log in, but I changed my password][username-vs-email]
  - [My email address is blocked][blocked-emails]
  - [I can't log in after changing my email address][changed-email]
+ - [How to handle disputed membership payments][d-mem]
 
 ### For Payments
  - [Stripe emailed to say a payment is disputed][disputed-payment]
@@ -42,6 +43,7 @@ Think there's something missing below? Wish you understood something? Tell someb
 [changed-email]: https://github.com/freelawproject/courtlistener/wiki/Helping-people-with-sign%E2%80%90in-and-email-problems#email-changed-incorrectly
 [username-vs-email]: https://github.com/freelawproject/courtlistener/wiki/Helping-people-with-sign%E2%80%90in-and-email-problems#cant-sign-in-despite-resetting-password
 [disputed-payment]: https://github.com/freelawproject/courtlistener/wiki/Payment-and-Donation-Tasks#a-payment-is-disputed
+[d-mem]: https://github.com/freelawproject/courtlistener/wiki/How-to-handle-disputed-memberships
 
 ## Developer documentation
 
