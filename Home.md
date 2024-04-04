@@ -17,6 +17,12 @@ Think there's something missing below? Wish you understood something? Tell someb
  - [How to handle disputed membership payments][d-mem]
  - [I leaked my API token. Help!][token]
 
+### For @recap.email
+
+ - [@recap.email didn't capture a notification. Help?][re-fail]
+
+[re-fail]: https://github.com/freelawproject/courtlistener/wiki/@recap.email-didn't-capture-an-email-from-PACER.-Help%3F
+
 ### For Payments
  - [Stripe emailed to say a payment is disputed][disputed-payment]
 
