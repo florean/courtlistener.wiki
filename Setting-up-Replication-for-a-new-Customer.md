@@ -270,6 +270,13 @@ The above is done in the [Security Group settings](https://us-west-2.console.aws
 
         select * from pg_subscription;
 
+# Statistics
+
+Once the data has synced, you'll want to log in as the django user and run `ANALYZE`. This will update the statistics used by the query planner so that it can make smart queries for our clients. It takes a few minutes to run.
+
+Further research: Does replicating the data give good statistics? Maybe this step isn't necessary? How to tell?
+
+
 # Alarms
 
 We need to monitor replication storage, because if it runs out databases get very sad. To do this you have to create a new alarm for the new database, and then you need to add that alarm to the composite alarm. 
