@@ -272,9 +272,7 @@ The above is done in the [Security Group settings](https://us-west-2.console.aws
 
 # Statistics
 
-Once the data has synced, you'll want to log in as the django user and run `ANALYZE`. This will update the statistics used by the query planner so that it can make smart queries for our clients. It takes a few minutes to run.
-
-Further research: Does replicating the data give good statistics? Maybe this step isn't necessary? How to tell?
+Once the data has synced, you'll want to log in as the django user and run `VACUUM ANALYZE`. This will clean things up and update the statistics used by the query planner so that it can make smart queries for our clients. It takes a few minutes to run. (See [#3954](https://github.com/freelawproject/courtlistener/issues/3954) for details.)
 
 
 # Alarms
