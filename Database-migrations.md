@@ -55,22 +55,6 @@ migration that sets `DEFAULT=''`, followed immediately by `DROP DEFAULT`. That
 doesn't do anything except confuse things, so the first rule of good migrations
 is: "Migrations should do something."
 
-
-## New columns With DEFAULT values in Postgresql < v11
-
-The biggest issue we run into is that creating new columns with DEFAULT values,
-can be fine in regular environments, but cause a crisis in huge tables like the
-ones we have. Django does this kind of migration by default when you create a
-new text column with `blank=True`. That's very bad and until we upgrade to
-Postgresql 11 we will have to contend with this issue.
-
-Here is some background reading on why this is a problem:
-
-https://github.com/freelawproject/courtlistener/issues/1106
-
-https://github.com/freelawproject/courtlistener/issues/1109
-
-
 ## Adding and removing indexes to a column don't use CONCURRENTLY by default
 
 By default, Django creates and removes indexes without using the `CONCURRENTLY`
@@ -154,3 +138,19 @@ https://www.braintreepayments.com/blog/safe-operations-for-high-volume-postgresq
 https://github.com/ankane/strong_migrations
 
 https://leopard.in.ua/2016/09/20/safe-and-unsafe-operations-postgresql
+
+# Obsoleted info
+
+## New columns With DEFAULT values in Postgresql < v11
+
+The biggest issue we run into is that creating new columns with DEFAULT values,
+can be fine in regular environments, but cause a crisis in huge tables like the
+ones we have. Django does this kind of migration by default when you create a
+new text column with `blank=True`. That's very bad and until we upgrade to
+Postgresql 11 we will have to contend with this issue.
+
+Here is some background reading on why this is a problem:
+
+https://github.com/freelawproject/courtlistener/issues/1106
+
+https://github.com/freelawproject/courtlistener/issues/1109
