@@ -64,7 +64,32 @@ filter log_processed.log.level != "WARN"
   and log not like /some-regex/
   | fields @timestamp, @message
 ```
-
+### Checking metrics while under high load
+```
+export ES_USER=elastic
+```
+```
+export ES_PASS=
+```
+```
+export ES_ENDPOINT=localhost:9200
+```
+Search stats:
+```
+curl -X GET "https://${ES_ENDPOINT}/_stats/search" -k -u ${ES_USER}:${ES_PASS}
+```
+Target a single index:
+```
+curl -X GET "https://${ES_ENDPOINT}/recap_vectors/_stats/search" -k -u ${ES_USER}:${ES_PASS}
+```
+Indexing stats:
+```
+curl -X GET "https://${ES_ENDPOINT}/recap_vectors/_stats/indexing" -k -u ${ES_USER}:${ES_PASS}
+```
+Retrieve all the tasks related to search that are queued:
+```
+curl -X GET "https://${ES_ENDPOINT}/_tasks?detailed=true&actions=*search" -k -u ${ES_USER}:${ES_PASS}
+```
 
 ## Web logs
 
