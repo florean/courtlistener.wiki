@@ -68,7 +68,7 @@ To set up a development machine, do the following:
     - `ALLOWED_HOSTS`: This is needed so tests can pass. You can set it to `localhost` for more security, or set it to `*` if you're on a safe LAN.
     - `SECRET_KEY`: This is a django setting that salts encryption algorithms, among other things. Just set it to something random, if you like.
 
-    That will get you pretty far, but CourtListener does rely on a number of cloud services, as you'll see in the `env.example` file. To make all features work, you'll need to get tokens for these services.
+That will get you pretty far, but CourtListener does rely on a number of cloud services, as you'll see in the `env.example` file. To make all features work, you'll need to get tokens for these services.
 
     See [below](#how-settings-work-in-courtlistener) for more information about settings files.
 
@@ -119,6 +119,19 @@ So that should be it! You should now be able to access the following URLs:
 A good next step is to [run the test suite](https://github.com/freelawproject/courtlistener/wiki/Automated-tests-on-CourtListener) to verify that your development server is configured correctly.
 
 [cl-solr]: https://github.com/freelawproject/courtlistener-solr-server
+
+### AWS
+
+If you are working on something that needs access to AWS resources, reach out to us so that if the use is justified, we will provide you with credentials you'll use to generate your temporary keys.
+
+Export the variables in you console before running compose in your terminal and then run docker compose. The variables will get set into the containers.
+
+```
+export AWS_ACCESS_KEY_ID=XXXXXXXXXXXX
+export AWS_SECRET_ACCESS_KEY=XXXXXXXXXXXX
+export AWS_SESSION_TOKEN=XXXXXXXXXXXX
+```
+
 
 ### Problem Solving
 
