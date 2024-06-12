@@ -7,6 +7,8 @@ If you are working with [celery tasks](https://docs.celeryq.dev/en/stable/usergu
 2. To use celery events you need to run a celery worker that sends events, adding the `-E` option:
 `docker exec -it cl-celery celery -A cl worker -c 1 -E`
 
+3. For concurrent workers, the `-c` [option](https://docs.celeryq.dev/en/latest/reference/cli.html#cmdoption-celery-worker-c) should be changed in the previous command: `-c {NUMBER_OF_CONCURRENT_WORKERS}`. Also, may need to update `CELERY_WORKER_CONCURRENCY` value in `cl.settings.third_party.celery` 
+
 3. Then start `celery events` monitor:
 `docker exec -it cl-celery celery -A cl events`
 Now, when executing a task you'll be able to monitor it with celery events.
