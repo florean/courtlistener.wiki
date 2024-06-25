@@ -86,6 +86,10 @@ Indexing stats:
 ```
 curl -X GET "https://${ES_ENDPOINT}/recap_vectors/_stats/indexing" -k -u ${ES_USER}:${ES_PASS}
 ```
+Merge stats:
+```
+curl -X GET "https://${ES_ENDPOINT}/recap_vectors/_stats/merge" -k -u ${ES_USER}:${ES_PASS}
+```
 Retrieve all the tasks related to search that are queued:
 ```
 curl -X GET "https://${ES_ENDPOINT}/_tasks?detailed=true&actions=*search" -k -u ${ES_USER}:${ES_PASS}
