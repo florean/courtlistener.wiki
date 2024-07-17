@@ -174,13 +174,17 @@ You can do that with the script below, which lets you fiddle with the task name 
 ```python
 import json
 from django.conf import settings
-from cl.lib.redis_utils import make_redis_interface
+from cl.lib.redis_utils import get_redis_interface
 
-r = make_redis_interface("CELERY")
+r = get_redis_interface("CELERY")
 queue_name = "etl_tasks"
-tasks_to_remove = ["cl.search.tasks.update_children_docs_by_query", "cl.search.tasks.es_save_document"]
-related_instance = "ESRECAPDocument"
-# Count all tasks in the queue
+tasks_to_remove = [
+    "cl.search.tasks.update_children_docs_by_query",
+    "cl.search.tasks.es_save_document",
+    'cl.search.tasks.update_es_document',
+    'cl.search.tasks.index_related_cites_fields',
+]
+related_instances = ["OpinionDocument", "OpinionClusterDocument", "ESRECAPDocument"]
 total_tasks = r.llen(queue_name)
 chunk_size = 500
 removed_tasks = 0
@@ -192,20 +196,23 @@ chunks = (total_tasks // chunk_size) + 1
 # Remove tasks from the queue in chunks.
 for chunk in range(chunks):
     # Adjust the start index based on removed tasks.
-    start_index = (chunk * chunk_size) - removed_tasks  
+    start_index = (chunk * chunk_size) - removed_tasks
     end_index = start_index + chunk_size - 1
-    
+
     tasks = r.lrange(queue_name, start_index, end_index)
     for task_data in tasks:
         task_json = json.loads(task_data)
-        if task_json['headers']['task'] in tasks_to_remove and related_instance in task_json['headers']['argsrepr']:
-            # Remove the task from the queue.
-            r.lrem(queue_name, 1, task_data)
-            removed_tasks+=1
+        related_instance = task_json['headers']['argsrepr'][0]
+        task_name = task_json['headers']['task']
+        if task_name in tasks_to_remove:
+            if related_instance in related_instances:
+                # Remove the task from the queue.
+                r.lrem(queue_name, 1, task_data)
+                removed_tasks+=1
+        else:
+            print(f"Didn't remove: {task_name}")
         checked_tasks += 1
     print(f"Checked {checked_tasks} and removed {removed_tasks} tasks so far.")
-
-print(f"Successfully removed {removed_tasks} tasks.")
 ```
 
 Celery also keeps a couple other keys in redis for tasks that are scheduled, notably, the `unacked` queue. You can read a lot more about this here: 
