@@ -36,7 +36,7 @@ The tips and notes below keep us more or less in a happy place.
 
 2. Update the bulk data script. 
     - Look for the script in `scripts/make_bulk_data.sh`, and update it to add/remove whatever columns you need to.
-    - Add a line to the bulk data documentation noting the change.
+    - Add a line to the bulk data documentation - noting the change - with a release note containing the date and explaining the change(s).
 
 
 # Migrating Event Tables and Triggers
