@@ -34,6 +34,14 @@ The tips and notes below keep us more or less in a happy place.
     3. Make a file for our customers: Copy and paste it into a second file next to the migration that was generated. Again, give it the same file name, but this time give it the ending `_customers.sql`. Modify this second file so that it does not migrate event tables or add triggers.
     4. Tweak the raw SQL files as needed to avoid the issues outlined below, if any.
 
+    This table outlines the differences of the migrations:
+
+    | Targeted<br>Servers | Extension | Has Event Tables | Has Triggers | Why? |
+    |--------|--------|--------|--------|-------|
+    | Our production server | `.py` |  Yes | Yes | Prod uses triggers to generate data it puts in the event tables. |
+    | Our replica | `.sql` |  Yes | No | Event data is streamed from prod to this replica, so tables are needed, but triggers would create duplicate data if they existed here too. |
+    | Customer Replicas | `_customers.sql` | No | No | We don't want the events at all. |
+
 2. Update the bulk data script. 
     - Look for the script in `scripts/make_bulk_data.sh`, and update it to add/remove whatever columns you need to.
     - Add a line to the bulk data documentation - noting the change - with a release note containing the date and explaining the change(s).
