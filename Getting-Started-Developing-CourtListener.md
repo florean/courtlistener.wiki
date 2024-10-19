@@ -50,7 +50,7 @@ To set up a development machine, do the following:
 
 1. Clone the [courtlistener](https://github.com/freelawproject/courtlistener) and [courtlistener-solr-server](https://github.com/freelawproject/courtlistener-solr-server) repositories so that they are side-by-side in the same folder.
 
-1. Next, you'll need to update the group permissions for the Solr server. `cd` into the courtlistener-solr-server directory, and run the following commands:
+1. Next, you'll need to update the group permissions for the Solr server. `cd` into the `courtlistener-solr-server` directory, and run the following commands:
 
     ```bash
     sudo chown -R :1024 data
@@ -68,17 +68,17 @@ To set up a development machine, do the following:
     - `ALLOWED_HOSTS`: This is needed so tests can pass. You can set it to `localhost` for more security, or set it to `*` if you're on a safe LAN.
     - `SECRET_KEY`: This is a django setting that salts encryption algorithms, among other things. Just set it to something random, if you like.
 
-That will get you pretty far, but CourtListener does rely on a number of cloud services, as you'll see in the `env.example` file. To make all features work, you'll need to get tokens for these services.
+    That will get you pretty far, but CourtListener does rely on a number of cloud services, as you'll see in the `env.example` file. To make all features work, you'll need to get tokens for these services.
 
     See [below](#how-settings-work-in-courtlistener) for more information about settings files.
 
 1. Next, create the bridge network that docker relies on:
 
-    `docker network create -d bridge --attachable cl_net_overlay`
+        docker network create -d bridge --attachable cl_net_overlay
 
     This is important so that each service in the compose file can have a hostname.
 
-1. `cd` into courtlistener/docker/courtlistener, then launch the server by running:
+1. `cd` into `courtlistener/docker/courtlistener`, then launch the server by running:
 
         docker compose up
 
