@@ -72,7 +72,7 @@ That will get you pretty far, but CourtListener does rely on a number of cloud s
 
     See [below](#how-settings-work-in-courtlistener) for more information about settings files.
 
-1. Next, create the bridge network that docker relies on _(from what directory? @rkiddy)_:
+1. Next, create the bridge network that docker relies on:
 
     `docker network create -d bridge --attachable cl_net_overlay`
 
