@@ -89,7 +89,6 @@ To set up a development machine, do the following:
       - Apply changes and Restart.
 
 1. Generate some dummy data for your database:
-_(how did /opt/courtlistener/manage.py appear? What installed it? I have /home/ray/Projects/courtlistener/courtlistener/manage.py. How did something get into /opt? @rkiddy)_
 
         docker exec -it cl-django python /opt/courtlistener/manage.py make_dev_data
 
