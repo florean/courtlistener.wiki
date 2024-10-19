@@ -80,7 +80,7 @@ That will get you pretty far, but CourtListener does rely on a number of cloud s
 
 1. `cd` into courtlistener/docker/courtlistener, then launch the server by running:
 
-    `docker compose up` or `docker-compose up` (Might this cover up docker version problems? @rkiddy)
+        docker compose up
 
     *Docker Desktop for Mac users:* By default, Docker runs with very little memory (2GB), so to run everything properly you will need to change the default values:
 
