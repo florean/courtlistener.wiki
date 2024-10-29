@@ -251,6 +251,71 @@ while True:
 print(f"Successfully removed {removed_tasks} unacked tasks.")
 ```
 
+### Sampling to understand the cause of the problem
+We can get the actual tasks' metadata from Redis, in order to understand what triggered the problem
+
+```python
+import json
+from cl.lib.redis_utils import get_redis_interface
+import random
+from collections import Counter
+
+
+r = get_redis_interface("CELERY")
+queue_name = "etl_tasks"
+total_tasks = r.llen(queue_name)
+
+# For 650_000 tasks, a 5_000 step size will make 130 requests
+step_size = 5_000
+
+# In each range of `step_size`, take a consecutive sample of `sample_in_step` items
+# This is not very "random" due to the sample being consecutive, but the Redis list 
+# data structure makes it easy and cheap to do it this way, and we usually will use this
+# when we are having memory problems. More randomness will cost more requests
+sample_in_step = 100  
+
+steps = (total_tasks // step_size) + 1
+
+sample = []
+for step in range(1, steps):
+    print(f"step {step}", flush=True)
+    start_index = (step - 1) * step_size
+    end_index = step * step_size
+    point_in_step = random.randrange(start_index, end_index - sample_in_step)
+    # proper sample
+    tasks = r.lrange(queue_name, point_in_step, point_in_step+sample_in_step)
+
+    for inner_index, task_data in enumerate(tasks):
+        task_json = json.loads(task_data)
+
+        # You may choose to keep all the data instead of only the "headers"
+        core_data = task_json.get("headers")
+        core_data['sample_index'] = point_in_step + inner_index
+        sample.append(core_data)
+        
+with open("/tmp/celery_tasks_sample.json", "w") as f:
+    json.dump(sample, f)
+
+####################################
+
+# Very simple analysis
+# Should be enough to understand what's going on
+
+# View when the groups of tasks were created, at the hour level
+Counter([datetime.fromtimestamp(i['sentry-task-enqueued-time']).strftime("%Y_%m_%d_%H") for i in sample])
+# Compara against Redis clock
+datetime.fromtimestamp(r.time()[0])
+
+# View if task has high frequency
+Counter([i['task'] for i in sample])
+
+# View what pod the tasks came from
+# Usually, a custom pod if the tasks were created by a one-off command
+Counter([i['origin'] for i in sample])
+
+```
+
+
 ## Redis
 
 Usually, Redis's problem is that it runs out of memory. You can see this by loading its memory chart in AWS, and you can analyze it with a few commands:
