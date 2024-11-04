@@ -234,7 +234,7 @@ monolithic one that is fully functional.
 
         docker exec -it cl-django pre-commit run --all-files
 
-    You might also want to install it locally. If you do that, you can make it run automatically every time you do a commit, as a "pre-commit hook" (hence the name).
+    You might also want to install it locally by running `pre-commit install`. If you do that, you can make it run automatically every time you do a commit, as a "pre-commit hook" (hence the name).
 
     However you run it, when you do it'll run a bunch of linters including `black`, `isort`, and `flynt`. Unfortunately, `pre-commit` doesn't work well with `mypy`, but that'll need to pass too. More on that below.
 
