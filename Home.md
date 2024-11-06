@@ -46,7 +46,7 @@ Think there's something missing below? Wish you understood something? Tell someb
 
 
 [redact]: https://github.com/freelawproject/courtlistener/wiki/Sealing-or-redacting-a-document-on-CourtListener
-[cap]: https://github.com/freelawproject/courtlistener/wiki/Importing-Haravrd-Data
+[cap]: https://github.com/freelawproject/courtlistener/wiki/Importing-Harvard-Data
 [outage]: https://github.com/freelawproject/courtlistener/wiki/Handling-an-Outage-if-Things-Are-Down
 [blocked-emails]: https://github.com/freelawproject/courtlistener/wiki/Helping-people-with-sign%E2%80%90in-and-email-problems#blocked-email-addresses
 [changed-email]: https://github.com/freelawproject/courtlistener/wiki/Helping-people-with-sign%E2%80%90in-and-email-problems#email-changed-incorrectly
