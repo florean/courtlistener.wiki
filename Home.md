@@ -41,10 +41,12 @@ Think there's something missing below? Wish you understood something? Tell someb
 
 ### For Data
  - [Removing a sealed document or handling a redacted one][redact]
+ - [Importing Harvard Data][cap]
 
 
 
 [redact]: https://github.com/freelawproject/courtlistener/wiki/Sealing-or-redacting-a-document-on-CourtListener
+[cap]: https://github.com/freelawproject/courtlistener/wiki/Importing-Haravrd-Data
 [outage]: https://github.com/freelawproject/courtlistener/wiki/Handling-an-Outage-if-Things-Are-Down
 [blocked-emails]: https://github.com/freelawproject/courtlistener/wiki/Helping-people-with-sign%E2%80%90in-and-email-problems#blocked-email-addresses
 [changed-email]: https://github.com/freelawproject/courtlistener/wiki/Helping-people-with-sign%E2%80%90in-and-email-problems#email-changed-incorrectly
