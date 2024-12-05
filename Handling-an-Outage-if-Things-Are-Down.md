@@ -224,9 +224,9 @@ This script can be used to remove things from the `unacked` queue. We've used it
 ```python
 import json
 from django.conf import settings
-from cl.lib.redis_utils import make_redis_interface
+from cl.lib.redis_utils import get_redis_interface
 
-r = make_redis_interface("CELERY")
+r = get_redis_interface("CELERY")
 tasks_to_remove = ["cl.search.tasks.es_save_document"]
 removed_tasks = 0
 checked_tasks = 0
@@ -369,16 +369,16 @@ Add it to the `blocklist` [IP Set](https://us-east-1.console.aws.amazon.com/wafv
 You can get the username associated with an IP address that's making API requests: 
 
 ```
-from cl.lib.redis_utils import make_redis_interface
+from cl.lib.redis_utils import get_redis_interface
 def get_user_by_ip(r, date_str, ip_address):
     # Get the key for the specific day
-    key = f"api:v3.d:{date_str}.ip_map"
+    key = f"api:v4.d:{date_str}.ip_map"
 
     # Get the user_id associated with the IP address
     user_id = r.hget(key, ip_address)
     return user_id
 
-r = make_redis_interface("STATS")
+r = get_redis_interface("STATS")
 get_user_by_ip(r, '2023-06-01', 'x.x.x.x')
 ```
 
