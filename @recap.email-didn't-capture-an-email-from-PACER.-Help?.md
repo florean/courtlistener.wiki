@@ -1,4 +1,4 @@
-- We can begin by identifying the EmailProcessingQueues related to the issue.
+- **We can begin by identifying the EmailProcessingQueues related to the issue.**
 
   To do this, we can utilize the recap-email API and perform a filter by **`date_created`** and **`court`**.
 
@@ -30,7 +30,7 @@
 
   From here, we can also check the **`status_message`** and the linked **`recap_documents`**. If there is no message or RDs, it indicates that the processing failed.
 
-- The next step is to analyze if there is something wrong with the email body and analyze other related PQ objects.
+  - The next step is to analyze if there is something wrong with the email body and analyze other related PQ objects.
 
   With the **`message_id`** identified in the previous step, we can use it to locate the file in the `recap.email` bucket in S3 using the AWS console.
 
@@ -41,15 +41,15 @@
   At this stage, we can also search for the documents using the RECAP search to confirm if the filings are in the docket and if they were created by `recap.email` or another source, looking at their date of creation.
 
 
-- Once we have the file, we can use Juriscraper to confirm its parsing is correct. To do this, the file should be renamed to **`court_id_test_number`**, e.g., **`cand_30.txt`**:
+  - Once we have the file, we can use Juriscraper to confirm its parsing is correct. To do this, the file should be renamed to **`court_id_test_number`**, e.g., **`cand_30.txt`**:
 
-  - If it’s a district/bankruptcy court email, place it in **`juriscraper/tests/examples/pacer/nef/s3`**.
-  - If it’s an appellate email, place it in **`juriscraper/tests/examples/pacer/nda`**.
+    - If it’s a district/bankruptcy court email, place it in **`juriscraper/tests/examples/pacer/nef/s3`**.
+    - If it’s an appellate email, place it in **`juriscraper/tests/examples/pacer/nda`**.
 
   Then, run the tests:
 
-  - **`python -m unittest -v tests.local.test_PacerNotificationEmailTest.S3PacerNotificationEmailTest`**
-  - **`python -m unittest -v tests.local.test_PacerNotificationEmailTest.S3PacerNdaNotificationEmailTests`**
+    - **`python -m unittest -v tests.local.test_PacerNotificationEmailTest.S3PacerNotificationEmailTest`**
+    - **`python -m unittest -v tests.local.test_PacerNotificationEmailTest.S3PacerNdaNotificationEmailTests`**
 
   According to the type of file, the test should generate a new JSON file, for instance, **`cand_30.json`**.
 
@@ -59,7 +59,7 @@
 
   If we have confirmed that parsing is correct, then we can check some of the other related PQs to the notification.
 
-- We can confirm if the mail was properly downloaded. It’s stored in a PQ, and to find it, we can use the court and the `pacer_doc_id` from the email file and filter them using the admin, e.g.:
+ - We can confirm if the mail was properly downloaded. It’s stored in a PQ, and to find it, we can use the court and the `pacer_doc_id` from the email file and filter them using the admin, e.g.:
   ```
   https://www.courtlistener.com/admin/recap/processingqueue/?court=cod&pacer_doc_id=039011213053
   ```
@@ -71,11 +71,29 @@
 
     We can identify the error in Sentry using the docket/document metadata, court, pacer_doc_id, docket_number, etc.
 
-Once we find the error, we can fix it.
+   Once we find the error, we can fix it.
 
-Finally, if the problem is solved or it was related to a transient issue, we can use the admin to select the affected EmailProcessingQueue and reprocess it:
+   Finally, if the problem is solved or it was related to a transient issue, we can use the admin to select the affected EmailProcessingQueue and reprocess it:
 
-```
-https://www.courtlistener.com/admin/recap/emailprocessingqueue/
-```
+  ```
+  https://www.courtlistener.com/admin/recap/emailprocessingqueue/
+  ```
 
+- **If the reported error occurred in the LAMBDA function, follow these steps:**
+
+1. Navigate to the related event on Sentry.
+2. Open the stack trace associated with the `send_to_court_listener` method and inspect the `email` object.
+3. Locate the second item within the `headers`. Its value should resemble the following format:
+
+`from yyy.aaa.domain.gov (yyy.aaa.domain.gov) []) by inbound-smtp.yyyy.domain.com with`
+ `SMTP id xxxxxxxxxxxxxxxxxxx for …`
+
+- Copy the message_id, which appears after the SMTP id `xxxxxxxxxxxxxxxxxxx`.
+- Use the `recap-email` endpoint to filter results by court and the date the email was received, for example:
+ `https://www.courtlistener.com/api/rest/v3/recap-email/?court=cod&date_created__gte=2024-12-05&date_created__lte=2024-12-06`
+
+- In the results, search for the `message_id` retrieved in the previous step (`xxxxxxxxxxxxxxxxxxx`).
+- Verify if there are related instances to the `message_id` and check their status. There should be at least one successful `EmailProcessingQueue` associated with the `message_id` and linked `recap_documents`.
+    - If such a record is found, the email was properly processed.
+    - If no successful `EmailProcessingQueue` related to the `message_id` is found, it will be necessary to create an `EmailProcessingQueue` using the metadata related to the message: `court`, `message_id`, and `destination email`.
+- Use the admin to process it manually.
