@@ -41,19 +41,35 @@ There are a few different types of tests in the CourtListener test suite and can
 
 * **Unit Tests** that exercise core application logic and may require some level of access to the Django test database,
 
-* **Solr Tests** that rely on the Apache Solr test cores to be online and have documents indexed for test execution,
+* **Elasticsearch Tests** that relies on the `ESIndexTestCase` class to prevent data collisions among test classes when running tests in parallel.
 
-* **Selenium Tests** that rely on the full-stack of Django, the database, and Solr to be available in order to test from the point of view of a web browser accessing the application.
+* **Selenium Tests** that rely on the full-stack of Django, the database, and Elasticsearch to be available in order to test from the point of view of a web browser accessing the application.
 
 ### Unit Tests
 
-Unit tests all derive from the classes in `cl.tests.cases`. Typically, they will not need database access, and should thus use `cl.tests.cases.SimpleTestCase`. If possible, these should run without a functioning Solr, Postgresql, or Selenium environment.
+Unit tests all derive from the classes in `cl.tests.cases`. Typically, they will not need database access, and should thus use `cl.tests.cases.SimpleTestCase`. If possible, these should run without a functioning Elasticsearch, Postgresql, or Selenium environment.
 
 These are the bread and butter of validating functions and business logic. You should contribute these when you write any new functions or update them when enhancing existing functions.
 
-### Solr Tests
+### Elasticsearch Tests
 
-Solr/search tests should derive from `cl.search.tests.EmptySolrTestCase` and use appropriate setup/teardown methods to populate the index by either manually creating model instances and passing the `index=True` attribute when calling `.save()` or calling the provided `cl.search.management.commands.cl_update_index` Django management command that will index the models from the database into the Solr cores.
+Elasticsearch/search tests should derive from `cl.tests.cases.ESIndexTestCase`. This class contains proper setup and teardown methods to create and delete unique indexes per test class, preventing data collisions when running tests in parallel. The class also includes helper methods to manage indexes: `rebuild_index` (delete and create the index), `create_index`, and `delete_index`. These methods can be used to ensure that previous data is removed from the test indices or to have custom control over the creation and removal of indices for specific tests.
+
+To populate a test index, you can create model instance factories within `setUpTestData` or inside a test method.
+
+There are two methods to ensure these instances get indexed:
+
+- If your test class derives from `cl.tests.cases.TestCase` for database support, you can wrap your model factory instances within the context manager `with self.captureOnCommitCallbacks(execute=True):`, and instances will be automatically indexed upon creation.
+  Alternatively, you can call the provided Django management command `cl.search.management.commands.cl_index_parent_and_child_docs` using the appropriate `search_type` (only available for PEOPLE, RECAP, and OPINION search types) and set `testing_mode=True`, e.g:
+```
+call_command(
+  "cl_index_parent_and_child_docs",
+  search_type=SEARCH_TYPES.RECAP,
+  testing_mode=True,
+)
+```
+- If your test class derives from `cl.tests.cases.TransactionTestCase` for database support, you only need to create model instance factories, and they will be automatically indexed without using any of the methods described previously.
+
 
 ### Selenium Tests
 
