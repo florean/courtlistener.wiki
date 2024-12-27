@@ -35,7 +35,7 @@ The major components of CourtListener are:
 
  - [Doctor][dr] - This is our microservice for document and audio file conversions. Inside the service we do text extraction, OCR (using tesseract), mp3 enhancements, etc.
 
- - Solr - For making things searchable. It's *decent*. Our version is currently very old, but it hangs in there. We've also tried Sphinx. Lately, we've been moving towards Elastic. It's being deployed one object at a time right now.
+ - Elasticsearch - For making things searchable and triggering Search alerts.
 
  - React and HTMX - We're experimenting with react for dynamic front-end features, but increasingly it feels overly complex. Instead, the tool we generally reach for is HTMX.
 
@@ -47,21 +47,6 @@ The major components of CourtListener are:
 We use a Docker Compose file to make development easier. Below is the process for getting everything working. If you get stuck, note that we run all tests in GitHub Actions and that there is a complete, automated setup script in `tests.yml` that you can consult.
 
 To set up a development machine, do the following:
-
-1. Clone the [courtlistener](https://github.com/freelawproject/courtlistener) and [courtlistener-solr-server](https://github.com/freelawproject/courtlistener-solr-server) repositories so that they are side-by-side in the same folder.
-
-1. Next, you'll need to update the group permissions for the Solr server. `cd` into the `courtlistener-solr-server` directory, and run the following commands:
-
-    ```bash
-    sudo chown -R :1024 data
-    sudo chown -R :1024 solr
-    sudo find data -type d -exec chmod g+s {} \;
-    sudo find solr -type d -exec chmod g+s {} \;
-    sudo find data -type d -exec chmod 775 {} \;
-    sudo find solr -type d -exec chmod 775 {} \;
-    sudo find data -type f -exec chmod 664 {} \;
-    sudo find solr -type f -exec chmod 664 {} \;
-    ```
 
 1. Create a personal settings file in the `courtlistener` directory. To do that, copy-paste the `.env.example` file to `.env.dev`, and then minimally uncomment these settings:
 
@@ -112,12 +97,9 @@ So that should be it! You should now be able to access the following URLs:
 
  - <http://127.0.0.1:8000> - Your dev homepage
  - <http://127.0.0.1:8000/admin/> - The Django admin page (try the super user)
- - <http://127.0.0.1:8983/solr/#/> - Solr admin page
  - 127.0.0.1:5900 - A VNC server to the selenium machine (it doesn't serve http though)
 
 A good next step is to [run the test suite](https://github.com/freelawproject/courtlistener/wiki/Automated-tests-on-CourtListener) to verify that your development server is configured correctly.
-
-[cl-solr]: https://github.com/freelawproject/courtlistener-solr-server
 
 ### AWS
 
