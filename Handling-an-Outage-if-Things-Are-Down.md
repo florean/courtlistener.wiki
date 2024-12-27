@@ -13,13 +13,10 @@ This part is pretty hard at the moment. First steps:
 
 Usually, the problem is of:
 
-1. **Solr**
+1. **Elasticsearch**
 
-    Solr is run from a [large EC2 instance][ec2] that's outside of k8s. You can check its status by adding your IP to [the Security Group][sg], SSH'ing into it…
+    Elasticsearch runs on its own K8s cluster. If search is failing or other pages that rely on Elasticsearch don't load, it's possible that the ES cluster is being overloaded. To verify this, log into Grafana and go to the Elasticsearch Exporter listed in the Home. Within the Elasticsearch Grafana Dashboard, verify the CPU and Memory usage. If either of them is close to 100% usage, that's a clear signal the cluster is overloaded. You can also check metrics that can give more insights into what's causing the issue, like looking at the `Documents indexed rate` chart where we can verify if there is a sudden increase in indexing rate in the past hours, or the `Total operations rate`. To see more details, we can use [Kibana to explore](#using-kibana-to-explore-metrics) these metrics.
 
-        ssh -i .ssh/solr.pem ubuntu@ec2-35-91-65-155.us-west-2.compute.amazonaws.com
-
-    …and then doing the standard checks listed below. To SSH into the server, you'll need it's SSH key.
 
 1. **Postgresql**
 
@@ -47,14 +44,6 @@ Usually, the problem is of:
 
 # Checking logs
 
-## Solr 
-
-Solr logs are shipped to AWS Cloudwatch. You can find and filter them there. Note that the `caller` GET parameter in the logs can be a useful clue to figure out what part of CourtListener made a specific call to Solr.
-
-If you're in the server, you can also view the logs with:
-
-    sudo docker logs solr -f --since 1m
-
 ## Elastic
 
 Elastic is run as a k8s cluster. It uses the fluent-bit to send its logs to AWS CloudWatch. To search the logs there, use Log Insights, with a query like:
@@ -64,7 +53,26 @@ filter log_processed.log.level != "WARN"
   and log not like /some-regex/
   | fields @timestamp, @message
 ```
-### Checking metrics while under high load
+
+### Using Kibana to explore metrics. 
+If the Elasticsearch cluster is not completely unresponsive, it may be possible to access Kibana to explore metrics and identify the operations causing the high load. Follow these steps:
+
+1. **Log into Kibana**
+2. **From the sidebar menu, navigate to** Management > Stack Monitoring.
+3. **Go to the Elasticsearch indices page.**
+    - Here, you'll be able to see which indices have a high Index and/or Search Rate.
+    - To inspect an index in detail, click its name.
+4. **From the index details view:**
+    - Look for sudden load increases in the Search and Indexing Rate charts.
+    - Adjust the time interval using the top-right calendar to review metrics from the past hours for better context on when the load increase started.
+5. **If the Indexing Rate chart shows a high load increase:**
+    - This may be due to a custom command, such as importing or fixing data.
+    - Alternatively, it could be caused by a sudden increase in RECAP data contributions.
+6. **If the Search Rate chart shows a high load increase:**
+    - This could indicate a spike in frontend search queries for the index you're reviewing or the Search API.
+    - To investigate further, review the logs to determine whether the queries are legitimate or related to potential abuse, more details of this can be found the [Fixing it](#elasticsearch) section.
+
+### Checking metrics during high load when Kibana is inaccessible.
 ```
 export ES_USER=elastic
 ```
@@ -142,20 +150,23 @@ This doesn't seem to have logs.
 
 # Fixing it
 
-## Solr
+## Elasticsearch
 
 Possible solutions include:
 
-1. Restart solr:
+1. If the issue is related to a running Django command, stop the command to allow the cluster to recover. Then, reduce the rate at which the command indexes documents into Elasticsearch before restarting it.
+1. Identify the queries causing high load:
+    - Use the Grafana Loki Explorer to analyze `__aws_s3_lb` logs.
+    - Filter the logs based on the search type associated with the load increase.
+    - Look for patterns or common search terms in the logs to identify the source of these queries and determine if they are legitimate.
 
-        sudo docker container ls
-        sudo docker restart 11c681511841
+    ![Screenshot 2024-12-27 at 1 46 53 p m](https://github.com/user-attachments/assets/a6b71d29-5aa6-4c7c-9e51-36dd44aa33fa)
 
-1. Scale up the Solr instance via EC2.
+1. Block offending [IPs](#blocking-an-ip-address) or [users](#blocking-api-access-for-a-user) if necessary.
 
-1. Add more swap space to handle memory exhaustion.
+1. Check the Elasticsearch cluster health status and individual node metrics via Kibana or K8s to confirm that the issue is not related to a specific node failure.
 
-1. Figure out what queries are running it down and block offending IPs or users (see below).
+1. If the increase in load is legitimate and all nodes are functioning properly, it may be necessary to scale the Elasticsearch cluster by adding additional nodes.
 
 
 ## Django
