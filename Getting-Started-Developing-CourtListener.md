@@ -328,6 +328,10 @@ Alternatively you can switch into the `code` version which allows to input your 
 
 ![6](https://github.com/user-attachments/assets/f9528c81-6e9b-4306-af11-9a968a41c5c3)
 
+## Handling an Outage
+- [Handling an Outage if Things Are Down](https://github.com/freelawproject/courtlistener/wiki/Handling-an-Outage-if-Things-Are-Down)
+- [Re‐index documents in Elasticsearch that failed after an outage](https://github.com/freelawproject/courtlistener/wiki/Re%E2%80%90index-documents-in-Elasticsearch-that-failed-after-an-outage)
+
 [wiki]: https://github.com/freelawproject/courtlistener/wiki/Installing-CourtListener-on-Ubuntu-Linux
 [chromedriver]: https://sites.google.com/a/chromium.org/chromedriver/downloads
 [django-testing]: https://docs.djangoproject.com/en/1.8/topics/testing/
