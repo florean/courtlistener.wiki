@@ -169,15 +169,10 @@ This design comports with [factor three][3] of the 12-factor app guidelines.
 
 ## Guidelines for Contributions
 
-For the most part, we use [Github flow][flow] to get our work done. Our
-[BDFL][bdfl] and primary developer is [@mlissner][me]. For better and/or for worse,
-he doesn't care too much about git, provided things get done smoothly and his
-life is fairly easy. What that means generally, is:
+For the most part, we use [Github flow][flow] to get our work done. Our [BDFL][bdfl] is [@mlissner][me]. For better and/or for worse,
+he doesn't care too much about git, provided things get done smoothly and his life is fairly easy. What that means generally, is:
 
-1. Commits should represent a unit of work. In other words, if you're working
-on a big feature, each commit should be a discrete step along the path of
-getting that feature ready to land. Bad or experimental work shouldn't be in a
-commit that you submit as part of a PR, if you can avoid it. Often you can clean up your commits with an interactive rebase followed by a force push to your branch.
+1. Commits should represent a unit of work. In other words, if you're working on a big feature, each commit should be a discrete step along the path of getting that feature ready to land. Bad or experimental work shouldn't be in a commit that you submit as part of a PR, if you can avoid it. Often you can clean up your commits with an interactive rebase followed by a force push to your branch.
 
 2. After a code review has begun, **do not force push**. If you do, it makes it difficult for the next review to identify your latest changes. It's better to have a messy commit log during review than to force your poor reviewer to look at the entire PR again just to see the one or two lines you changed. After the review is completed, a force push might be used to clean things up, but a squash merge might do it too, and those are easy.
 
@@ -198,17 +193,13 @@ for Intellij/PyCharm/et al.
 
 1. PR's that do anything visual (email templates, HTML pages, etc) should include a comment with a screenshot or gif of the visual changes.
 
-1. *KEEP YOUR PR's SMALL*. A good PR should land a specific thing of some sort.
-It doesn't have to be done — it doesn't even have to work! — but it should be
-clean, and it should be your best effort at clean *progress*. PRs are both a way
-of getting your work into the system and a way to *communicate* your work. The
-latter is more important. 10 small, clean PRs are about 50× better than a
-monolithic one that is fully functional.
+1. *KEEP YOUR PR's SMALL*. A good PR should land a specific thing of some sort. It doesn't have to be done — it doesn't even have to work! — but it should be clean, and it should be your best effort at clean *progress*. PRs are both a way of getting your work into the system and a way to *communicate* your work. The latter is more important. 10 small, clean PRs are about 50× better than a monolithic one that is fully functional.
 
-    Say you are developing a system that relies on regexes to do something. Why
-    not submit the regexes (and their tests!) in one PR and the thing that uses
-    those regexes in another? That'd be much easier to review than trying to
-    see the whole thing at once.
+    Say you are developing a system that relies on regexes to do something. Why not submit the regexes (and their tests!) in one PR and the thing that uses those regexes in another? That'd be much easier to review than trying to see the whole thing at once.
+
+1. After you contribute code, it will either go into the Fast or Slow queue. We work in sprints internally, which means that all of our developers commit to their work in two-week bundles. If your code is in the Fast queue, we'll allow it to de-prioritize our work and we'll review it mid-sprint. If it's in the Slow queue, we will not de-prioritize our work, and your review will be slotted into our next sprint (which will start in a week or two). 
+
+    We will tell you if you're in the fast or slow queue when you send in your PR.
 
 4. We use a number of linters to make our code better. Some of these are enforced by Github Actions, and others are not. The easiest way to do your work is to use [pre-commit][pc].
 
@@ -222,16 +213,9 @@ monolithic one that is fully functional.
 
     [pc]: https://pre-commit.com/
 
-1. We use the [black][black] code formatter to make sure all our Python code
-has the same formatting. This is an automated tool that you *must* run on any
-code you run before you push it to Github. When you run it, it will reformat
-your code. We recommend [integrating it into your editor][black-ed].
+1. We use the [black][black] code formatter to make sure all our Python code has the same formatting. This is an automated tool that you *must* run on any code you run before you push it to Github. When you run it, it will reformat your code. We recommend [integrating it into your editor][black-ed].
 
-    Beyond what black will do for you by default, if you somehow find a way to
-    do whitespace or other formatting changes, do so in their own commit and
-    ideally in its own PR. When whitespace is combined with other code changes,
-    the PR's become impossible to read and risky to merge. This is a big reason
-    we use black.
+    Beyond what black will do for you by default, if you somehow find a way to do whitespace or other formatting changes, do so in their own commit and ideally in its own PR. When whitespace is combined with other code changes, the PR's become impossible to read and risky to merge. This is a big reason we use black.
 
 1. We are beginning to use mypy to add type hints to our Python code. New code should include hints, and updates to old code should add hints to the old code. The idea is for our hints to gradually get better and more complete. Our Github Action for mypy is in `lint.yml`, and should be updated to run against any areas that have hints. This just takes a second once mypy is working properly on a file or module.
 
@@ -242,14 +226,9 @@ getting iSort integrated into your editor or workflow.
 1. We have an editorconfig, an eslint configuration, and a black configuration.
 Please use them.
 
-1. We do not yet have a Code of Conduct, but we do have [our employee
-manual][hr], and we expect all our employees and volunteers to abide by it.
+1. We do not yet have a Code of Conduct, but we do have [our employee manual][hr], and we expect all our employees and volunteers to abide by it.
 
-Some of these guidelines are a little sloppy compared with many projects. Those
-projects have greater quality needs, are popular enough to demand a high
-bar, and can envision coding techniques as a part of their overall goal. We
-don't have to lead the industry with our approach, we just need to get good
-work done. That's the goal here.
+Some of these guidelines are a little sloppy compared with many projects. Those projects have greater quality needs, are popular enough to demand a high bar, and can envision coding techniques as a part of their overall goal. We don't have to lead the industry with our approach, we just need to get good work done. That's the goal here.
 
 
 ### Special notes for special types of code
