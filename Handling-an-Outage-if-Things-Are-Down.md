@@ -409,6 +409,34 @@ Two approaches:
 We use a CDN but without caching. Put the viral page behind the CDN with a custom behavior just to match it, which has caching. If the viral load is very high, you may also have a halo effect of people loading the homepage. If so, but it behind the CDN in the same way. Use the short cache policy that factors in the `sessionid` cookie value.
 
 
+## Terminating `SELECT` Queries in PostgreSQL
+
+
+### Using `pg_terminate_backend()`
+
+The `pg_terminate_backend(pid)` function forcefully terminates the backend process with the specified process ID (PID). This will immediately stop the execution of the query and disconnect the client.
+
+```sql
+SELECT pg_terminate_backend(pid)
+FROM pg_stat_activity
+WHERE state <> 'idle'
+  AND lower(query) LIKE '%select%'
+  AND pid <> pg_backend_pid();
+```
+
+### Using pg_cancel_backend()
+
+The `pg_cancel_backend(pid)` function provides a less disruptive way to stop a running query. Instead of immediately terminating the backend, it sends a cancellation request. The backend process will then attempt to gracefully stop the current operation.
+
+```sql
+SELECT pg_cancel_backend(pid)
+FROM pg_stat_activity
+WHERE state <> 'idle'
+  AND lower(query) LIKE '%select%'
+  AND pid <> pg_backend_pid();
+```
+
+
 # Standard Checks
 
 1. Check general health of the server with `htop`. Are the CPUs pegged? Is there a lot of IO wait?
