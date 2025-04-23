@@ -27,8 +27,8 @@ def move_docket_alerts(from_docket_id: int, target_docket_id: int) -> int:
 
     return moved_count
 
-from_docket_id = 5752532
-target_docket_id = 69638964
+from_docket_id = 69609508
+target_docket_id = 69614668
 moved = move_docket_alerts(from_docket_id=from_docket_id, target_docket_id=target_docket_id)
 print(f"Successfully moved {moved} docket alerts from {from_docket_id} to {target_docket_id}")
 ```
@@ -59,8 +59,8 @@ def move_docket_notes(from_docket_id: int, target_docket_id: int) -> int:
 
     return moved_count
 
-from_docket_id = 5752532
-target_docket_id = 69638964
+from_docket_id = 69609508
+target_docket_id = 69614668
 moved = move_docket_notes(from_docket_id=from_docket_id, target_docket_id=target_docket_id)
 print(f"Successfully moved {moved} docket notes from {from_docket_id} to {target_docket_id}")
 ```
@@ -90,8 +90,8 @@ def move_docket_tags(from_docket_id: int, target_docket_id: int) -> int:
 
     return moved_count
 
-from_docket_id = 5752532
-target_docket_id = 69638964
+from_docket_id = 69609508
+target_docket_id = 69614668
 moved = move_docket_tags(from_docket_id=from_docket_id, target_docket_id=target_docket_id)
 print(f"Successfully moved {moved} docket tags from {from_docket_id} to {target_docket_id}")
 ```
