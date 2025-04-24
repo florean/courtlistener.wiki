@@ -23,6 +23,10 @@ Think there's something missing below? Wish you understood something? Tell someb
 
 [re-fail]: https://github.com/freelawproject/courtlistener/wiki/@recap.email-didn't-capture-an-email-from-PACER.-Help%3F
 
+### For dockets
+
+ - [Merging two dockets][merge]
+
 ### For Payments
  - [Stripe emailed to say a payment is disputed][disputed-payment]
 
@@ -37,7 +41,7 @@ Think there's something missing below? Wish you understood something? Tell someb
 [new-db]: https://github.com/freelawproject/courtlistener/wiki/Setting-up-Replication-for-a-new-Customer
 [new-table]: https://github.com/freelawproject/courtlistener/wiki/Adding-a-new-table-to-the-replication-server
 [stop-r]: https://github.com/freelawproject/courtlistener/wiki/Stopping-client-replication-services-upon-contract-termination
-
+[merge]: https://github.com/freelawproject/courtlistener/wiki/Clean-up-user-related-data-from-a-case
 
 ### For Data
  - [Removing a sealed document or handling a redacted one][redact]
