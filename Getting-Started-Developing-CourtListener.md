@@ -99,7 +99,9 @@ So that should be it! You should now be able to access the following URLs:
  - <http://127.0.0.1:8000/admin/> - The Django admin page (try the super user)
  - 127.0.0.1:5900 - A VNC server to the selenium machine (it doesn't serve http though)
 
-A good next step is to [run the test suite](https://github.com/freelawproject/courtlistener/wiki/Automated-tests-on-CourtListener) to verify that your development server is configured correctly.
+A good next step is to [run the automated test suite](https://github.com/freelawproject/courtlistener/wiki/Automated-tests-on-CourtListener) to verify that your development server is configured correctly.
+
+This project is tested with BrowserStack for manual front-end tests.
 
 ### AWS
 
