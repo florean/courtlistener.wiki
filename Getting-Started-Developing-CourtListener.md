@@ -25,19 +25,19 @@ If you can, please try to ask questions in the discussions board and if answers 
 
 The major components of CourtListener are:
 
- - Postgresql - For database storage. We love Postgresql.
+ - PostgreSQL - For database storage. We love PostgreSQL.
 
  - Redis - For in-memory fast storage, caching, task queueing, some stats logging, etc. Everybody loves Redis for a reason. It's great. If you have something small you want to store quickly and kind of durably, it's fantastic.
 
- - Celery - For running asynchronous tasks. We've been using this a long time. It causes a lot of annoyance and sometimes will have unsolvable bugs, but as of 2019 it's better than any of the competition that we've tried.
+ - Celery - For running asynchronous tasks. We've been using this for a long time. It causes a lot of annoyance and sometimes has unsolvable bugs, but as of 2019, it's better than any of the competition that we've tried.
 
  - Judge Pics and Court Seals microservices - These are services we host via S3. They're not complicated. They just give you a photo of a judge or a seal at a given URL.
 
- - [Doctor][dr] - This is our microservice for document and audio file conversions. Inside the service we do text extraction, OCR (using tesseract), mp3 enhancements, etc.
+ - [Doctor][dr] - This is our microservice for document and audio file conversions. Inside the service, we do text extraction, OCR (using tesseract), MP3 enhancements, etc.
 
  - Elasticsearch - For making things searchable and triggering Search alerts.
 
- - React and HTMX - We're experimenting with react for dynamic front-end features, but increasingly it feels overly complex. Instead, the tool we generally reach for is HTMX.
+ - React and HTMX - We're experimenting with React for dynamic front-end features, but increasingly it feels overly complex. Instead, the tool we generally reach for is HTMX.
 
  - Python/Django/et al - And their associated bits and pieces.
 
@@ -57,7 +57,7 @@ To set up a development machine, do the following:
 
     See [below](#how-settings-work-in-courtlistener) for more information about settings files.
 
-1. Next, create the bridge network that docker relies on:
+1. Next, create the bridge network that Docker relies on:
 
         docker network create -d bridge --attachable cl_net_overlay
 
@@ -67,9 +67,9 @@ To set up a development machine, do the following:
 
         docker compose up
 
-    *Docker Desktop for Mac users:* By default, Docker runs with very little memory (2GB), so to run everything properly you will need to change the default values:
+    *Docker Desktop for Mac users:* By default, Docker runs with very little memory (2GB), so to run everything properly, you will need to change the default values:
 
-      - Go to docker Settings/Resources/Advanced
+      - Go to Docker Settings/Resources/Advanced
       - Increase Memory to at least 4GB and Swap to 2GB
       - Apply changes and Restart.
 
@@ -77,27 +77,27 @@ To set up a development machine, do the following:
 
         docker exec -it cl-django python /opt/courtlistener/manage.py make_dev_data
 
-    If this does not make an object that you want for your work, you should update it so it does. It's a relatively new tool and it's growing as we use it.
+    If this does not make an object that you want for your work, you should update it so it does. It's a relatively new tool, and it's growing as we use it.
 
     If you need specific data from CourtListener (to debug something, say), you can use `clone_from_cl`, which pulls data from the CourtListener API into your dev database.
 
-1. Finally, create a new superuser login by running this command, and entering the required information:
+1. Finally, create a new superuser login by running this command and entering the required information:
 
         docker exec -it cl-django python /opt/courtlistener/manage.py createsuperuser
 
-*Speed Tip:* If you want your tests and docker images to go faster, you might be able to run:
+*Speed Tip:* If you want your tests and Docker images to go faster, you might be able to run:
 
     docker compose -f docker-compose.yml -f docker-compose.tmpfs.yml up
 
-*M1 Mac/ARM Tip:* If you are running tests on Apple silicon you may need to change the selenium image to `image: seleniarm/standalone-chromium:latest` to properly run the tests.
+*M1 Mac/ARM Tip:* If you run tests on Apple Silicon, you may need to change the selenium image to `image: seleniarm/standalone-chromium:latest` to properly run the tests.
 
-If you do that, you'll run postgresql in memory. That means it'll get wiped out whenever you restart docker, but it should provide a speed bump. We do this in CI, for example.
+If you do that, you'll run PostgreSQL in memory. That means it'll get wiped out whenever you restart Docker, but it should provide a speed bump. We do this in CI, for example.
 
 So that should be it! You should now be able to access the following URLs:
 
  - <http://127.0.0.1:8000> - Your dev homepage
  - <http://127.0.0.1:8000/admin/> - The Django admin page (try the super user)
- - 127.0.0.1:5900 - A VNC server to the selenium machine (it doesn't serve http though)
+ - 127.0.0.1:5900 - A VNC server to the selenium machine (it doesn't serve HTTP though)
 
 A good next step is to [run the automated test suite](https://github.com/freelawproject/courtlistener/wiki/Automated-tests-on-CourtListener) to verify that your development server is configured correctly.
 
@@ -105,9 +105,9 @@ This project is tested with BrowserStack for manual front-end tests.
 
 ### AWS
 
-If you are working on something that needs access to AWS resources, reach out to us so that if the use is justified, we will provide you with credentials you'll use to generate your temporary keys.
+If you are working on something that needs access to AWS resources, reach out to us. If the use is justified, we will provide you with credentials you'll use to generate your temporary keys.
 
-Export the variables in you console before running compose in your terminal and then run docker compose. The variables will get set into the containers.
+Export the variables in your console before running compose in your terminal, and then run Docker Compose. The variables will get set into the containers.
 
 ```
 export AWS_ACCESS_KEY_ID=XXXXXXXXXXXX
@@ -118,13 +118,13 @@ export AWS_SESSION_TOKEN=XXXXXXXXXXXX
 
 ### Problem Solving
 
-1. **It seems like dependencies are missing when I start docker.**
+1. **It seems like dependencies are missing when I start Docker.**
 
-    Sometimes the code is ahead of the images that the docker containers (e.g. `cl-django`) were created with. If so, you’ll want rebuild the image and recreate the container. The sure fire way is:
+    Sometimes the code is ahead of the images that the Docker containers (e.g. `cl-django`) were created with. If so, you’ll want to rebuild the image and recreate the container. The sure-fire way is:
 
         docker compose up -d --build
 
-    But if you know exactly what image that you want to address:
+    But if you know exactly what image you want to address:
 
         docker compose up -d --build cl-django
 
@@ -141,20 +141,20 @@ Python and its ecosystem are always evolving. There are a number of best practic
 
 1. We no longer use django fixtures in tests. They are slow and confusing and should be removed when you see them. Instead, they should be replaced with `setupTestData()` and factories. Search the code for examples. New fixtures should be strictly avoided.
 
-1. Wherever possible, we should use `Pathlib` instead of `os.path` and friends. It's almost always nicer, and it's worth learning and using it.
+1. Wherever possible, we should use `pathlib` instead of `os.path` and friends. It's almost always nicer, and it's worth learning and using it.
 
 
 ## Logs
 
-You can see most of the logs via docker when you start it. CourtListener also keeps a log in the `cl-django` image that you can tail with:
+You can see most of the logs via Docker when you start it. CourtListener also keeps a log in the `cl-django` image that you can tail with:
 
     docker exec -it cl-django tail -f /var/log/courtlistener/django.log
 
 But usually you won't need to look at these logs.
 
-Logs in production are currently only available to a few people, but once we move to Kubernetes, they'll be available to all.
+Production logs are currently only available to a few people, but once we move to Kubernetes, they'll be available to all.
 
-Uncaught exceptions and `logger.error` calls are monitored using Sentry. Some advice on how to improve Sentry's grouping of events can be found [here](https://github.com/freelawproject/courtlistener/wiki/Customizing-Sentry-issues-via-fingerprinting).
+Uncaught exceptions and `logger.error` calls are monitored using Sentry. Some advice on improving Sentry's grouping of events can be found [here](https://github.com/freelawproject/courtlistener/wiki/Customizing-Sentry-issues-via-fingerprinting).
 
 If you want to collect the Sentry event data for debugging purposes, you can access it using the API as explained [here](https://github.com/freelawproject/courtlistener/wiki/Collecting-Sentry-event-data-using-the-API).
 
@@ -162,7 +162,7 @@ If you want to collect the Sentry event data for debugging purposes, you can acc
 
 CourtListener has two kinds of settings: Those that can and should be adjusted by end users and those that are the same for everybody. Ones that can be adjusted have sane, safe defaults that can be overridden by environment variables. Ones that should not be overridden are simply hardcoded until somebody makes the case that they should be adjustable.
 
-For developers (it's different in prod), adjustable settings are configured via a file located at `.env.dev`. Variables set in that file are picked up via the docker compose file or a kubernetes manifest, which passes them to the docker image running your code. Finally, our django code uses [django-environ][env] to pick up and use those variables.
+For developers (it's different in prod), adjustable settings are configured via a file located at `.env.dev`. Variables set in that file are picked up via the Docker Compose file or a Kubernetes manifest, which passes them to the Docker image running your code. Finally, our django code uses [django-environ][env] to pick up and use those variables.
 
 All defaults — for adjustable and fixed settings alike — can be found in the `cl/settings` directory, where they are organized into a few categories of settings (third-party vs. first-party, django, and misc).
 
@@ -172,9 +172,9 @@ This design comports with [factor three][3] of the 12-factor app guidelines.
 ## Guidelines for Contributions
 
 For the most part, we use [Github flow][flow] to get our work done. Our [BDFL][bdfl] is [@mlissner][me]. For better and/or for worse,
-he doesn't care too much about git, provided things get done smoothly and his life is fairly easy. What that means generally, is:
+he doesn't care too much about git, provided things get done smoothly and his life is fairly easy. What that means generally is:
 
-1. Commits should represent a unit of work. In other words, if you're working on a big feature, each commit should be a discrete step along the path of getting that feature ready to land. Bad or experimental work shouldn't be in a commit that you submit as part of a PR, if you can avoid it. Often you can clean up your commits with an interactive rebase followed by a force push to your branch.
+1. Commits should represent a unit of work. In other words, if you're working on a big feature, each commit should be a discrete step along the path of getting that feature ready to land. Bad or experimental work shouldn't be in a commit that you submit as part of a PR, if you can avoid it. Often, you can clean up your commits with an interactive rebase followed by a force push to your branch.
 
 2. After a code review has begun, **do not force push**. If you do, it makes it difficult for the next review to identify your latest changes. It's better to have a messy commit log during review than to force your poor reviewer to look at the entire PR again just to see the one or two lines you changed. After the review is completed, a force push might be used to clean things up, but a squash merge might do it too, and those are easy.
 
@@ -262,7 +262,7 @@ When code is merged into `main`, we also automatically build and push new docker
 When working with our ElasticSearch cluster we can provide access to our Kibana deployment. We can create a user for you with the needed permissions to perform actions such as running queries, monitoring the indices, etc.
 You would need to provide us with the public IP address from which you'll be connecting to Kibana.
 
-Also we can provide you direct access to our ElasticSearch cluster in case you need to use a tool or run scripts directly.
+Also, we can provide you direct access to our ElasticSearch cluster in case you need to use a tool or run scripts directly.
 
 ### Grafana
 
