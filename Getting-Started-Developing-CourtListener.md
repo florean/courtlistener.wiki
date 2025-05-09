@@ -59,13 +59,13 @@ To set up a development machine, do the following:
 
 1. Next, create the bridge network that Docker relies on:
 
-        docker network create -d bridge --attachable cl_net_overlay
+       docker network create -d bridge --attachable cl_net_overlay
 
     This is important so that each service in the compose file can have a hostname.
 
 1. `cd` into `courtlistener/docker/courtlistener`, then launch the server by running:
 
-        docker compose up
+       docker compose up
 
     *Docker Desktop for Mac users:* By default, Docker runs with very little memory (2GB), so to run everything properly, you will need to change the default values:
 
@@ -75,7 +75,7 @@ To set up a development machine, do the following:
 
 1. Generate some dummy data for your database:
 
-        docker exec -it cl-django python /opt/courtlistener/manage.py make_dev_data
+       docker exec -it cl-django python /opt/courtlistener/manage.py make_dev_data
 
     If this does not make an object that you want for your work, you should update it so it does. It's a relatively new tool, and it's growing as we use it.
 
@@ -83,7 +83,7 @@ To set up a development machine, do the following:
 
 1. Finally, create a new superuser login by running this command and entering the required information:
 
-        docker exec -it cl-django python /opt/courtlistener/manage.py createsuperuser
+       docker exec -it cl-django python /opt/courtlistener/manage.py createsuperuser
 
 *Speed Tip:* If you want your tests and Docker images to go faster, you might be able to run:
 
@@ -122,11 +122,11 @@ export AWS_SESSION_TOKEN=XXXXXXXXXXXX
 
     Sometimes the code is ahead of the images that the Docker containers (e.g. `cl-django`) were created with. If so, you’ll want to rebuild the image and recreate the container. The sure-fire way is:
 
-        docker compose up -d --build
+       docker compose up -d --build
 
     But if you know exactly what image you want to address:
 
-        docker compose up -d --build cl-django
+       docker compose up -d --build cl-django
 
 2. Add your problem here...
 
@@ -184,12 +184,12 @@ for Intellij/PyCharm/et al.
 
     Your commits should therefore look something like:
 
-        fix(component): Makes the whatsit do the thingsit
+       fix(component): Makes the whatsit do the thingsit
 
-        Some longer explanation might go here, explaining why the whatsit is
-        broken and how you fixed it.
+       Some longer explanation might go here, explaining why the whatsit is
+       broken and how you fixed it.
 
-        Fixes: #xyz
+       Fixes: #xyz
 
     We welcome LONG commit messages that could literally double as blog posts. If somebody is looking at the commit in five years, they *want* an essay, not a tweet.
 
@@ -207,7 +207,7 @@ for Intellij/PyCharm/et al.
 
     You can run pre-commit with:
 
-        docker exec -it cl-django pre-commit run --all-files
+       docker exec -it cl-django pre-commit run --all-files
 
     You might also want to install it locally by running `pre-commit install`. If you do that, you can make it run automatically every time you do a commit, as a "pre-commit hook" (hence the name).
 
