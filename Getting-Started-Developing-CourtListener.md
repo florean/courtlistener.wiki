@@ -41,6 +41,9 @@ The major components of CourtListener are:
 
  - Python/Django/et al - And their associated bits and pieces.
 
+Here is a visual overview of our products, tools, and data (version as of 5.14.2025):
+[overview.pdf](https://github.com/user-attachments/files/20214750/overview.pdf)
+
 
 ### Developer Installation
 
