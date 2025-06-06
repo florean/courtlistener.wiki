@@ -4,7 +4,7 @@ CourtListener is currently undergoing a comprehensive redesign of the entire fro
 
 To do this, we're using an incremental approach by rolling out new pages one at a time behind a waffle flag (`use_new_design`). This means only users that have explicitly opted in can see the redesigned pages as they become available.
 
-This is also an opportunity to improve DX and modernize our frontend stack, which is why we're using entirely different tools from those in current templates. Instead of using Bootstrap, DTL includes, and a lot of custom CSS, we're now using Tailwind CSS for styling, Django Cotton for components, and AlpineJS for accessibility. In this wiki you will find an explanation of how we're using each of these tools, and the reasoning behind it.
+This is also an opportunity to improve DX and modernize our frontend stack, which is why we're using entirely different tools from those in current templates. Instead of using Bootstrap, DTL includes, and a lot of custom CSS, we're now using Tailwind CSS for styling, Django Cotton for components, and AlpineJS for interactivity. In this wiki you will find an explanation of how we're using each of these tools, and the reasoning behind it.
 
 ### Incremental approach
 
