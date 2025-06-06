@@ -208,25 +208,20 @@ for Intellij/PyCharm/et al.
 
 4. We use a number of linters to make our code better. Some of these are enforced by Github Actions, and others are not. The easiest way to do your work is to use [pre-commit][pc].
 
-    You can run pre-commit with:
+    You should [install pre-commit locally][install-pc] and then you can run it with:
 
-       docker exec -it cl-django pre-commit run --all-files
+       pre-commit run --all-files
 
-    You might also want to install it locally by running `pre-commit install`. If you do that, you can make it run automatically every time you do a commit, as a "pre-commit hook" (hence the name).
+    You might also want to make it run as a git hook by running `pre-commit install` while in the `cl` directory. If you do that, you can make it run automatically every time you do a commit, as a "pre-commit hook" (hence the name).
 
-    However you run it, when you do it'll run a bunch of linters including `black`, `isort`, and `flynt`. Unfortunately, `pre-commit` doesn't work well with `mypy`, but that'll need to pass too. More on that below.
+    However you run it, when you do it'll run a bunch of linters. Unfortunately, `pre-commit` doesn't work well with `mypy`, but that'll need to pass too. More on that below.
 
     [pc]: https://pre-commit.com/
+    [install-pc]: https://adamj.eu/tech/2025/05/07/pre-commit-install-uv/
 
-1. We use the [black][black] code formatter to make sure all our Python code has the same formatting. This is an automated tool that you *must* run on any code you run before you push it to Github. When you run it, it will reformat your code. We recommend [integrating it into your editor][black-ed].
-
-    Beyond what black will do for you by default, if you somehow find a way to do whitespace or other formatting changes, do so in their own commit and ideally in its own PR. When whitespace is combined with other code changes, the PR's become impossible to read and risky to merge. This is a big reason we use black.
+1. We use the [`ruff`][ruff] code formatter to make sure all our Python code has the same formatting, f-string usage, and sorted imports. This is an automated tool that you *must* run on any code you run before you push it to Github. When you run it, it will reformat your code. We recommend [integrating it into your editor][ruff-ed].
 
 1. We are beginning to use mypy to add type hints to our Python code. New code should include hints, and updates to old code should add hints to the old code. The idea is for our hints to gradually get better and more complete. Our Github Action for mypy is in `lint.yml`, and should be updated to run against any areas that have hints. This just takes a second once mypy is working properly on a file or module.
-
-1. We use `iSort` to sort our imports. If your imports aren't sorted properly,
-iSort will tell you so when you push your code to Github. Again, we recommend
-getting iSort integrated into your editor or workflow.
 
 1. We have an editorconfig, an eslint configuration, and a black configuration.
 Please use them.
@@ -247,8 +242,8 @@ Some of these guidelines are a little sloppy compared with many projects. Those 
 [format]: https://github.com/angular/angular.js/blob/master/DEVELOPERS.md#-git-commit-guidelines
 [format-plugin]: https://plugins.jetbrains.com/plugin/9861-git-commit-template/
 [hr]: https://github.com/freelawproject/hr/blob/main/handbook/handbook.md
-[black]: https://black.readthedocs.io/en/stable/
-[black-ed]: https://black.readthedocs.io/en/stable/editor_integration.html
+[ruff]: https://docs.astral.sh/ruff/
+[ruff-ed]: https://docs.astral.sh/ruff/editors/
 [dbm]: https://github.com/freelawproject/courtlistener/wiki/Database-migrations
 
 ### CI/CD
