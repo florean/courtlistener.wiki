@@ -4,7 +4,9 @@ CourtListener is currently undergoing a comprehensive redesign of the entire fro
 
 To do this, we're using an incremental approach by rolling out new pages one at a time behind a waffle flag (`use_new_design`). This means only users that have explicitly opted in can see the redesigned pages as they become available.
 
-This is also an opportunity to improve DX and modernize our frontend stack, which is why we're using entirely different tools from those in current templates. Instead of using Bootstrap, DTL includes, and a lot of custom CSS, we're now using Tailwind CSS for styling, Django Cotton for components, and AlpineJS for interactivity. In this wiki you will find an explanation of how we're using each of these tools, and the reasoning behind it.
+This is also an opportunity to improve DX and modernize our frontend stack, which is why we're using entirely different tools from those in current templates. Instead of using Bootstrap, DTL includes, and a lot of custom CSS, we're now using [Tailwind CSS](https://v3.tailwindcss.com/docs/utility-first) for styling, [Django Cotton](https://django-cotton.com/) for components, and [AlpineJS](https://alpinejs.dev/start-here) for interactivity. In this wiki you will find an explanation of how we're using each of these tools, and the reasoning behind it.
+
+---
 
 ### Incremental approach
 
@@ -12,6 +14,8 @@ The incremental roll-out is managed transparently by the `IncrementalNewTemplate
 
 To help ensure the old and new templates remain in sync, we include a prominent notice at the very top of the legacy templates as we include their new version. This alerts devs that any changes must be reflected in both versions. Use the following format, updating the path to match the new template:
 
+<details>
+<summary>Notice</summary>
 
 ```html
 {% comment %}  
@@ -28,6 +32,33 @@ To help ensure the old and new templates remain in sync, we include a prominent 
 {% endcomment %}
 ```
 
+</details>
+
+---
+
 ### New Stack
+
+#### TailwindCSS
+
+To keep styles consistent across the entire site and make development easier, we now use [TailwindCSS](https://v3.tailwindcss.com/docs/utility-first) instead of custom CSS in `override.css`. This means any new templates must NOT contain any custom CSS from that file, as that file is not included in the new base template and will eventually be removed once the new design is launched.
+
+All branding values like colors, spacing and fonts should be added to the `tailwind.config.js` file whenever possible, and any other custom styles in the `input.css` file (both files are under `cl/assets/tailwind`). However, it is highly discouraged to create new utility classes unless strictly necessary to prevent the CSS file from growing too much and therefore getting [harder to maintain](https://v3.tailwindcss.com/docs/utility-first#maintainability-concerns). In this case, we don't mind some repetition within the same file: we can always use IDE tools like multi-cursor editing.
+
+The way Tailwind generates the final CSS stylesheet is by scanning all the directories included in the `content` section in `tailwind.config.js`. Any classes added in files not tracked by Tailwind will be missed, so make sure the files where you're using Tailwind classes are listed!
+
+This also means the classes **should never be dynamically added**: things like `text-greyscale-${this.isActive ? '800' : '400'}` will **NOT** be recognized, instead you should do `${this.isActive ? 'text-greyscale-800' : 'text-greyscale-400'}` or some other way in which the full class name is visible before any code execution.
+
+##### TailwindCSS Summary
+
+- Include branding values in `tailwind.config.js`.
+- Include custom styles in `input.css`, but avoid doing so unless necessary.
+- Include files with Tailwind classes in the `content` section of the `tailwind.config.js` file.
+- Do not generate classes dynamically, or Tailwind will NOT include them in the final stylesheet.
+
+#### Django Cotton
+
+Coming soon...
+
+#### AlpineJS
 
 Coming soon...
