@@ -62,9 +62,118 @@ This also means the classes **should never be dynamically added** to the HTML. I
 
 [maintainability]: https://v3.tailwindcss.com/docs/utility-first#maintainability-concerns
 
+---
+
 #### Django Cotton
 
-Coming soon...
+Why use another library for components when we can simply use DTL's `{% include %}` tags, along with the `{% extends %}` and `{% block %}` system? As it turns out, [for a lot of reasons][dtl-limitations]! Some of them are:
+- HTML tag-like syntax allows IDE's to recognize components as HTML elements, unlike `{% include %}`.
+- Multi-line definition support: this makes development much easier, and is not supported by Django native where you can't have line breaks within tags. Having all attributes visible at once makes it easier to know at a glance what's going on.
+- Decouples child and parent templates, unlike the use of `{% block %}` and `{% extends %}` tags which are tightly coupled.
+- Named slots.
+- [etc][more-cotton]...
+
+[dtl-limitations]: https://github.com/wrabit/django-cotton?tab=readme-ov-file#limitations-in-django-that-cotton-overcomes
+[more-cotton]: https://medium.com/@willabbott/introducing-django-cotton-revolutionizing-ui-composition-in-django-ea7fe06156b0
+
+##### Django Cotton Conventions
+
+To create a component, save the HTML under `cl/APP_NAME/templates/cotton` using snake_case for the filename, for example `my_component.html`. Then, you can call the component using kebab-case prefixed by `c-` from any other template, for example `<c-my-component />`. No need to import it or register anywhere else: Django Cotton picks it up automatically if you follow those conventions.
+
+In general, most reusable components should be included in `cl/assets/templates/cotton`, unless they are only relevant to a specific app in the project, in which case they should be in the appropriate app's templates dir.
+
+##### Component Attributes
+
+Components can declare a [set of attributes][cotton-vars] with or without default values as key-value pairs via the `<c-vars />` tag, that should be placed at the top of a component. Only a single `<c-vars />` tag is supported per component.
+
+[cotton-vars]: https://django-cotton.com/docs/components#vars
+
+```html
+{# my_component.html #}
+
+<c-vars title />
+
+<div>
+    <h2>{{ title }}</h2>
+</div>
+```
+
+```html
+{# view.html #}
+
+<c-my-component title="What's up!" />
+```
+
+Passing an attribute to a component will, by default, treat it as a string. [To pass dynamic data][cotton-dynamic-data], like objects from the view context or other python types like integers or lists, prepend `:` to the attribute name. Note you should not call context variables using curly braces when using this notation: `:some-attr="{{ some_context_var }}"` will not work, do `:some-attr="some_context_var"` instead.
+
+[cotton-dynamic-data]: https://django-cotton.com/docs/components#dynamic-attributes
+
+##### Slots
+
+The default slot is the content provided between the opening and closing tag of the component. This content will be provided as `{{ slot }}` to the component. More complex components can contain multiple slots using [named slots][cotton-named-slots]: in your component definition use `{{ some_slot_name }}`, and include the content inside `<c-slot name="some_slot_name">Some content</c-slot>`, which should be a direct child of the component call.
+
+Putting it all together in one example:
+
+```html
+{# my_component.html #}
+
+<c-vars some_list title="Hello!" />
+
+<section>
+    <h2>{{ title }}</h2>
+    <div>{{ slot }}</div>
+    <ul>
+        {% for item in some_list %}
+            <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+    <div>{{ slot_name }}</div>
+</section>
+```
+
+```html
+{# view.html #}
+
+<c-my-component
+    title="This title overrides the default Hello!"
+    :some_list="['first', 'second']"
+>
+    This content will be included in the first div
+    <c-slot name="slot_name">Some content in the bottom div</c-slot>
+</c-my-component>
+```
+
+For more advanced uses, please refer to Cotton's [docs][cotton] and [README][cotton-readme].
+
+[cotton-named-slots]: https://django-cotton.com/docs/components#named-slots
+[cotton-readme]: https://github.com/wrabit/django-cotton
+
+##### Component Library
+
+We made a [Component Library][library], and we want to keep it updated, so all new components should introduce a new entry in the library with the same four sections as all other entries: "Demo", "Props", "Slots" and "Code". Please include all four even if one or more are empty; this makes it explicit that they are indeed empty and not just missing.
+
+The "Demo" section is to display the component in action, hopefully in a way that showcases most if not all of its features.
+
+The "Props" section lists all component attributes declared in `<c-vars />`, with an "Optional" label when appropriate, and with a concise description of what it is and how to use it.
+
+The "Slots" section lists all slots available within the component. Most components will only have a [default slot][cotton-components] or even none at all.
+
+The "Code" section provides the actual code for the component Demo. Refer to other entries in the library for syntax, but note that you want to use HTML entities for reserved characters: for example, use `&lt;` instead of `<`, and `&gt;` instead of `>`.
+
+[library]: https://www.courtlistener.com/components/
+[cotton-components]: https://django-cotton.com/docs/components
+
+##### Django Cotton Summary
+
+- Components should be placed in the `templates/cotton` folder.
+- Component filenames use snake_case, for example `my_component.html`.
+- Components are called using kebab-case prefixed by 'c-', for example `<c-my-component />`.
+- Declare component attributes with a single `<c-vars />` at the top of the component.
+- Prepend ':' to the attribute name to pass dynamic data.
+- Named slots are called with `<c-slot name="SLOT_NAME">Your content here</c-slot>`.
+- Add all components to the Component Library.
+
+---
 
 #### AlpineJS
 
