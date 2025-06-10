@@ -294,7 +294,7 @@ document.addEventListener('alpine:init', () => {
 
 ##### Alpine plugins
 
-Alpine provides some plugins with useful code that may not always be necessary, like [Intersect][intersect], [Focus][focus], and [Collapse][collapse]. These are *not* included by default, so whenever a component or template requires them, they should be explicitly injected using the `require_script` template tag (`cl/custom_filters/templatetags/component_tags.py`):
+Alpine provides some plugins that extend the functionality of the core framework, like [Intersect][intersect], [Focus][focus], and [Collapse][collapse]. These are *not* included by default, so whenever a component or template requires them, they should be explicitly injected using the `require_script` template tag (`cl/custom_filters/templatetags/component_tags.py`):
 
 [intersect]: https://alpinejs.dev/plugins/intersect
 [focus]: https://alpinejs.dev/plugins/focus
