@@ -1,24 +1,24 @@
 ## Table of Contents
 
-- [Incremental Approach](#Incremental+Approach)
+- [Incremental Approach](#Incremental-Approach)
 - [TailwindCSS Overview](#TailwindCSS)
-	- [Tailwind summary](#TailwindCSS+Summary)
-- [Django Cotton Overview](#Django+Cotton)
-	- [Django Cotton Conventions](#Django+Cotton+Conventions)
-	- [Component Attributes](#Component+Attributes)
+	- [Tailwind summary](#TailwindCSS-Summary)
+- [Django Cotton Overview](#Django-Cotton)
+	- [Django Cotton Conventions](#Django-Cotton-Conventions)
+	- [Component Attributes](#Component-Attributes)
 	- [Slots](#Slots)
-	- [Component Library](#Component+Library)
-	- [Django Cotton Summary](#Django+Cotton+Summary)
+	- [Component Library](#Component-Library)
+	- [Django Cotton Summary](#Django-Cotton-Summary)
 - [AlpineJS Overview](#AlpineJS)
-	- [Alpine Conventions](#Alpine+Conventions)
-	- [Defining an Alpine section](#Defining+an+Alpine+section)
-	- [Usage restrictions](#Usage+restrictions)
-	- [Types of scripts](#Types+of+Alpine+Scripts)
-	  - [Plugins](#Alpine+plugins)
-	  - [Components](#Component+scripts)
+	- [Alpine Conventions](#Alpine-Conventions)
+	- [Defining an Alpine section](#Defining-an-Alpine-section)
+	- [Usage restrictions](#Usage-restrictions)
+	- [Types of scripts](#Types-of-Alpine-Scripts)
+	  - [Plugins](#Alpine-plugins)
+	  - [Components](#Component-scripts)
 	  - [Composables](#Composables)
-	- [Alpine Summary](#Alpine+Summary)
-- [tl;dr](#tl;dr)
+	- [Alpine Summary](#Alpine-Summary)
+- [tl;dr](#tldr)
 
 ---
 
@@ -33,7 +33,7 @@ This is also an opportunity to improve DX and modernize our frontend stack, whic
 | For...                     | We use...                                         |
 | -------------------------- | ------------------------------------------------- |
 | Styling                    | TailwindCSS [(jump to section)](#TailwindCSS)     |
-| Making reusable components | Django Cotton [(jump to section)](#Django+Cotton) |
+| Making reusable components | Django Cotton [(jump to section)](#Django-Cotton) |
 | Interactivity              | AlpineJS [(jump to section)](#AlpineJS)           |
 
 [w]: https://waffle.readthedocs.io/en/stable/
