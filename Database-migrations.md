@@ -77,8 +77,7 @@ examples.
 
 Note that `CONCURRENTLY` can't be used in a transaction block.
 
-The old process for this is [described in this excellent blog post]
-[concur-blog]. You can see an example of the way we used to do this in
+The old process for this is [described in this excellent blog post][concur-blog]. You can see an example of the way we used to do this in
 CourtListener [too][ex].
 
 [concur]: https://code.djangoproject.com/ticket/21039
@@ -142,7 +141,7 @@ https://github.com/freelawproject/courtlistener/issues/1164
 It's also worth reviewing these references, which point to problems that can
 occur on high-volume PostgreSQL instances like ours:
 
-https://www.braintreepayments.com/blog/safe-operations-for-high-volume-postgresql/
+https://www.pgrs.net/2014/05/14/safe-operations-for-high-volume-postgresql/
 
 https://github.com/ankane/strong_migrations
 
