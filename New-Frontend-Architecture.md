@@ -28,7 +28,7 @@ CourtListener is currently undergoing a comprehensive redesign of the entire fro
 
 To do this, we're using an incremental approach by rolling out new pages one at a time behind a [waffle][w] flag (`use_new_design`). This means you can only see redesigned pages as they are created if we have opted you into this waffle. If you have the waffle enabled, using CourtListener becomes more difficult, since some pages will be upgraded and others will not.
 
-This is also an opportunity to improve DX and modernize our frontend stack, which is why we're using entirely different tools from those in current templates. Instead of using Bootstrap, DTL includes, and a lot of custom CSS, we're now using [Tailwind CSS][tw] for styling, [Django Cotton][cotton] for components, and [AlpineJS][alpine] for interactivity. In this wiki you will find an explanation of how we're using each of these tools, and the reasoning behind it.
+This is also an opportunity to improve DX and modernize our frontend stack, which is why we're using entirely different tools from those in current templates. Instead of using Bootstrap, DTL includes, and a lot of custom CSS, we're now using [Tailwind CSS][tw] for styling, [Django Cotton][cotton] for components (which means we're *not* using `includes` anymore), and [AlpineJS][alpine] for interactivity. In this wiki you will find an explanation of how we're using each of these tools, and the reasoning behind it.
 
 | For...                     | We use...                                         |
 | -------------------------- | ------------------------------------------------- |
@@ -102,6 +102,8 @@ Why use another library for components when we can simply use DTL's `{% include 
 - Decouples child and parent templates, unlike the use of `{% block %}` and `{% extends %}` tags which are tightly coupled.
 - Named slots.
 - [etc][more-cotton]...
+
+For all of these reasons, we are **not** using `includes` anymore! Keep reading below to learn how we're approaching the creation of reusable templates.
 
 [dtl-limitations]: https://github.com/wrabit/django-cotton?tab=readme-ov-file#limitations-in-django-that-cotton-overcomes
 [more-cotton]: https://medium.com/@willabbott/introducing-django-cotton-revolutionizing-ui-composition-in-django-ea7fe06156b0
