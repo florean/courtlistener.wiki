@@ -28,18 +28,24 @@ CourtListener is currently undergoing a comprehensive redesign of the entire fro
 
 To do this, we're using an incremental approach by rolling out new pages one at a time behind a [waffle][w] flag (`use_new_design`). This means you can only see redesigned pages as they are created if we have opted you into this waffle. If you have the waffle enabled, using CourtListener becomes more difficult, since some pages will be upgraded and others will not.
 
-This is also an opportunity to improve DX and modernize our frontend stack, which is why we're using entirely different tools from those in current templates. Instead of using Bootstrap, DTL includes, and a lot of custom CSS, we're now using [Tailwind CSS][tw] for styling, [Django Cotton][cotton] for components (which means we're *not* using `includes` anymore), and [AlpineJS][alpine] for interactivity. In this wiki you will find an explanation of how we're using each of these tools, and the reasoning behind it.
+This is also an opportunity to improve DX and modernize our frontend stack, which is why we're using entirely different tools from those in current templates. Instead of using Bootstrap, DTL includes, and a lot of custom CSS, we're now using [Tailwind CSS][tw] for styling, [Django Cotton][cotton] for components (which means we're *not* using `includes` anymore), and [AlpineJS][alpine] for interactivity (so no more jQuery! 🎉). In this wiki you will find an explanation of how we're using each of these tools, and the reasoning behind it.
 
-| For...                     | We use...                                         |
+| For...                     | We now use...                                     |
 | -------------------------- | ------------------------------------------------- |
 | Styling                    | TailwindCSS [(jump to section)](#TailwindCSS)     |
 | Making reusable components | Django Cotton [(jump to section)](#Django-Cotton) |
 | Interactivity              | AlpineJS [(jump to section)](#AlpineJS)           |
 
+##### IMPORTANT
+This new stack means we now STOP using some tools from the old templates. In particular, and following [RFC2119][rfc-2119]:
+- New templates MUST NOT use jQuery, Bootstrap, Font Awesome, React.
+- New templates SHOULD NOT use includes.
+
 [w]: https://waffle.readthedocs.io/en/stable/
 [tw]: https://v3.tailwindcss.com/docs/utility-first
 [cotton]: https://django-cotton.com/
 [alpine]: https://alpinejs.dev/start-here
+[rfc-2119]: https://datatracker.ietf.org/doc/html/rfc2119
 
 ---
 
@@ -210,6 +216,8 @@ The "Code" section provides the actual code for the component Demo. Refer to oth
 ### AlpineJS
 
 AlpineJS is a lightweight framework that provides an easy and powerful way to sprinkle some JavaScript into your templates, so you can build reactive UI's that the users can interact with. Under the hood, Alpine [uses Vue's reactivity engine][alpine-reactivity], and you can read more about it [here][vue-reactivity].
+
+Please note that since we're now using Alpine, we will not be using jQuery anymore nor `base.js`. These will eventually be removed from the repo!
 
 [alpine-reactivity]: https://alpinejs.dev/advanced/reactivity
 [vue-reactivity]: https://vuejs.org/guide/extras/reactivity-in-depth
