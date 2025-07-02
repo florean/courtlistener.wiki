@@ -131,24 +131,7 @@ export AWS_SESSION_TOKEN=XXXXXXXXXXXX
 
        docker compose up -d --build cl-django
 
-1. **Django Debug Toolbar does not load when viewing a page.**
-
-    It might be getting blocked due to your network configuration.  Setup a [custom settings file](#how-settings-work-in-courtlistener) and add the following lines:
-
-       DEBUG_TOOLBAR_CONFIG = {
-           "SHOW_TOOLBAR_CALLBACK": lambda request: True,
-       }
-
-    Then check that the header `REMOTE_ADDR` is in the setting `INTERNAL_IPS` or keep using these settings if they work.
-
-1. **Embedded files don't load.**
-
-    For development, files are stored in your S3 bucket.  If you do not have one setup and want to access the documents used by the public site, setup a [custom settings file](#how-settings-work-in-courtlistener) and add the following lines:
-
-       AWS_S3_CUSTOM_DOMAIN = "storage.courtlistener.com"
-       CSP_CONNECT_SRC += (f"https://{AWS_S3_CUSTOM_DOMAIN}/",)
-
-    Note that this provides read-only access, so anything that tries to write or modify files will fail.
+2. Add your problem here...
 
 
 ## Ongoing code upgrades you should do when possible
@@ -184,9 +167,9 @@ CourtListener has two kinds of settings: Those that can and should be adjusted b
 
 For developers (it's different in prod), adjustable settings are configured via a file located at `.env.dev`. Variables set in that file are picked up via the Docker Compose file or a Kubernetes manifest, which passes them to the Docker image running your code. Finally, our django code uses [django-environ][env] to pick up and use those variables.
 
-This design comports with [factor three][3] of the 12-factor app guidelines.
+All defaults — for adjustable and fixed settings alike — can be found in the `cl/settings` directory, where they are organized into a few categories of settings (third-party vs. first-party, django, and misc).
 
-All defaults — for adjustable and fixed settings alike — can be found in the `cl/settings` directory, where they are organized into a few categories of settings (third-party vs. first-party, django, and misc).  If you need to modify any settings for development, you can create a custom settings file.  Any files matching `cl/settings/*private.py` will be ignored, so create a new file at `cl/settings/local_private.py` and add the line `from . import *`.  Then add `DJANGO_SETTINGS_MODULE=cl.settings.local_private` to the end of your `.env.dev` file.  Keep in mind that some settings, such as `AWS_S3_CUSTOM_DOMAIN`, are used before `__init__.py` imports them, so you might have to change multiple settings to get the result you want.  See [Problem Solving](#problem-solving) for examples.
+This design comports with [factor three][3] of the 12-factor app guidelines.
 
 
 ## Guidelines for Contributions
